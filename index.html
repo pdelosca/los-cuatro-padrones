@@ -677,7 +677,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   /* ---------- índice ----------
-     Regleta abajo; en el teléfono ocupa el ancho y se esconde al bajar; en
+     Regleta abajo; en el teléfono queda siempre visible y ocupa el ancho; en
      pantallas anchas pasa a un riel vertical en el margen. */
   .indice{
     position:fixed; z-index:6; left:50%; bottom:max(.9rem, env(safe-area-inset-bottom));
@@ -714,8 +714,9 @@ document.addEventListener('DOMContentLoaded', function(){
       border-width:1px 0 0; padding-bottom:env(safe-area-inset-bottom);
       box-shadow:0 -.5rem 1.4rem rgba(4,14,26,.5);
     }
-    .js-indice .indice:not(.visible),.indice.escondido{transform:translateY(100%)}
-    .indice a{padding:0; flex:1 1 0; max-width:3.6rem}
+    .indice{transition:none}
+    .js-indice .indice:not(.visible){opacity:1; visibility:visible; transform:none}
+    .indice a{padding:0; flex:1 1 0; min-width:0; max-width:3.6rem}
     .indice a[aria-current] .ind-nom{display:none}
     .indice a[aria-current]::after{left:30%; right:30%; width:auto}
     .ind-sep{margin:.8rem 0}
@@ -740,6 +741,23 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     .indice a:is(:hover,:focus-visible) .ind-nom{display:block}
   }
+
+  .indice [hidden], .pc-busqueda [hidden], .pc-busqueda[hidden]{display:none}
+  .pc-busqueda{margin-top:1.5rem; padding-top:1.15rem; border-top:1px solid var(--linea-fuerte);
+    color:var(--tinta); scroll-margin-top:1.5rem}
+  .pc-busqueda label{display:block; margin-bottom:.45rem; font-weight:700}
+  .pc-busqueda input{box-sizing:border-box; width:100%; min-height:44px; padding:.6rem .75rem;
+    border:1px solid var(--linea-fuerte); background:var(--panel); color:var(--tinta); font:inherit; font-size:1rem}
+  .pc-busqueda input::placeholder{color:var(--tinta-2); opacity:1}
+  .pc-busqueda :is(input,a):focus-visible{outline:2px solid var(--laton); outline-offset:2px}
+  .pc-busqueda .bus-estado{margin:.55rem 0; color:var(--tinta-2); font-size:.9rem}
+  .bus-lista{list-style:none; margin:0; padding:2px 4px 2px 2px; max-height:min(21rem,45vh); overflow:auto}
+  .bus-resultado{display:flex; align-items:center; justify-content:space-between; gap:.6rem;
+    min-height:44px; padding:.45rem .6rem; border-bottom:1px solid var(--linea-fuerte);
+    color:var(--tinta); text-decoration:none; overflow-wrap:anywhere}
+  .bus-resultado:is(:hover,:focus-visible){background:var(--panel); text-decoration:underline}
+  .bus-casilla{color:var(--laton); font-family:var(--rotulo); font-size:.85rem; white-space:nowrap}
+  @media print{.pc-busqueda{display:none}}
 
   /* ---------- ficha y nota emergentes ----------
      Una sola caja: al lado del nombre en pantallas con mouse, hoja desde abajo en el teléfono. */
@@ -2757,6 +2775,13 @@ document.addEventListener('DOMContentLoaded', function(){
   <section class="padron-completo" aria-labelledby="pc">
     <div class="pc-cartela">
       <h2 id="pc">El padrón completo</h2>
+      <form class="pc-busqueda" id="buscar-personas" role="search" aria-label="Buscar personas" hidden>
+        <label for="bus-persona">Buscar una persona</label>
+        <input id="bus-persona" type="search" placeholder="Nombre, variante de apellido o casilla" autocomplete="off"
+          aria-controls="bus-resultados">
+        <p class="bus-estado" id="bus-estado" role="status"></p>
+        <ul class="bus-lista" id="bus-resultados" aria-label="Resultados de búsqueda" hidden></ul>
+      </form>
       <p>
         El árbol entero, en un círculo. Y debajo, la lista con el número de casilla de cada
         uno: el uno es Pablo, y a partir de ahí el padre de cualquier número es su doble y la
@@ -3586,6 +3611,9 @@ document.addEventListener('DOMContentLoaded', function(){
   <a href="#p5" data-sec="p5" aria-label="Donde las cuatro se juntan"><span class="ind-sig">V</span><span class="ind-nom">Donde se juntan</span></a>
   <span class="ind-sep" aria-hidden="true"></span>
   <a href="#pc" data-sec="pc" aria-label="El padrón completo"><svg class="ind-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 2.6h10.8v10.8H2.6zM2.6 6.2h10.8M2.6 9.8h10.8M6.2 2.6v10.8M9.8 2.6v10.8"/></svg><span class="ind-nom">Padrón completo</span></a>
+  <a href="#buscar-personas" id="ind-buscar" aria-label="Buscar una persona en el padrón" hidden>
+    <svg class="ind-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3"/><path d="m10 10 3.5 3.5"/></svg>
+  </a>
 </nav>
 <div class="emerge" id="emerge" popover role="dialog" aria-labelledby="em-tit">
   <button class="em-cerrar" type="button" popovertarget="emerge" popovertargetaction="hide" aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
@@ -3666,17 +3694,16 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 <script>
-/* Índice: marca el tramo que se está leyendo; en el teléfono se esconde al bajar y vuelve al subir. */
+/* Índice: marca el tramo que se está leyendo. */
 (function(){
   var nav = document.querySelector('.indice');
   if (!nav || !window.requestAnimationFrame) return;
   document.documentElement.classList.add('js-indice');
-  var tel = window.matchMedia('(max-width: 40rem)');
   var tramos = [].slice.call(nav.querySelectorAll('a[data-sec]')).map(function(a){
     var el = document.getElementById(a.getAttribute('data-sec'));
     return [a, el ? (el.closest('section') || el) : null];
   }).filter(function(t){ return t[1]; });
-  var ultimoY = window.scrollY, pedido = false;
+  var pedido = false;
   function mirar(){
     pedido = false;
     var linea = innerHeight * 0.35, activo = null;
@@ -3686,25 +3713,117 @@ document.addEventListener('DOMContentLoaded', function(){
       else t[0].removeAttribute('aria-current');
     });
     nav.classList.toggle('visible', tramos[0][1].getBoundingClientRect().top < innerHeight * 0.5);
-    var y = window.scrollY;
-    if (tel.matches){
-      if (y > ultimoY + 6 && y > 400) nav.classList.add('escondido');
-      else if (y < ultimoY - 6 || innerHeight + y >= document.documentElement.scrollHeight - 40) nav.classList.remove('escondido');
-    } else nav.classList.remove('escondido');
-    ultimoY = y;
   }
   function pedir(){ if (!pedido){ pedido = true; requestAnimationFrame(mirar); } }
   addEventListener('scroll', pedir, {passive: true});
   addEventListener('resize', pedir);
-  nav.addEventListener('focusin', function(){ nav.classList.remove('escondido'); });
   mirar();
 })();
 
 /* Ficha de cada persona y nota de cada asterisco, en una misma caja emergente. */
 (function(){
   var caja = document.getElementById('emerge');
-  if (!caja || typeof caja.showPopover !== 'function') return;  // sin popover, los enlaces llevan al padrón y a las notas
   var FICHAS = {"128": {"nom": "José de los Campos", "rol": "Antepasado de Pablo por la línea paterna", "dat": "Las Carreras, Ciérvana (Vizcaya) · la reseña de la familia lo llama Juan José", "meta": "8.ª generación · Padrón I · de los Campos y Soma", "n": 128, "ir": "#pc-128", "irl": "Ver en el padrón completo", "vivo": false}, "129": {"nom": "Felipa de Escajal", "rol": "Antepasada de Pablo por la línea paterna", "dat": "en la reseña de la familia, Escopal", "meta": "8.ª generación · Padrón I · de los Campos y Soma", "n": 129, "ir": "#pc-129", "irl": "Ver en el padrón completo", "vivo": false}, "130": {"nom": "Juan Chavarría", "rol": "Antepasado de Pablo por la línea paterna", "dat": "Juan Crisóstomo Echeverría en su casamiento · natural de Buenos Aires, viudo · casado en Montevideo el 14 de septiembre de 1769", "meta": "8.ª generación · Padrón I · de los Campos y Soma", "n": 130, "ir": "#pc-130", "irl": "Ver en el padrón completo", "vivo": false}, "131": {"nom": "Teresa Muñoz", "rol": "Antepasada de Pablo por la línea paterna", "dat": "hija de Cristóbal Muñoz y Catalina Rodríguez, naturales de Corrientes · murió en Las Piedras en 1840", "meta": "8.ª generación · Padrón I · de los Campos y Soma", "n": 131, "ir": "#pc-131", "irl": "Ver en el padrón completo", "vivo": false}, "64": {"nom": "Miguel de los Campos", "rol": "Antepasado de Pablo por la línea paterna", "dat": "1753, Las Carreras, Ciérvana (Vizcaya) · tierras entre el Sarandí y el Marincho", "meta": "7.ª generación · Padrón I · de los Campos y Soma", "n": 64, "ir": "#pc-64", "irl": "Ver en el padrón completo", "vivo": false}, "65": {"nom": "Clara Chavarría", "rol": "Antepasada de Pablo por la línea paterna", "dat": "hija de Juan Chavarría, porteño, y de Teresa Muñoz, hija de correntinos", "meta": "7.ª generación · Padrón I · de los Campos y Soma", "n": 65, "ir": "#pc-65", "irl": "Ver en el padrón completo", "vivo": false}, "c6": {"nom": "Pedro de los Campos", "rol": "Hermano de Felipe Pascual de los Campos", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-32", "irl": "Ver a Felipe Pascual en el padrón"}, "32": {"nom": "Felipe Pascual de los Campos Chavarría", "rol": "Trastatarabuelo paterno de Pablo", "dat": "25 de mayo de 1800, Las Piedras – 5 de junio de 1889 · diputado y juez de paz", "meta": "6.ª generación · Padrón I · de los Campos y Soma", "n": 32, "ir": "#pc-32", "irl": "Ver en el padrón completo", "vivo": false}, "33": {"nom": "Margarita García Martínez", "rol": "Trastatarabuela paterna de Pablo", "dat": "1805, sin fuente conocida (no cierra con la muerte de su padre, hacia 1801) – 1887 · un acta la anota García de la Fuente, el apellido de su padre", "meta": "6.ª generación · Padrón I · de los Campos y Soma", "n": 33, "ir": "#pc-33", "irl": "Ver en el padrón completo", "vivo": false}, "16": {"nom": "Sandalio de los Campos", "rol": "Tatarabuelo paterno de Pablo", "dat": "c. 1836 – 1908 · militar", "meta": "5.ª generación · Padrón I · de los Campos y Soma", "n": 16, "ir": "#pc-16", "irl": "Ver en el padrón completo", "vivo": false}, "17": {"nom": "Felicia Guerrero", "rol": "Tatarabuela paterna de Pablo", "dat": "entre 1837 y 1842 · las actas de 1902 y 1908 no coinciden", "meta": "5.ª generación · Padrón I · de los Campos y Soma", "n": 17, "ir": "#pc-17", "irl": "Ver en el padrón completo", "vivo": false}, "c12": {"nom": "Felipe Robustiano de los Campos", "rol": "Hijo de Felipe Pascual y hermano del tatarabuelo Sandalio", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-16", "irl": "Ver a Sandalio en el padrón"}, "c13": {"nom": "Isabel Falcón", "rol": "Mujer de Felipe Robustiano, hijo de Felipe Pascual", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-32", "irl": "Ver a Felipe Pascual en el padrón"}, "c14": {"nom": "Eduardo de los Campos", "rol": "Hijo de Felipe Pascual y hermano del tatarabuelo Sandalio", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-16", "irl": "Ver a Sandalio en el padrón"}, "c15": {"nom": "Paula Luz", "rol": "Mujer de Eduardo de los Campos, hijo de Felipe Pascual", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-32", "irl": "Ver a Felipe Pascual en el padrón"}, "c16": {"nom": "Manuel de los Campos", "rol": "Hijo de Felipe Pascual y hermano del tatarabuelo Sandalio", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-16", "irl": "Ver a Sandalio en el padrón"}, "c17": {"nom": "Juan de los Campos", "rol": "Hijo de Felipe Pascual y hermano del tatarabuelo Sandalio", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-16", "irl": "Ver a Sandalio en el padrón"}, "c18": {"nom": "Rolando de los Campos", "rol": "Hijo de Felipe Pascual y hermano del tatarabuelo Sandalio", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-16", "irl": "Ver a Sandalio en el padrón"}, "c19": {"nom": "Luis Carlos", "rol": "Hijo de Rolando de los Campos", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-32", "irl": "Ver a su abuelo Felipe Pascual en el padrón"}, "c20": {"nom": "Margarita de los Campos", "rol": "Hija de Felipe Pascual y hermana del tatarabuelo Sandalio", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-16", "irl": "Ver a Sandalio en el padrón"}, "c21": {"nom": "Gertrudis de los Campos", "rol": "Hija de Felipe Pascual y hermana del tatarabuelo Sandalio", "meta": "Padrón I · de los Campos y Soma", "ir": "#pc-16", "irl": "Ver a Sandalio en el padrón"}, "8": {"nom": "Delmiro Conrado de los Campos", "rol": "Bisabuelo paterno de Pablo", "dat": "3 de febrero de 1867 – 31 de octubre de 1948 · hacendado en el Sarandí", "meta": "4.ª generación · Padrón I · de los Campos y Soma", "n": 8, "ir": "#pc-8", "irl": "Ver en el padrón completo", "vivo": false}, "9": {"nom": "Luisa María Soma Peraza", "rol": "Bisabuela paterna de Pablo", "dat": "1877, Trinidad – 1933, Durazno", "meta": "4.ª generación · Padrón I · de los Campos y Soma", "n": 9, "ir": "#pc-9", "irl": "Ver en el padrón completo", "vivo": false}, "18": {"nom": "Juan Soma", "rol": "Tatarabuelo paterno de Pablo", "dat": "c. 1837 – 2 de mayo de 1887, Trinidad · italiano", "meta": "5.ª generación · Padrón I · de los Campos y Soma", "n": 18, "ir": "#pc-18", "irl": "Ver en el padrón completo", "vivo": false}, "19": {"nom": "Joaquina Peraza", "rol": "Tatarabuela paterna de Pablo", "dat": "c. 1837 – 23 de noviembre de 1900, Trinidad · española según dos bautismos, oriental de Canelones según su defunción", "meta": "5.ª generación · Padrón I · de los Campos y Soma", "n": 19, "ir": "#pc-19", "irl": "Ver en el padrón completo", "vivo": false}, "4": {"nom": "Eloy de los Campos Somma", "rol": "Abuelo paterno de Pablo", "dat": "9 de enero de 1920, Trinidad – 2000 · chofer", "meta": "3.ª generación · Padrón I · de los Campos y Soma", "n": 4, "ir": "#pc-4", "irl": "Ver en el padrón completo", "vivo": false}, "44": {"nom": "Félix Brito", "rol": "Trastatarabuelo paterno de Pablo", "dat": "c. 1848 · paraguayo", "meta": "6.ª generación · Padrón II · Acosta y Britos", "n": 44, "ir": "#pc-44", "irl": "Ver en el padrón completo", "vivo": false}, "45": {"nom": "Amara Burgos", "rol": "Trastatarabuela paterna de Pablo", "dat": "c. 1852 · oriental", "meta": "6.ª generación · Padrón II · Acosta y Britos", "n": 45, "ir": "#pc-45", "irl": "Ver en el padrón completo", "vivo": false}, "46": {"nom": "Antonio Duarte", "rol": "Trastatarabuelo paterno de Pablo", "dat": "c. 1828 · brasilero · casi seguro murió en Melo el 16 de julio de 1913", "meta": "6.ª generación · Padrón II · Acosta y Britos", "n": 46, "ir": "#pc-46", "irl": "Ver en el padrón completo", "vivo": false}, "47": {"nom": "Antonia González", "rol": "Trastatarabuela paterna de Pablo", "dat": "c. 1844 · brasilera", "meta": "6.ª generación · Padrón II · Acosta y Britos", "n": 47, "ir": "#pc-47", "irl": "Ver en el padrón completo", "vivo": false}, "22": {"nom": "Tomás Britos", "rol": "Tatarabuelo paterno de Pablo", "dat": "hacia 1871 · jornalero", "meta": "5.ª generación · Padrón II · Acosta y Britos", "n": 22, "ir": "#pc-22", "irl": "Ver en el padrón completo", "vivo": false}, "23": {"nom": "Rufina Duarte", "rol": "Tatarabuela paterna de Pablo", "dat": "c. 1877", "meta": "5.ª generación · Padrón II · Acosta y Britos", "n": 23, "ir": "#pc-23", "irl": "Ver en el padrón completo", "vivo": false}, "11": {"nom": "Percilia Britos", "rol": "Bisabuela paterna de Pablo", "dat": "1898, Tacuarí", "meta": "4.ª generación · Padrón II · Acosta y Britos", "n": 11, "ir": "#pc-11", "irl": "Ver en el padrón completo", "vivo": false}, "10": {"nom": "Lidoro Acosta", "rol": "Bisabuelo paterno de Pablo", "dat": "1885, Treinta y Tres · jornalero", "meta": "4.ª generación · Padrón II · Acosta y Britos", "n": 10, "ir": "#pc-10", "irl": "Ver en el padrón completo", "vivo": false}, "20": {"nom": "Justiniano Acosta", "rol": "Tatarabuelo paterno de Pablo", "dat": "jornalero, Fraile Muerto", "meta": "5.ª generación · Padrón II · Acosta y Britos", "n": 20, "ir": "#pc-20", "irl": "Ver en el padrón completo", "vivo": false}, "21": {"nom": "Petrona Jiménez", "rol": "Tatarabuela paterna de Pablo", "dat": "Fraile Muerto", "meta": "5.ª generación · Padrón II · Acosta y Britos", "n": 21, "ir": "#pc-21", "irl": "Ver en el padrón completo", "vivo": false}, "40": {"nom": "Basilio Acosta", "rol": "Trastatarabuelo paterno de Pablo", "dat": "oriental, ya difunto en 1885", "meta": "6.ª generación · Padrón II · Acosta y Britos", "n": 40, "ir": "#pc-40", "irl": "Ver en el padrón completo", "vivo": false}, "41": {"nom": "Leonarda Acosta", "rol": "Trastatarabuela paterna de Pablo", "dat": "Tacuarembó", "meta": "6.ª generación · Padrón II · Acosta y Britos", "n": 41, "ir": "#pc-41", "irl": "Ver en el padrón completo", "vivo": false}, "42": {"nom": "Simón Jiménez", "rol": "Trastatarabuelo paterno de Pablo", "dat": "", "meta": "6.ª generación · Padrón II · Acosta y Britos", "n": 42, "ir": "#pc-42", "irl": "Ver en el padrón completo", "vivo": false}, "43": {"nom": "Josefa Vecerje", "rol": "Trastatarabuela paterna de Pablo", "dat": "", "meta": "6.ª generación · Padrón II · Acosta y Britos", "n": 43, "ir": "#pc-43", "irl": "Ver en el padrón completo", "vivo": false}, "c44": {"nom": "Margarita Malvina Menchaca", "rol": "Esposa de Lidoro Acosta, el bisabuelo", "meta": "Padrón II · Acosta y Britos", "ir": "#pc-10", "irl": "Ver a Lidoro en el padrón"}, "5": {"nom": "Reina Verderina Acosta Britos", "rol": "Abuela paterna de Pablo", "dat": "6 de enero de 1922, Fraile Muerto", "meta": "3.ª generación · Padrón II · Acosta y Britos", "n": 5, "ir": "#pc-5", "irl": "Ver en el padrón completo", "vivo": false}, "96": {"nom": "Esteban Nin y Soler", "rol": "Antepasado de Pablo por la línea materna", "dat": "c. 1791, El Vendrell · casado en Colonia en 1821", "meta": "7.ª generación · Padrón III · Nin y Sacarello", "n": 96, "ir": "#pc-96", "irl": "Ver en el padrón completo", "vivo": false}, "192": {"nom": "Antonio Nin y Estalella", "rol": "Antepasado de Pablo por la línea materna", "dat": "c. 1748, Lliurona de Albañá", "meta": "8.ª generación · Padrón III · Nin y Sacarello", "n": 192, "ir": "#pc-192", "irl": "Ver en el padrón completo", "vivo": false}, "193": {"nom": "María Soler", "rol": "Antepasada de Pablo por la línea materna", "dat": "c. 1760, El Vendrell", "meta": "8.ª generación · Padrón III · Nin y Sacarello", "n": 193, "ir": "#pc-193", "irl": "Ver en el padrón completo", "vivo": false}, "97": {"nom": "Juana Eusebia Alagón Crosa", "rol": "Antepasada de Pablo por la línea materna", "dat": "bautizada en 1802, Colonia del Sacramento", "meta": "7.ª generación · Padrón III · Nin y Sacarello", "n": 97, "ir": "#pc-97", "irl": "Ver en el padrón completo", "vivo": false}, "c50": {"nom": "Antonio Nin y Soler", "rol": "Hermano de Esteban Nin y Soler", "meta": "Padrón III · Nin y Sacarello", "ir": "#pc-96", "irl": "Ver a Esteban en el padrón"}, "c51": {"nom": "Federico Nin Reyes", "rol": "Hijo de Antonio Nin y Soler y sobrino de Esteban", "meta": "Padrón III · Nin y Sacarello", "ir": "#pc-96", "irl": "Ver a Esteban en el padrón"}, "c52": {"nom": "Antonio Nin y Reyes", "rol": "Hijo de Antonio Nin y Soler y sobrino de Esteban", "meta": "Padrón III · Nin y Sacarello", "ir": "#pc-96", "irl": "Ver a Esteban en el padrón"}, "48": {"nom": "Federico Nin Alagón", "rol": "Trastatarabuelo materno de Pablo", "dat": "c. 1823 – 14 de septiembre de 1898 · contador de la Aduana", "meta": "6.ª generación · Padrón III · Nin y Sacarello", "n": 48, "ir": "#pc-48", "irl": "Ver en el padrón completo", "vivo": false}, "49": {"nom": "Matilde Aguilar Pareja", "rol": "Trastatarabuela materna de Pablo", "dat": "c. 1836 – 1877", "meta": "6.ª generación · Padrón III · Nin y Sacarello", "n": 49, "ir": "#pc-49", "irl": "Ver en el padrón completo", "vivo": false}, "c55": {"nom": "Alberto Nin", "rol": "Casi con seguridad, hijo de Silveria Nin, hermana de Federico Nin Alagón", "meta": "Padrón III · Nin y Sacarello", "ir": "#pc-48", "irl": "Ver a Federico Nin Alagón en el padrón"}, "106": {"nom": "Eugenio Aberastury", "rol": "Antepasado de Pablo por la línea materna", "dat": "1796, Buenos Aires – 26 de diciembre de 1846, Paysandú · coronel", "meta": "7.ª generación · Padrón III · Nin y Sacarello", "n": 106, "ir": "#pc-106", "irl": "Ver en el padrón completo", "vivo": false}, "212": {"nom": "José Aberastury", "rol": "Antepasado de Pablo por la línea materna", "dat": "", "meta": "8.ª generación · Padrón III · Nin y Sacarello", "n": 212, "ir": "#pc-212", "irl": "Ver en el padrón completo", "vivo": false}, "213": {"nom": "Jacinta Salces", "rol": "Antepasada de Pablo por la línea materna", "dat": "nombrada Salces en los bautismos de sus hijos en Buenos Aires (1792-1811) y Salcedo en el casamiento de Eugenio; Schulkin la llama Salas", "meta": "8.ª generación · Padrón III · Nin y Sacarello", "n": 213, "ir": "#pc-213", "irl": "Ver en el padrón completo", "vivo": false}, "107": {"nom": "Juana González", "rol": "Antepasada de Pablo por la línea materna", "dat": "porteña · murió en agosto de 1878, en Paysandú", "meta": "7.ª generación · Padrón III · Nin y Sacarello", "n": 107, "ir": "#pc-107", "irl": "Ver en el padrón completo", "vivo": false}, "104": {"nom": "Juan Bautista Sacarello", "rol": "Antepasado de Pablo por la línea materna", "dat": "c. 1801 – 1877, Génova", "meta": "7.ª generación · Padrón III · Nin y Sacarello", "n": 104, "ir": "#pc-104", "irl": "Ver en el padrón completo", "vivo": false}, "105": {"nom": "Magdalena Parodi", "rol": "Antepasada de Pablo por la línea materna", "dat": "c. 1805 – c. 1867, Génova", "meta": "7.ª generación · Padrón III · Nin y Sacarello", "n": 105, "ir": "#pc-105", "irl": "Ver en el padrón completo", "vivo": false}, "52": {"nom": "Antonio Bartolomeo Sacarello Parodi", "rol": "Trastatarabuelo materno de Pablo", "dat": "1827 – 1882 · nacido en Liguria", "meta": "6.ª generación · Padrón III · Nin y Sacarello", "n": 52, "ir": "#pc-52", "irl": "Ver en el padrón completo", "vivo": false}, "c63": {"nom": "Juan Sacarello Parodi", "rol": "Hermano de Antonio Bartolomeo Sacarello Parodi", "meta": "Padrón III · Nin y Sacarello", "ir": "#pc-52", "irl": "Ver a Bartolo en el padrón"}, "53": {"nom": "Eugenia de los Dolores Aberastury González", "rol": "Trastatarabuela materna de Pablo", "dat": "1826 – 1916 · argentina, de apellido vasco", "meta": "6.ª generación · Padrón III · Nin y Sacarello", "n": 53, "ir": "#pc-53", "irl": "Ver en el padrón completo", "vivo": false}, "c65": {"nom": "Elvira Ciriaca", "rol": "Hija de Bartolo Sacarello y Eugenia Aberastury, hermana de Juan Elías", "meta": "Padrón III · Nin y Sacarello", "ir": "#pc-26", "irl": "Ver a Juan Elías en el padrón"}, "c66": {"nom": "Aurelia Sacarello", "rol": "Hija de Bartolo Sacarello y Eugenia Aberastury, hermana de Juan Elías", "meta": "Padrón III · Nin y Sacarello", "ir": "#pc-26", "irl": "Ver a Juan Elías en el padrón"}, "54": {"nom": "José María Castellanos", "rol": "Trastatarabuelo materno de Pablo", "dat": "1808, Chuquisaca – 1882 · hacendado, socio fundador de la Asociación Rural", "meta": "6.ª generación · Padrón III · Nin y Sacarello", "n": 54, "ir": "#pc-54", "irl": "Ver en el padrón completo", "vivo": false}, "108": {"nom": "Francisco Remigio Castellanos", "rol": "Antepasado de Pablo por la línea materna", "dat": "1782, Salta – 1839 · abogado y constituyente", "meta": "7.ª generación · Padrón III · Nin y Sacarello", "n": 108, "ir": "#pc-108", "irl": "Ver en el padrón completo", "vivo": false}, "55": {"nom": "Eumenia Lima", "rol": "Trastatarabuela materna de Pablo", "dat": "1816, Montevideo", "meta": "6.ª generación · Padrón III · Nin y Sacarello", "n": 55, "ir": "#pc-55", "irl": "Ver en el padrón completo", "vivo": false}, "111": {"nom": "María del Rosario Vidal", "rol": "Antepasada de Pablo por la línea materna", "dat": "", "meta": "7.ª generación · Padrón III · Nin y Sacarello", "n": 111, "ir": "#pc-111", "irl": "Ver en el padrón completo", "vivo": false}, "110": {"nom": "Manuel Fernandes Lima", "rol": "Antepasado de Pablo por la línea materna", "dat": "portugués, comerciante · de Santa María de Fregosa, Braga", "meta": "7.ª generación · Padrón III · Nin y Sacarello", "n": 110, "ir": "#pc-110", "irl": "Ver en el padrón completo", "vivo": false}, "26": {"nom": "Juan Elías Sacarello Aberastury", "rol": "Tatarabuelo materno de Pablo", "dat": "c. 1858, Montevideo", "meta": "5.ª generación · Padrón III · Nin y Sacarello", "n": 26, "ir": "#pc-26", "irl": "Ver en el padrón completo", "vivo": false}, "27": {"nom": "Julia Castellanos Lima", "rol": "Tatarabuela materna de Pablo", "dat": "", "meta": "5.ª generación · Padrón III · Nin y Sacarello", "n": 27, "ir": "#pc-27", "irl": "Ver en el padrón completo", "vivo": false}, "24": {"nom": "Federico Nin Aguilar", "rol": "Tatarabuelo materno de Pablo", "dat": "24 de octubre de 1865, Montevideo · en el Senado desde 1883, luego secretario; jubilado en 1915", "meta": "5.ª generación · Padrón III · Nin y Sacarello", "n": 24, "ir": "#pc-24", "irl": "Ver en el padrón completo", "vivo": false}, "25": {"nom": "María Elena Pérez Liñán", "rol": "Tatarabuela materna de Pablo", "dat": "1866 – 12 de junio de 1924, Montevideo", "meta": "5.ª generación · Padrón III · Nin y Sacarello", "n": 25, "ir": "#pc-25", "irl": "Ver en el padrón completo", "vivo": false}, "12": {"nom": "Federico Raúl Nin Pérez", "rol": "Bisabuelo materno de Pablo", "dat": "29 de diciembre de 1884, Montevideo · guarda de aduana", "meta": "4.ª generación · Padrón III · Nin y Sacarello", "n": 12, "ir": "#pc-12", "irl": "Ver en el padrón completo", "vivo": false}, "13": {"nom": "Eloísa Sacarello Castellanos", "rol": "Bisabuela materna de Pablo", "dat": "15 de octubre de 1886 – 1972", "meta": "4.ª generación · Padrón III · Nin y Sacarello", "n": 13, "ir": "#pc-13", "irl": "Ver en el padrón completo", "vivo": false}, "6": {"nom": "Raúl Alberto Nin Sacarello", "rol": "Abuelo materno de Pablo", "dat": "3 de marzo de 1919 – 1993 · fundador de la Sociedad Uruguaya de Proctología", "meta": "3.ª generación · Padrón III · Nin y Sacarello", "n": 6, "ir": "#pc-6", "irl": "Ver en el padrón completo", "vivo": false}, "114": {"nom": "Juan Asencio Olmedo", "rol": "Antepasado de Pablo por la línea materna", "dat": "1800 – antes de 1861 · casado en Minas en 1823", "meta": "7.ª generación · Padrón IV · Márquez y Fernández", "n": 114, "ir": "#pc-114", "irl": "Ver en el padrón completo", "vivo": false}, "115": {"nom": "Juana María Chaparro Martínez", "rol": "Antepasada de Pablo por la línea materna", "dat": "1808 – 1890", "meta": "7.ª generación · Padrón IV · Márquez y Fernández", "n": 115, "ir": "#pc-115", "irl": "Ver en el padrón completo", "vivo": false}, "118": {"nom": "Francisco Gómez Silveira", "rol": "Antepasado de Pablo por la línea materna", "dat": "1800 · casado en Maldonado en 1825", "meta": "7.ª generación · Padrón IV · Márquez y Fernández", "n": 118, "ir": "#pc-118", "irl": "Ver en el padrón completo", "vivo": false}, "119": {"nom": "Ignacia Mercedes Muñiz Dutra", "rol": "Antepasada de Pablo por la línea materna", "dat": "1805 – 1893", "meta": "7.ª generación · Padrón IV · Márquez y Fernández", "n": 119, "ir": "#pc-119", "irl": "Ver en el padrón completo", "vivo": false}, "116": {"nom": "Vicente María Del Puerto Dutra", "rol": "Antepasado de Pablo por la línea materna", "dat": "8 de septiembre de 1799, bautizado en San Carlos en 1800 · casado en Minas en 1829", "meta": "7.ª generación · Padrón IV · Márquez y Fernández", "n": 116, "ir": "#pc-116", "irl": "Ver en el padrón completo", "vivo": false}, "117": {"nom": "Juana María Silveira Pérez", "rol": "Antepasada de Pablo por la línea materna", "dat": "1806 – 1842", "meta": "7.ª generación · Padrón IV · Márquez y Fernández", "n": 117, "ir": "#pc-117", "irl": "Ver en el padrón completo", "vivo": false}, "232": {"nom": "Ramón Antonio Del Puerto", "rol": "Antepasado de Pablo por la línea materna", "meta": "8.ª generación · Padrón IV · Márquez y Fernández", "ir": "#pc-232", "irl": "Ver en el padrón completo", "n": 232, "dat": "natural de San Martín de Rioba (Galicia) · campos en Marmarajá entre 1818 y 1831"}, "233": {"nom": "Ignacia Dutra Silveira", "rol": "Antepasada de Pablo por la línea materna", "meta": "8.ª generación · Padrón IV · Márquez y Fernández", "ir": "#pc-233", "irl": "Ver en el padrón completo", "n": 233, "dat": "natural del Río Grande, hija de Felipe Dutra y María Silveira · con familia en San Francisco de Paula"}, "56": {"nom": "Nicomedes Márquez", "rol": "Trastatarabuelo materno de Pablo", "dat": "c. 1817, Minas", "meta": "6.ª generación · Padrón IV · Márquez y Fernández", "n": 56, "ir": "#pc-56", "irl": "Ver en el padrón completo", "vivo": false}, "112": {"nom": "Ambrosio Márquez", "rol": "Antepasado de Pablo por la línea materna", "dat": "", "meta": "7.ª generación · Padrón IV · Márquez y Fernández", "n": 112, "ir": "#pc-112", "irl": "Ver en el padrón completo", "vivo": false}, "113": {"nom": "Eugenia Rodríguez", "rol": "Antepasada de Pablo por la línea materna", "dat": "bautizada en San Carlos el 16 de marzo de 1786 · Rodríguez Vaz", "meta": "7.ª generación · Padrón IV · Márquez y Fernández", "n": 113, "ir": "#pc-113", "irl": "Ver en el padrón completo", "vivo": false}, "57": {"nom": "Atanasia Olmedo", "rol": "Trastatarabuela materna de Pablo", "dat": "c. 1832 – 23 de octubre de 1898", "meta": "6.ª generación · Padrón IV · Márquez y Fernández", "n": 57, "ir": "#pc-57", "irl": "Ver en el padrón completo", "vivo": false}, "58": {"nom": "Melchor Del Puerto Silveira", "rol": "Trastatarabuelo materno de Pablo", "dat": "c. 1830 – 1909 · militar y hacendado", "meta": "6.ª generación · Padrón IV · Márquez y Fernández", "n": 58, "ir": "#pc-58", "irl": "Ver en el padrón completo", "vivo": false}, "59": {"nom": "Liberata Gómez Muñiz", "rol": "Trastatarabuela materna de Pablo", "dat": "20 de julio de 1835, San Carlos, Maldonado", "meta": "6.ª generación · Padrón IV · Márquez y Fernández", "n": 59, "ir": "#pc-59", "irl": "Ver en el padrón completo", "vivo": false}, "29": {"nom": "Fermina Ignacia Del Puerto Gómez", "rol": "Tatarabuela materna de Pablo", "dat": "1862 – 1911", "meta": "5.ª generación · Padrón IV · Márquez y Fernández", "n": 29, "ir": "#pc-29", "irl": "Ver en el padrón completo", "vivo": false}, "28": {"nom": "Nicomedes Márquez Olmedo", "rol": "Tatarabuelo materno de Pablo", "dat": "1862 – 1912", "meta": "5.ª generación · Padrón IV · Márquez y Fernández", "n": 28, "ir": "#pc-28", "irl": "Ver en el padrón completo", "vivo": false}, "14": {"nom": "Nicomedes Bernardino Márquez Del Puerto", "rol": "Bisabuelo materno de Pablo", "dat": "1891, Campanero · hacendado", "meta": "4.ª generación · Padrón IV · Márquez y Fernández", "n": 14, "ir": "#pc-14", "irl": "Ver en el padrón completo", "vivo": false}, "15": {"nom": "María Elena Fernández Cabal", "rol": "Bisabuela materna de Pablo", "dat": "1 de junio de 1898, Minas", "meta": "4.ª generación · Padrón IV · Márquez y Fernández", "n": 15, "ir": "#pc-15", "irl": "Ver en el padrón completo", "vivo": false}, "30": {"nom": "Carlos Fernández", "rol": "Tatarabuelo materno de Pablo", "dat": "escribano de Minas · casado en 1894", "meta": "5.ª generación · Padrón IV · Márquez y Fernández", "n": 30, "ir": "#pc-30", "irl": "Ver en el padrón completo", "vivo": false}, "31": {"nom": "Elena Cabal Martínez", "rol": "Tatarabuela materna de Pablo", "dat": "26 de febrero de 1871, Buenos Aires", "meta": "5.ª generación · Padrón IV · Márquez y Fernández", "n": 31, "ir": "#pc-31", "irl": "Ver en el padrón completo", "vivo": false}, "62": {"nom": "Rafael Cabal Flores", "rol": "Trastatarabuelo materno de Pablo", "dat": "español, de Córdoba · propietario · casado en Montevideo el 28 de marzo de 1853", "meta": "6.ª generación · Padrón IV · Márquez y Fernández", "n": 62, "ir": "#pc-62", "irl": "Ver en el padrón completo", "vivo": false}, "124": {"nom": "Juan Luis Cabal", "rol": "Antepasado de Pablo por la línea materna", "dat": "Córdoba, España", "meta": "7.ª generación · Padrón IV · Márquez y Fernández", "n": 124, "ir": "#pc-124", "irl": "Ver en el padrón completo", "vivo": false}, "125": {"nom": "María Rosario Flores", "rol": "Antepasada de Pablo por la línea materna", "dat": "en el acta de defunción de su hijo figura como Magdalena", "meta": "7.ª generación · Padrón IV · Márquez y Fernández", "n": 125, "ir": "#pc-125", "irl": "Ver en el padrón completo", "vivo": false}, "248": {"nom": "Juan Cabal López", "rol": "Antepasado de Pablo por la línea materna", "dat": "casado en Córdoba, España, en 1771", "meta": "8.ª generación · Padrón IV · Márquez y Fernández", "n": 248, "ir": "#pc-248", "irl": "Ver en el padrón completo", "vivo": false}, "249": {"nom": "María Villoslada", "rol": "Antepasada de Pablo por la línea materna", "dat": "", "meta": "8.ª generación · Padrón IV · Márquez y Fernández", "n": 249, "ir": "#pc-249", "irl": "Ver en el padrón completo", "vivo": false}, "7": {"nom": "María Ercilia Márquez Fernández", "rol": "Abuela materna de Pablo", "dat": "Minas · médica", "meta": "3.ª generación · Padrón IV · Márquez y Fernández", "n": 7, "ir": "#pc-7", "irl": "Ver en el padrón completo", "vivo": true}, "109": {"nom": "Manuela Elías", "rol": "Antepasada de Pablo por la línea materna", "dat": "1793, La Plata (Charcas) – 1858, Montevideo · hija natural; usó el apellido Elías, el de su padrastro", "meta": "7.ª generación · Padrón III · Nin y Sacarello", "n": 109, "ir": "#pc-109", "irl": "Ver en el padrón completo", "vivo": false}};
+  // El padrón es la fuente de las fichas que solo aparecen en la lista.
+  document.querySelectorAll('li[id^="pc-"]').forEach(function(fila){
+    var numero = fila.id.slice(3);
+    var nombre = fila.querySelector('.pc-nom');
+    if (FICHAS[numero] || !nombre || !/^\d+$/.test(numero)) return;
+    var dato = fila.querySelector('.pc-dato');
+    FICHAS[numero] = {
+      nom: nombre.textContent.trim(),
+      dat: dato ? dato.textContent.trim() : '',
+      meta: (Math.floor(Math.log2(Number(numero))) + 1) + '.ª generación',
+      n: Number(numero), ir: '#' + fila.id, irl: 'Ver en el padrón completo'
+    };
+  });
+
+  function normalizar(texto){
+    return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  // Grafías que ya aparecen en el libro o en las entradas del padrón.
+  var variantes = [
+    ['soma', 'somma', 'somo', 'lomma', 'toma', 'roma', 'samma', 'torra'],
+    ['sacarello', 'saccarello', 'sacarelo'],
+    ['brito', 'britos', 'brites'],
+    ['chavarria', 'echavarria', 'echeverria', 'echevarria'],
+    ['silveira', 'silveyra', 'silvera'],
+    ['peraza', 'perasa', 'gerazza'],
+    ['nin', 'ninn', 'nyn']
+  ];
+  var otrosNombres = {
+    26: 'Juan Elías Sacarelo Aberastury', 35: 'María Ignacia Sena Seña',
+    52: 'Bartolo Bartolomé Sacarelo', 61: 'Fermina Callero Francisca Calleros',
+    66: 'Pablo Manuel García de la Fuente', 125: 'Magdalena Flores',
+    128: 'Juan José de los Campos', 129: 'Felipa Escopal',
+    130: 'Juan Crisóstomo Echeverría', 192: 'Antonio Nin Estabella',
+    213: 'Jacinta Salcedo Jacinta Salas', 227: 'Clara Teixeira Corisco',
+    241: 'Anastasia Brasuna', 242: 'Felipe de la Cruz Cejas',
+    258: 'Felipe de Escafal', 259: 'Magdalena Razaual', 469: 'Antonia Teixeira',
+    471: 'Lucía Devesa'
+  };
+  var indicePersonas = Object.keys(FICHAS).map(function(clave){
+    var persona = FICHAS[clave];
+    var nombre = normalizar(persona.nom);
+    var palabras = (nombre + ' ' + normalizar(otrosNombres[clave] || '')).split(' ');
+    variantes.forEach(function(grupo){
+      if (grupo.some(function(variante){ return palabras.includes(variante); })){
+        palabras = palabras.concat(grupo);
+      }
+    });
+    return {clave: clave, persona: persona, nombre: nombre, palabras: palabras};
+  });
+  var buscador = document.getElementById("buscar-personas");
+  var consulta = document.getElementById("bus-persona");
+  var resultados = document.getElementById("bus-resultados");
+  var estado = document.getElementById("bus-estado");
+
+  function buscar(){
+    var texto = normalizar(consulta.value);
+    var casilla = /^(?:(?:casilla|n[.°º]+)\s*|#\s*)?0*(\d+)$/i.exec(consulta.value.trim());
+    var encontradas = [];
+    if (casilla){
+      encontradas = indicePersonas.filter(function(p){ return p.persona.n === Number(casilla[1]); });
+    } else if (texto){
+      var terminos = texto.split(' ');
+      encontradas = indicePersonas.filter(function(p){
+        return terminos.every(function(termino){
+          return p.palabras.some(function(palabra){ return palabra.startsWith(termino); });
+        });
+      }).sort(function(a, b){
+        return Number(b.nombre.startsWith(texto)) - Number(a.nombre.startsWith(texto)) ||
+          a.persona.nom.localeCompare(b.persona.nom, 'es-UY');
+      });
+    }
+    var lista = document.createDocumentFragment();
+    encontradas.forEach(function(p){
+      var item = el('li');
+      var enlace = el('a', 'bus-resultado');
+      enlace.href = p.persona.ir;
+      enlace.setAttribute('data-f', p.clave);
+      enlace.appendChild(el('span', null, p.persona.nom));
+      if (p.persona.n) enlace.appendChild(el('span', 'bus-casilla', 'Casilla ' + p.persona.n));
+      item.appendChild(enlace);
+      lista.appendChild(item);
+    });
+    resultados.replaceChildren(lista);
+    resultados.hidden = !encontradas.length;
+    if (!texto) estado.textContent = '';
+    else if (!encontradas.length) estado.textContent = casilla ? 'Esa casilla no tiene una persona registrada.' : 'No encontré coincidencias.';
+    else estado.textContent = encontradas.length === 1 ? '1 coincidencia' : encontradas.length + ' coincidencias';
+  }
+
+  consulta.addEventListener('input', buscar);
+  buscador.addEventListener('submit', function(evento){
+    evento.preventDefault();
+    if (resultados.firstElementChild) resultados.firstElementChild.firstElementChild.click();
+  });
+  buscador.hidden = false;
+  document.getElementById("ind-buscar").hidden = false;
+
+  if (!caja || typeof caja.showPopover !== 'function') return;
   var cuerpo = caja.querySelector('.em-cuerpo');
   var hoja = window.matchMedia('(max-width: 40rem), (pointer: coarse) and (max-width: 64rem)');
   var FLECHA = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.8 6h8.4M6.6 2.4 10.2 6 6.6 9.6"/></svg>';
@@ -3735,7 +3854,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var t = el('div');
     var h = el('p', 'ef-nom', f.nom); h.id = 'em-tit'; h.tabIndex = -1;
     t.appendChild(h);
-    t.appendChild(el('p', 'ef-rol' + (f.vivo ? ' vivo' : ''), f.rol));
+    if (f.rol) t.appendChild(el('p', 'ef-rol' + (f.vivo ? ' vivo' : ''), f.rol));
     cab.appendChild(t);
     cuerpo.appendChild(cab);
     if (f.dat) cuerpo.appendChild(el('p', 'ef-dat', f.dat));
@@ -3789,12 +3908,12 @@ document.addEventListener('DOMContentLoaded', function(){
     return true;
   }
   document.addEventListener('pointerdown', function(e){
-    var a = e.target.closest && e.target.closest('a.nombre[data-f], a.ast');
+    var a = e.target.closest && e.target.closest('a.nombre[data-f], a.bus-resultado[data-f], a.ast');
     recienCerrada = (a && a === disparador && caja.matches(':popover-open')) ? a : null;
   }, true);
   document.addEventListener('click', function(e){
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest && e.target.closest('a.nombre[data-f], a.ast');
+    var a = e.target.closest && e.target.closest('a.nombre[data-f], a.bus-resultado[data-f], a.ast');
     if (!a) return;
     e.preventDefault();
     if (a === recienCerrada){ recienCerrada = null; return; }  // segundo toque sobre el mismo: solo cierra
