@@ -1012,7 +1012,7 @@ document.addEventListener('DOMContentLoaded', function(){
     padding:1rem 1.1rem .9rem; max-width:min(94vw, 1320px); max-height:92vh;
     box-shadow:0 18px 50px rgba(0,0,0,.38); overflow:auto;
   }
-  dialog.visor::backdrop{background:rgba(20,18,15,.78); backdrop-filter:blur(2px)}
+  dialog.visor::backdrop{background:rgba(20,18,15,.78)}
   dialog.visor figure{margin:0; display:flex; flex-direction:column; align-items:center}
   dialog.visor img{
     display:block; max-width:100%; max-height:78vh; width:auto; height:auto;
@@ -1221,7 +1221,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   @media screen and (prefers-reduced-motion:no-preference){
     dialog.visor[open]{animation:visor-abre .35s cubic-bezier(.22,1,.36,1)}
-    @keyframes visor-abre{from{opacity:0; transform:scale(.96); filter:blur(4px)}}
+    @keyframes visor-abre{from{opacity:0; transform:scale(.96)}}
   }
   @media print{
     .lamina,.retrato{box-shadow:none; background:none}
@@ -1233,7 +1233,7 @@ document.addEventListener('DOMContentLoaded', function(){
   @media (prefers-reduced-motion:no-preference){
     .or-cifra i{animation:cifra-entra .5s cubic-bezier(.34,1.45,.64,1) backwards}
     .or-cifra i + i{animation-delay:70ms}
-    @keyframes cifra-entra{from{opacity:0; transform:translateY(.5rem); filter:blur(2px)}}
+    @keyframes cifra-entra{from{opacity:0; transform:translateY(.5rem)}}
   }
 
   /* ---------- DOBLE PÁGINA: capítulos en monitores grandes ----------
@@ -1241,7 +1241,7 @@ document.addEventListener('DOMContentLoaded', function(){
      a la derecha, el texto a dos columnas en tramos que entran en una pantalla. */
   @media screen and (min-width:112.5rem){
     .mv{display:none}
-    .padron{--riel:clamp(17rem,16vw,21rem); --calle:4rem; margin-top:9rem; background:rgba(11,32,54,.78); box-shadow:0 0 2rem 2rem rgba(11,32,54,.78)}
+    .padron{--riel:clamp(17rem,16vw,21rem); --calle:4rem; margin-top:9rem; background:rgba(11,32,54,.78)}
     .padron-cartela{grid-template-columns:var(--riel) minmax(0,1fr); column-gap:var(--calle); align-items:end; border:0; background:none}
     .padron-num{justify-content:flex-start; padding:0; border:0; font-size:9rem; line-height:.78}
     .padron-tit{padding:0}
@@ -1379,6 +1379,8 @@ document.addEventListener('DOMContentLoaded', function(){
   .retrato img:is([src*="martires"],[src*="castellanos"]){aspect-ratio:auto; object-fit:contain}
   @media (min-width:112.5rem){ .numeros{margin-top:9rem} .numeros h2{font-size:4.4rem; line-height:1.04; letter-spacing:-.02em; margin-bottom:1.6rem} .nu-cuadros{grid-template-columns:repeat(4,minmax(0,1fr)); gap:3rem 3.4rem} }
   @media print{ .numeros{break-before:page; margin-top:0; padding:5mm 5mm 0} .nu-cuadros > div{break-inside:avoid} .nu-barras i,.nu-barras i::before{print-color-adjust:exact; -webkit-print-color-adjust:exact} }
+  .velo{position:fixed; inset:0; z-index:5; background:var(--terreno); opacity:0; pointer-events:none}
+  @media print{ .velo{display:none} }
 </style>
 
 <main class="plano">
@@ -4881,15 +4883,16 @@ document.addEventListener('DOMContentLoaded', function(){
     var el = document.getElementById(a.getAttribute('data-sec'));
     return [a, el ? (el.closest('section') || el) : null];
   }).filter(function(t){ return t[1]; });
-  var pedido = false;
+  var pedido = false, marcado;
   function mirar(){
     pedido = false;
     var linea = innerHeight * 0.35, activo = null;
     tramos.forEach(function(t){ if (t[1].getBoundingClientRect().top <= linea) activo = t[0]; });
-    tramos.forEach(function(t){
+    if (activo !== marcado) tramos.forEach(function(t){
       if (t[0] === activo) t[0].setAttribute('aria-current', 'location');
       else t[0].removeAttribute('aria-current');
     });
+    marcado = activo;
     nav.classList.toggle('visible', tramos[0][1].getBoundingClientRect().top < innerHeight * 0.5);
   }
   function pedir(){ if (!pedido){ pedido = true; requestAnimationFrame(mirar); } }
@@ -5089,6 +5092,7 @@ document.addEventListener('DOMContentLoaded', function(){
     panel.hidden = false;
     panel.parentNode.classList.add('con-camino');
     tit.focus({preventScroll: true});
+    window.saltoLargo && saltoLargo(document.getElementById('abanico-zoom'));
     document.getElementById('abanico-zoom').scrollIntoView({block: 'start'});
   }
   function nota(id){
@@ -5772,5 +5776,39 @@ document.addEventListener('DOMContentLoaded', function(){
     if (f.getBoundingClientRect().top > innerHeight * .7){ f.classList.add('espera'); io.observe(f); }
   });
   addEventListener('beforeprint', function(){ todos.forEach(function(f){ f.classList.remove('espera'); }); });
+})();
+</script>
+<script>
+/* Saltos largos: en vez de deslizarse por medio libro, van directo y la pantalla entra con un fundido. */
+(function(){
+  var quieto = matchMedia('(prefers-reduced-motion:reduce)'), raiz = document.documentElement;
+  var velo = document.createElement('div');
+  velo.className = 'velo'; velo.setAttribute('aria-hidden', 'true'); document.body.append(velo);
+  var clic = 0;
+  function preparar(el){
+    if (el && Math.abs(el.getBoundingClientRect().top) >= innerHeight * 2) directo();
+  }
+  function directo(){
+    if (quieto.matches) return;
+    var desde = scrollY, reloj;
+    function listo(){ clearTimeout(reloj); removeEventListener('scroll', llego); raiz.style.scrollBehavior = ''; }
+    function llego(){
+      if (Math.abs(scrollY - desde) < innerHeight) return;
+      velo.animate([{opacity: 1}, {opacity: 0}], {duration: 320, easing: 'cubic-bezier(.16,1,.3,1)'});
+      listo();
+    }
+    raiz.style.scrollBehavior = 'auto';
+    addEventListener('scroll', llego, {passive: true});
+    reloj = setTimeout(listo, 400);
+  }
+  window.saltoLargo = preparar;
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    clic = performance.now();
+    preparar(document.getElementById(a.getAttribute('href').slice(1)));
+  }, true);
+  /* Atrás y adelante también van directo. */
+  addEventListener('popstate', function(){ if (performance.now() - clic > 300) directo(); });
 })();
 </script>
