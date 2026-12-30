@@ -1266,9 +1266,10 @@ document.addEventListener('DOMContentLoaded', function(){
     .esc-gente a.aca small{color:var(--tinta-2)}
     .esc-gente a.nombre:is(:hover,:focus-visible,.eco){color:var(--laton)}
     .tramo{font-size:1.06rem; line-height:1.68}
-    .tramo + .tramo{margin-top:2.4rem; padding-top:2.4rem; border-top:1px solid var(--linea)}
-    .tramo.cols{columns:2; column-gap:3.6rem; column-rule:1px solid var(--linea)}
-    .tramo.par{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:3.6rem; align-items:start}
+    .tramo + .tramo{margin-top:4.2rem}
+    .tramo.entero p{break-inside:avoid}
+    .tramo.cols{columns:2; column-gap:4.5rem}
+    .tramo.par{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:4.5rem; align-items:start}
     .tramo.par > .tramo-fig{grid-column:1; grid-row:1; position:sticky; top:2.6rem}
     .tramo.par.der > .tramo-fig{grid-column:2}
     .tramo p{orphans:3; widows:3; text-wrap:pretty}
@@ -5234,6 +5235,12 @@ document.addEventListener('DOMContentLoaded', function(){
       /* Un resto de pocas líneas se suma al tramo anterior. */
       var u = caja.lastChild, p = u && u.previousSibling;
       if (p && p.matches('.cols') && u.matches('.cols') && u.offsetHeight < innerHeight * .16){ p.append.apply(p, u.childNodes); u.remove(); }
+      /* Ningún párrafo salta de una columna a la otra, salvo que el tramo quede muy desparejo. */
+      caja.querySelectorAll('.cols').forEach(function(t){
+        var alto = t.offsetHeight;
+        t.classList.add('entero');
+        if (t.offsetHeight > alto * 1.35) t.classList.remove('entero');
+      });
     }
     function armar(c){
       c.orden = [].slice.call(c.rel.children);
