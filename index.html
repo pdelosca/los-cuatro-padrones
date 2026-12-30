@@ -1030,7 +1030,86 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   dialog.visor .visor-cerrar:hover{border-color:var(--laton); color:var(--laton)}
   .abanico .sec.cruce{stroke:var(--laton); stroke-width:1.6}
-  @media print{ dialog.visor{display:none!important} }
+  .abanico.con-rastro .sec{opacity:.24; transition:opacity .16s ease, stroke .16s ease}
+  .abanico.con-rastro .sec.en-rastro{opacity:1; stroke:var(--laton); stroke-width:1.8}
+  .abanico.con-rastro text{opacity:.28; transition:opacity .16s ease}
+  .abanico.con-rastro text.en-rastro{opacity:1}
+
+  /* ---------- vitrina: entrar por una historia ---------- */
+  .puertas{margin:2.2rem 0 2.6rem; padding:1.4rem 0; border-top:1px solid var(--linea); border-bottom:1px solid var(--linea)}
+  .puertas h2{
+    font-family:var(--rotulo); font-size:.78rem; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--tinta-3); margin:0 0 .9rem;
+  }
+  .puertas-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(15.5rem, 1fr));
+    gap:.65rem; list-style:none; margin:0; padding:0;
+  }
+  .puertas-grid a{
+    display:block; padding:.7rem .85rem; border:1px solid var(--linea);
+    text-decoration:none; color:var(--tinta); background:transparent;
+    transition:border-color .16s ease, background-color .16s ease;
+  }
+  .puertas-grid a:hover,.puertas-grid a:focus-visible{border-color:var(--laton); background:rgba(154,114,56,.06); outline:none}
+  .puertas-grid .pu-ano{display:block; font-family:var(--rotulo); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--laton); margin-bottom:.2rem}
+  .puertas-grid strong{display:block; font-size:.94rem; line-height:1.3; font-weight:600}
+  .puertas-grid span.pu-sub{display:block; font-size:.82rem; line-height:1.35; color:var(--tinta-3); margin-top:.2rem}
+  p[id^="esc-"]:target{background:rgba(154,114,56,.12); box-shadow:-8px 0 0 rgba(154,114,56,.12), 8px 0 0 rgba(154,114,56,.12); transition:background-color .4s ease}
+
+  /* ---------- cruces invisibles ---------- */
+  .cruces{margin:2rem 0 2.4rem; padding:1.2rem 1.3rem; border:1px solid var(--linea-fuerte); background:rgba(154,114,56,.035)}
+  .cruces h3{
+    font-family:var(--rotulo); font-size:.8rem; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--tinta-2); margin:0 0 .9rem;
+  }
+  .cruces-lista{list-style:none; margin:0; padding:0; display:grid; gap:.75rem}
+  .cruces-lista li{
+    display:grid; grid-template-columns:6.2rem 1fr; gap:.35rem .9rem;
+    padding-top:.7rem; border-top:1px solid var(--linea); font-size:.9rem; line-height:1.45;
+  }
+  .cruces-lista li:first-child{border-top:none; padding-top:0}
+  .cruces-lista .cr-ano{font-family:var(--rotulo); font-size:.78rem; font-weight:700; letter-spacing:.06em; color:var(--laton)}
+  .cruces-lista .cr-ramas{display:block; font-family:var(--rotulo); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--tinta-3); margin-bottom:.15rem}
+  .cruces-lista a{color:var(--tinta); text-decoration:underline; text-decoration-color:var(--linea-fuerte); text-underline-offset:2px}
+  .cruces-lista a:hover{color:var(--laton); text-decoration-color:var(--laton)}
+  @media (max-width:36rem){ .cruces-lista li{grid-template-columns:1fr} }
+
+  /* ---------- linea de tiempo viva ---------- */
+  .tl-barra-ctl{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; margin:.7rem 0 .4rem}
+  .tl-filtros{display:flex; flex-wrap:wrap; gap:.35rem}
+  .tl-filtros button,.tl-play,.pc-btn{
+    border:1px solid var(--linea-fuerte); background:transparent; color:var(--tinta-2);
+    font-family:var(--rotulo); font-size:.74rem; letter-spacing:.08em; text-transform:uppercase;
+    padding:.3rem .62rem; cursor:pointer; transition:border-color .15s ease, color .15s ease, background-color .15s ease;
+  }
+  .tl-filtros button:hover,.tl-play:hover,.pc-btn:hover{border-color:var(--laton); color:var(--laton)}
+  .tl-filtros button[aria-pressed="true"],.tl-play[aria-pressed="true"],.pc-btn[aria-pressed="true"]{
+    background:var(--tinta); color:var(--papel); border-color:var(--tinta);
+  }
+  .tl-vidas li.tl-oculto{display:none}
+
+  /* ---------- herramientas del padron (perspectiva, parentesco, gedcom) ---------- */
+  .pc-herramientas{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1rem 0 1.1rem}
+  .calc-par{margin:.8rem 0 1.2rem; border:1px solid var(--linea); padding:.65rem .9rem; max-width:var(--medida)}
+  .calc-par summary{
+    font-family:var(--rotulo); font-size:.78rem; font-weight:700; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--tinta-2); cursor:pointer;
+  }
+  .calc-par-cuerpo{margin-top:.75rem; display:grid; gap:.6rem}
+  .calc-par-fila{display:flex; flex-wrap:wrap; align-items:center; gap:.45rem}
+  .calc-par input{
+    width:7.5rem; padding:.32rem .5rem; border:1px solid var(--linea-fuerte);
+    background:var(--papel); color:var(--tinta); font-family:inherit; font-size:.88rem;
+  }
+  .calc-par-ej{display:flex; flex-wrap:wrap; gap:.35rem}
+  .calc-par-ej button{
+    border:1px solid var(--linea); background:transparent; color:var(--tinta-3);
+    font-family:var(--rotulo); font-size:.72rem; padding:.22rem .5rem; cursor:pointer;
+  }
+  .calc-par-ej button:hover{border-color:var(--laton); color:var(--tinta)}
+  .calc-par-res{margin:.2rem 0 0; font-size:.9rem; line-height:1.5; color:var(--tinta)}
+
+  @media print{ dialog.visor,.puertas,.tl-barra-ctl,.pc-herramientas,.calc-par{display:none!important} }
 </style>
 
 <main class="plano">
@@ -1054,6 +1133,20 @@ document.addEventListener('DOMContentLoaded', function(){
       <div class="campo"><dt>Levantado sobre</dt><dd>Actas civiles y parroquiales, censos, escrituras y prensa</dd></div>
     </dl>
   </header>
+
+  <section class="puertas" aria-labelledby="t-puertas">
+    <h2 id="t-puertas">Entrar por una historia</h2>
+    <ul class="puertas-grid">
+      <li><a href="#esc-colonia"><span class="pu-ano">1823 · Colonia</span><strong>La explosión de la iglesia</strong><span class="pu-sub">Un rayo vuela el depósito de pólvora y el yerno preside el Cabildo abierto.</span></a></li>
+      <li><a href="#esc-carbajo"><span class="pu-ano">1740–1784 · Montevideo y Malvinas</span><strong>El corsario y el ingeniero</strong><span class="pu-sub">Cinco campañas contra argelinos, Malvinas y el solar del Palacio Gómez.</span></a></li>
+      <li><a href="#esc-minuan"><span class="pu-ano">1730–1732 · Montevideo</span><strong>La guerra y la paz minuana</strong><span class="pu-sub">Un antepasado desata el conflicto y otro negocia la paz con el cacique Tacú.</span></a></li>
+      <li><a href="#esc-vielma"><span class="pu-ano">1753–1775 · Canelones</span><strong>El testamento trucho</strong><span class="pu-sub">Quince días en la Ciudadela y un falso heredero rechazado nueve años después.</span></a></li>
+      <li><a href="#esc-penarol"><span class="pu-ano">1765–1790 · Miguelete</span><strong>Por qué Peñarol se llama Peñarol</strong><span class="pu-sub">Un pífano piamontés, inquilino de otro antepasado, bautiza un barrio entero.</span></a></li>
+      <li><a href="#esc-santo"><span class="pu-ano">1589 · Asunción y Buenos Aires</span><strong>La hermana de un santo</strong><span class="pu-sub">Mariana González de Santa Cruz y nueve mujeres seguidas hasta el siglo XIX.</span></a></li>
+      <li><a href="#esc-pintado"><span class="pu-ano">1751–1768 · Montevideo</span><strong>El acta raspada y el sargento</strong><span class="pu-sub">«Algo mal visto por cumplir con puntualidad» y cinco hijos naturales.</span></a></li>
+      <li><a href="#esc-fitito"><span class="pu-ano">Siglo XX · Montevideo</span><strong>El Fitito sin frenos por Garibaldi</strong><span class="pu-sub">Lala, la pierna en la azotea, el Hospital Maciel y una cuadra contra la pared.</span></a></li>
+    </ul>
+  </section>
 
   <!-- ================= TERRITORIO ================= -->
   <section class="territorio" aria-labelledby="t-territorio">
@@ -1383,7 +1476,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
         <p>
           Apenas jurada, lo eligieron diputado por
-          Durazno: entró a la Primera Legislatura el <span class="anio">23 de octubre de 1830</span>. Nunca dejó de ser hombre de campo: en diciembre de <span class="anio">1838</span>, según la <em>Revista Oficial</em>, un Felipe de los Campos, casi seguro él, entró 215 vacunos a Montevideo. Casi cincuenta años después de la Jura, el 18 de julio de <span class="anio">1879</span>, el periódico <em>La Trinidad</em> contó que la banda de música del pueblo fue a felicitarlo a su casa por haber sido quien tomó el juramento en el año 30.
+          Durazno: entró a la Primera Legislatura el <span class="anio">23 de octubre de 1830</span>. Nunca dejó de ser hombre de campo: en diciembre de <span class="anio">1838</span>, según la <em>Revista Oficial</em>, un Felipe de los Campos, casi seguro él, entró 215 vacunos a Montevideo.
         </p>
 
         <p>
@@ -1471,7 +1564,7 @@ document.addEventListener('DOMContentLoaded', function(){
           nueve hijos.
         </p>
 
-        <p>
+        <p id="esc-minuan">
           Los abuelos de Gertrudis se conocen por Apolant. <a class="nombre" href="#pc-268" data-f="268">Domingo Martínez</a>, portugués, era soldado en la Colonia del Sacramento y desertó. En <span class="anio">1729</span> se casó en Montevideo con <a class="nombre" href="#pc-269" data-f="269">Feliciana de la Sierra</a>, recién llegada de Tenerife con sus padres. En septiembre de <span class="anio">1730</span> mató a un minuán que, con otros dos, le había robado un caballo. Los minuanes atacaron las estancias, y Apolant lo señala como causante indirecto de esa guerra. El gobernador Zabala escribió que merecía "el mayor castigo", pero Martínez ya había vuelto a refugiarse en la Colonia. Los otros abuelos, <a class="nombre" href="#pc-270" data-f="270">Antonio Cuello</a> y <a class="nombre" href="#pc-271" data-f="271">María del Rosario Castellano</a>, se casaron ese mismo <span class="anio">1729</span> y también se fueron. Ella volvió viuda, después de <span class="anio">1762</span>, y murió en Montevideo en <span class="anio">1780</span>.
         </p>
 
@@ -2165,7 +2258,7 @@ document.addEventListener('DOMContentLoaded', function(){
           Congreso Cisplatino. Era el mismo congreso para el que ese año, en San José, Pedro de los Campos, el hermano de Felipe Pascual, había ayudado a elegir representante.
         </p>
 
-        <p>
+        <p id="esc-colonia">
           José Alagón murió dos años después, en una desgracia que los vecinos venían avisando. Las tropas portuguesas guardaban la pólvora en la única iglesia de Colonia, y el pueblo había pedido que la sacaran de ahí. El 14 de diciembre de <span class="anio">1823</span> por la mañana, en plena tormenta, un rayo cayó en el depósito y voló el templo. Los electores que habían ido a votar diputado se salvaron por ocho minutos, según escribió dos días después uno de los que estaban, Julián de Gregorio Espinosa, a Fructuoso Rivera. La partida de entierro de ese mismo día, firmada por fray Joaquín José de Landa en el libro parroquial de Colonia, da la prueba completa: enterraron juntos a seis víctimas de la ruina de la Iglesia Matriz, y el primero de la lista es "Don José Alagón, natural de esta Ciudad, casado con Doña Francisca Crosa".
         </p>
 
@@ -2183,7 +2276,7 @@ document.addEventListener('DOMContentLoaded', function(){
           Los bautismos de dos hermanos de Juana, uno en Las Piedras en <span class="anio">1795</span> y otro en Colonia en <span class="anio">1804</span>, nombran a sus cuatro abuelos, y los dos abuelos varones habían sido soldados del rey. El paterno era <a class="nombre" href="#pc-388" data-f="388">Fulgencio Alagón</a>, un valenciano llegado al Río de la Plata en <span class="anio">1736</span>. Peleó contra los portugueses, hizo las dos campañas de Misiones y el sitio de Colonia de <span class="anio">1763</span>, y murió en Colonia en <span class="anio">1780</span>, capitán de dragones retirado; su mujer, <a class="nombre" href="#pc-389" data-f="389">Isabel Casero</a>, era porteña, de una familia que ya estaba en Buenos Aires antes de <span class="anio">1649</span>. Según Apolant, una prima hermana de ella fue la abuela materna de Manuel Belgrano. En abril de <span class="anio">1763</span> mandaba la fortaleza de Santa Teresa cuando llegaron las familias isleñas que Cevallos sacaba de Río Grande, y le escribió al general que ninguna quería volver atrás. Esas familias fundaron San Carlos, el pueblo donde medio siglo después bautizarían a sus hijos los Silveira del padrón IV. Doce años más tarde, en abril de <span class="anio">1775</span>, uno de sus hijos, Antonio Alagón, murió atacado por dos jaguares en el Potrerillo de Santa Teresa; el comandante del fuerte le escribió el parte oficial al gobernador Vértiz.
         </p>
 
-        <p>
+        <p id="esc-penarol">
           El materno era <a class="nombre" href="#pc-390" data-f="390">Juan Bautista Crosa</a>, hijo de un abogado de Pinerolo, en el Piamonte. Llegó en <span class="anio">1765</span> como pífano del regimiento de Mallorca, con su mujer, Francisca Pérez Bracamán, y en <span class="anio">1775</span> compró una chacra sobre el Miguelete. Tres años antes, en el Padrón Aldecoa de <span class="anio">1772</span>, ya licenciado como pulpero, vivía en una casa que pertenecía a otro antepasado de este mismo libro, el ingeniero Francisco Rodríguez Cardoso; en <span class="anio">1774</span> tramitó en Pinerolo una limpieza de sangre en italiano donde consta que había salido de su ciudad en <span class="anio">1751</span>. En Montevideo lo llamaban por su ciudad, Piñerol, y el apodo terminó en Peñarol: fue el apellido de sus hijos y es el nombre del barrio. Murió allí en <span class="anio">1790</span>, y Apolant todavía vio su lápida entre las ruinas de la capilla de Nuestra Señora de las Angustias. Lo que Apolant no supo es que tuvo una hija Francisca: la dejan escrita los bautismos de sus nietos Alagón.
         </p>
 
@@ -2581,11 +2674,11 @@ document.addEventListener('DOMContentLoaded', function(){
           sitiadores.
         </p>
 
-        <p>
+        <p id="esc-carbajo">
           El padre de Josefa, <a class="nombre" href="#pc-410" data-f="410">Juan Antonio Carbajo</a>, había entrado a la Marina a los dieciséis años, hizo cinco campañas en corso contra argelinos y llegó al Río de la Plata en <span class="anio">1762</span> en la fragata <em>La Victoria</em>. Combatió en Colonia, sirvió en Santa Teresa y estuvo destinado en las Islas Malvinas hasta <span class="anio">1773</span>. En <span class="anio">1784</span> se retiró a Montevideo por "asma incurable" y vivió en una casa de dos plantas, calle por medio con la de José Manuel Pérez Castellano, que les había donado su suegro. Ese suegro, Francisco Rodríguez Cardoso, llegado en <span class="anio">1740</span> como delineador pago de su tío Diego, ocupó el solar de la actual esquina de 25 de Mayo y Juan Carlos Gómez, donde hoy está el Palacio Gómez, y en <span class="anio">1757</span> aconsejó el traslado definitivo de Maldonado. En <span class="anio">1771</span> sus superiores lo sacaron de las fortificaciones por considerarlo "limitadísimo de talentos", pero tenía diez mil vacunos en su estancia del arroyo de la Virgen; murió de golpe en Buenos Aires en <span class="anio">1774</span> dejando una testamentaría de cuatrocientas ochenta y seis fojas y una hija natural a la que el virrey Vértiz ordenó pagar mil quinientos pesos sin réplica. Lo cuenta Apolant.
         </p>
 
-        <p>
+        <p id="esc-santo">
           La mujer del ingeniero, <a class="nombre" href="#pc-823" data-f="823">Juana María de Rivas</a>, era porteña, y por ella se llega más lejos que por cualquier otro lado: hasta la hermana de un santo. Roque González de Santa Cruz era jesuita. Nació en Asunción, fundó reducciones entre los guaraníes y lo mataron en Caaró, hoy Brasil, en noviembre de <span class="anio">1628</span>. Lo canonizaron en <span class="anio">1988</span>, en su propia ciudad. El padre, <a class="nombre" href="#pc-105470" data-f="105470">Bartolomé González de Villaverde</a>, de León, había venido con las expediciones de Mendoza y de Cabeza de Vaca; es el antepasado más lejano de este libro, dieciséis generaciones antes que Pablo. De Roque no viene nadie. Los Nin vienen de <a class="nombre" href="#pc-52735" data-f="52735">Mariana</a>, su hermana<a class="ast" id="ra-31" href="#nota-3-15" aria-label="Nota: Mariana, la hermana del santo">*</a>. Estudios posteriores, como los de Rafael Carbonell de Masy, confirman ese parentesco y señalan además que la madre de ambos, María de Santa Cruz, habría tenido ascendencia indígena; Mariana otorgó testamento en Buenos Aires en <span class="anio">1623</span> y dejó la estancia del Cabezuelo.
         </p>
 
@@ -2601,7 +2694,7 @@ document.addEventListener('DOMContentLoaded', function(){
           Ramón se casó en <span class="anio">1838</span> con María Gregoria Calatayud, Mariquita, que venía del otro bando. Sus abuelos, Pedro Calatayud y Simona Illescas, porteños, habían salido en diciembre de <span class="anio">1811</span> con la gente de Artigas: el padrón del Éxodo los anota con cinco carruajes y diecisiete personas. En mayo de <span class="anio">1813</span>, con Montevideo otra vez sitiado, bautizaron a una hija en las Tres Cruces, en el campamento frente a la ciudad. El cura anotó que el abuelo paterno, Miguel Francisco Calatayud, había nacido en Atzeneta, en el reino de Valencia, y que la madrina, por poder, era Teresa Cruz, la que después se casaría con su hijo Esteban. Así, con cinco meses de diferencia, un bisabuelo de María Elena murió defendiendo la ciudad y un tatarabuelo bautizaba a una hija en el campamento de enfrente. Lo cuentan Apolant y los libros parroquiales. El censo de propiedades de Colonia de <span class="anio">1825</span> anota además a un Pedro Calatayud de veinticinco años, soltero, con estancia al lado de la de su padre, otro Pedro. Si es el del Éxodo, el hijo sería un hermano menor de Esteban.
         </p>
 
-        <p>
+        <p id="esc-vielma">
           Por el lado de Teresa Cruz la familia deja dos pleitos de época que rescató Apolant. Su abuelo, <a class="nombre" href="#pc-828" data-f="828">Juan de la Cruz</a>, había llegado con veinte años en <span class="anio">1751</span> como tripulante del navío que trajo al primer gobernador de Montevideo, José Joaquín de Viana, y se casó con la nieta de <a class="nombre" href="#pc-3319" data-f="3319">Agustina Vielma</a>. Cuando Agustina murió sin testamento en su estancia del arroyo de la Virgen en <span class="anio">1766</span>, nueve años después un arrimado llamado Matías Álvarez apareció ante la justicia con un testamento falso que lo nombraba coheredero; el juzgado se lo rechazó. Era el mismo Matías Álvarez que en julio de <span class="anio">1753</span> había pasado quince días preso en la Ciudadela junto al yerno de Agustina, <a class="nombre" href="#pc-1658" data-f="1658">Gaspar Rodríguez</a>, por no avisar a las autoridades cuando un peón apuñaló a otro en una partida de juego en su casa de Canelones.
         </p>
 
@@ -2919,7 +3012,7 @@ document.addEventListener('DOMContentLoaded', function(){
           Carlos murió en el Hospital Italiano de Montevideo el 4 de septiembre de <span class="anio">1924</span>, y el permiso para enterrarlo lo dio la parroquia de Villa Colón, el mismo barrio de los Nin y de los de los Campos. Su viuda, Elena, quedó en Minas, donde murió el 15 de febrero de <span class="anio">1942</span>.
         </p>
 
-        <p>
+        <p id="esc-pintado">
           Por el lado de los Fernández también se llega a los primeros pobladores de Montevideo, según Apolant. <a class="nombre" href="#pc-1934" data-f="1934">Silvestre Pérez Bravo</a>, del Sauzal, en Tenerife, llegó en <span class="anio">1726</span> con cincuenta y un años, su segunda mujer y los hijos de los dos matrimonios. Le tocaron media cuadra en la ciudad y una chacra en el Miguelete, y nunca tuvo un cargo. <a class="nombre" href="#pc-1930" data-f="1930">Juan Bautista de Saa</a> vino en <span class="anio">1729</span> con la segunda tanda de canarios y le pasó al revés: fue ocho veces cabildante, y no sabía firmar. Todavía vivía en <span class="anio">1776</span>, con cerca de ochenta y ocho años. Una nieta de Silvestre, <a class="nombre" href="#pc-483" data-f="483">Juana Rosa Valenzuela</a>, y un nieto de Juan Bautista, <a class="nombre" href="#pc-482" data-f="482">Luis de la Cruz Pintado</a>, son los padres de <a class="nombre" href="#pc-241" data-f="241">Anastasia</a>, la abuela de Teodoro. El padre de Luis, <a class="nombre" href="#pc-964" data-f="964">Francisco Pintado</a>, era un sargento manchego a quien el gobernador Viana recomendó para el ascenso en <span class="anio">1751</span> con una frase llamativa: estaba "algo mal visto por haber cumplido con la mayor puntualidad". Con María de Saa, abandonada por su marido portugués, tuvo cinco hijos naturales; en el expediente de bodas de una de las hijas, en <span class="anio">1768</span>, alguien raspó el papel donde decía "hija natural" para escribir "hija legítima".
         </p>
 
@@ -3046,7 +3139,7 @@ document.addEventListener('DOMContentLoaded', function(){
           hervir para quedarse con los huesos y estudiar anatomía. Sacó tan buenas notas que en tercero la nombraron ayudante de clase, y en cuarto entró a practicar en el Hospital Maciel, el mismo hospital que había impulsado Mateo Vidal en <span class="anio">1778</span> y donde en <span class="anio">1951</span> había muerto su tía, la Hermana María Ercilia.
         </p>
 
-        <p>
+        <p id="esc-fitito">
           Trabajaba en el hospital por la mañana y tenía consulta por la tarde. A mediados de los
           años setenta, un día de invierno con lluvia, sin empleada y con tres hijos
           con fiebre en casa, Ercilia volvía del hospital en su Fitito por la calle Garibaldi. Al cruzar
@@ -3152,6 +3245,19 @@ document.addEventListener('DOMContentLoaded', function(){
       Décadas después volvieron a aparecer juntos en un papel, esta vez en un acta de matrimonio: la de
       Mario de los Campos y María Ercilia Nin, Erci.
     </p>
+    <div class="cruces" aria-labelledby="t-cruces">
+      <h3 id="t-cruces">Veces en que las ramas se rozaron sin saberlo</h3>
+      <ol class="cruces-lista">
+        <li><span class="cr-ano">1729 · hoy</span><div><span class="cr-ramas">Padrón I ↔ Padrón III</span><a href="#pc-542">Juan Alonso Castellano y María de Mena</a> tuvieron dos hijas, <a href="#pc-271">María del Rosario</a> y <a href="#pc-447">María Felipa</a>: por ese cruce los padres de Pablo son primos séptimos.</div></li>
+        <li><span class="cr-ano">1730–1732</span><div><span class="cr-ramas">Padrón I ↔ Padrón III</span><a href="#esc-minuan">Domingo Martínez</a> desató la primera guerra minuana en septiembre de 1730; dos años después, <a href="#pc-892">José Fernández de Medina</a>, como alcalde de primer voto, negoció la paz con el cacique Tacú.</div></li>
+        <li><span class="cr-ano">1772</span><div><span class="cr-ramas">Padrón III ↔ Padrón III</span><a href="#esc-penarol">Juan Bautista Crosa</a>, el piamontés de Peñarol, vivía como pulpero en una casa propiedad de otro antepasado del libro, el ingeniero <a href="#esc-carbajo">Francisco Rodríguez Cardoso</a>.</div></li>
+        <li><span class="cr-ano">1830</span><div><span class="cr-ramas">Padrón I ↔ Padrón III</span>En el mismo mes de julio, <a href="#h-32">Felipe Pascual de los Campos</a> tomó la Jura de la Constitución en Trinidad, <a href="#h-98">Francisco Aguilar y Leal</a> en Maldonado y <a href="#pc-106">Eugenio Aberastury</a> organizó los festejos en Paysandú.</div></li>
+        <li><span class="cr-ano">1831</span><div><span class="cr-ramas">Padrón III ↔ Padrón III</span><a href="#pc-96">Esteban Nin</a> y <a href="#pc-408">Pedro Calatayud</a> firmaron juntos en la Junta Económico-Administrativa de Colonia para enviar una niña al Colegio Oriental.</div></li>
+        <li><span class="cr-ano">1913</span><div><span class="cr-ramas">Padrón I ↔ Padrón III</span>Dos hijas de Felipe Pascual pidieron una pensión al Senado, y el decreto lleva la firma del secretario <a href="#h-24">Federico Nin Aguilar</a>.</div></li>
+        <li><span class="cr-ano">1778 → 1952</span><div><span class="cr-ramas">Padrón III ↔ Padrón IV</span><a href="#pc-222">Mateo Vidal</a> impulsó el Hospital de Caridad (hoy Maciel); allí murió en 1951 la Hermana María Ercilia y allí hizo sus prácticas de Medicina <a href="#esc-fitito">Lala</a>.</div></li>
+      </ol>
+    </div>
+
     <p>
       Los últimos cinco escalones, de los abuelos de Pablo a sus hijos, con los que viven en dorado:
     </p>
@@ -3191,13 +3297,26 @@ document.addEventListener('DOMContentLoaded', function(){
     <h2 id="t-tiempo">Quiénes vivían en cada año</h2>
     <p class="or-intro">Cada raya es una vida. Van las 44 personas del padrón que tienen nacimiento y muerte; las de comienzo cortado nacieron hacia esa fecha. Mové el año, o elegí uno de los que marcaron a la familia.</p>
     <div class="tl-hechos" role="group" aria-label="Años que marcaron a la familia">
+        <button type="button" data-y="1730" data-t="Domingo Martínez mata a un minuán y desata la guerra; José Fernández de Medina integra el primer Cabildo de Montevideo."><b>1730</b> Primer Cabildo</button>
+        <button type="button" data-y="1775" data-t="Juan Bautista Crosa compra su chacra en el Miguelete (Peñarol) y Antonio Alagón muere en el Potrerillo de Santa Teresa."><b>1775</b> Peñarol</button>
         <button type="button" data-y="1811" data-t="José Martínez de Sierra y Ana de Sosa, pasados los setenta, siguen a Artigas con toda la familia. También los Calatayud, con cinco carruajes y diecisiete personas."><b>1811</b> El Éxodo</button>
+        <button type="button" data-y="1823" data-t="Un rayo vuela el depósito de pólvora de la iglesia de Colonia: muere José Alagón y al día siguiente su yerno Esteban Nin preside el Cabildo abierto."><b>1823</b> Colonia</button>
         <button type="button" data-y="1830" data-t="En la plaza de Trinidad, Felipe Pascual de los Campos les toma juramento a los vecinos. En octubre entra a la primera Legislatura."><b>1830</b> La Jura</button>
         <button type="button" data-y="1843" data-t="Empieza el Sitio de Montevideo. Felipe Pascual deja la estancia y se suma a los defensores."><b>1843</b> El Sitio</button>
         <button type="button" data-y="1864" data-t="La ciudad está sitiada. Federico Aberastury manda la línea del Norte, y la del Oeste tiene su base en una casa de Sacarello."><b>1864</b> Paysandú</button>
         <button type="button" data-y="1886" data-t="El departamento es nuevo y elige diputado a Felipe Robustiano de los Campos, hermano de Sandalio."><b>1886</b> Flores</button>
         <button type="button" data-y="1913" data-t="Dos hijas de Felipe Pascual le piden una pensión al Senado, donde el secretario es Federico Nin Aguilar. Dos ramas se tocan sin saberlo."><b>1913</b> La pensión</button>
         <button type="button" data-y="1946" data-t="Eloy, de Trinidad, y Reina, de Fraile Muerto, se casan en Montevideo el 26 de enero."><b>1946</b> El casamiento</button>
+    </div>
+    <div class="tl-barra-ctl">
+      <div class="tl-filtros" id="tl-filtros" role="group" aria-label="Filtrar línea de tiempo por padrón">
+        <button type="button" data-p="all" aria-pressed="true">Todos</button>
+        <button type="button" data-p="I" aria-pressed="false">Padrón I</button>
+        <button type="button" data-p="II" aria-pressed="false">Padrón II</button>
+        <button type="button" data-p="III" aria-pressed="false">Padrón III</button>
+        <button type="button" data-p="IV" aria-pressed="false">Padrón IV</button>
+      </div>
+      <button type="button" class="tl-play" id="tl-play" aria-pressed="false">Reproducir años</button>
     </div>
     <div class="tl-control">
       <p class="tl-dice" aria-live="polite"><output for="tl-ano">1843</output> <span></span></p>
@@ -3303,6 +3422,28 @@ document.addEventListener('DOMContentLoaded', function(){
         Campos</strong>, y al costado en <strong>Matías</strong> y su hija
         <strong>Antonia</strong>.
       </p>
+      <div class="pc-herramientas" role="group" aria-label="Herramientas del árbol">
+        <button type="button" class="pc-btn" id="pc-persp" aria-pressed="false">Ver parentescos desde Facundo y Camila</button>
+        <button type="button" class="pc-btn" id="btn-gedcom">Descargar árbol (.ged)</button>
+      </div>
+      <details class="calc-par">
+        <summary>¿Cómo se relacionan dos casillas?</summary>
+        <div class="calc-par-cuerpo">
+          <div class="calc-par-fila">
+            <label for="calc-a">Casilla A</label>
+            <input id="calc-a" type="number" min="1" max="262143" value="135">
+            <label for="calc-b">Casilla B</label>
+            <input id="calc-b" type="number" min="1" max="262143" value="223">
+            <button type="button" class="pc-btn" id="calc-ir">Calcular</button>
+          </div>
+          <div class="calc-par-ej">
+            <button type="button" data-a="135" data-b="223">135 y 223 · Ana de Sosa y Juana Medina</button>
+            <button type="button" data-a="2" data-b="3">2 y 3 · Mario y Erci</button>
+            <button type="button" data-a="52735" data-b="1">52735 y 1 · Mariana González y Pablo</button>
+          </div>
+          <p class="calc-par-res" id="calc-res" role="status"></p>
+        </div>
+      </details>
     </div>
 
     <div class="pc-abanico">
@@ -4702,5 +4843,243 @@ document.addEventListener('DOMContentLoaded', function(){
     im.addEventListener('click', abrir);
     im.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
   });
+})();
+</script>
+<script>
+/* Mejoras interactivas: iluminacion de linaje en el abanico, linea de tiempo viva,
+   perspectiva Facundo y Camila, calculador de parentesco y descarga GEDCOM. */
+(function(){
+  /* 1. Iluminacion viva de linaje al pasar el cursor por el abanico (con implexo 135/223). */
+  var fan = document.querySelector('svg.abanico');
+  if (fan){
+    var mapaSec = {};
+    fan.querySelectorAll('.sec.lleno').forEach(function(s){
+      var t = s.querySelector('title'), n = t && parseInt(t.textContent, 10);
+      if (n) mapaSec[n] = s;
+    });
+    function limpiarRastro(){
+      fan.classList.remove('con-rastro');
+      fan.querySelectorAll('.en-rastro').forEach(function(x){ x.classList.remove('en-rastro'); });
+    }
+    function marcarCadena(n){
+      for (var k = n; k >= 1; k = Math.floor(k / 2)){
+        if (mapaSec[k]) mapaSec[k].classList.add('en-rastro');
+      }
+    }
+    fan.addEventListener('pointerover', function(e){
+      var sec = e.target.closest && e.target.closest('.sec.lleno');
+      if (!sec || fan.closest('.con-camino')) return;
+      var t = sec.querySelector('title'), n = t && parseInt(t.textContent, 10);
+      if (!n) return;
+      limpiarRastro();
+      fan.classList.add('con-rastro');
+      marcarCadena(n);
+      if (n === 135) marcarCadena(223);
+      else if (n === 223) marcarCadena(135);
+    });
+    fan.addEventListener('pointerleave', limpiarRastro);
+  }
+
+  /* 2. Linea de tiempo viva: filtros por padron y reproduccion automatica. */
+  var tlFiltros = document.getElementById('tl-filtros');
+  var tlPlay = document.getElementById('tl-play');
+  var tlRange = document.getElementById('tl-ano');
+  if (tlFiltros){
+    var actualP = '', rows = document.querySelectorAll('.tl-vidas > li');
+    rows.forEach(function(li){
+      if (li.classList.contains('tl-padron')){
+        var sp = li.querySelector('span');
+        actualP = sp ? sp.textContent.trim() : '';
+      }
+      li.dataset.padron = actualP;
+    });
+    tlFiltros.addEventListener('click', function(e){
+      var btn = e.target.closest('button[data-p]');
+      if (!btn) return;
+      var sel = btn.dataset.p;
+      tlFiltros.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      rows.forEach(function(li){
+        li.classList.toggle('tl-oculto', sel !== 'all' && li.dataset.padron !== sel);
+      });
+    });
+  }
+  if (tlPlay && tlRange){
+    var timer = 0;
+    function parar(){
+      clearInterval(timer); timer = 0;
+      tlPlay.setAttribute('aria-pressed', 'false');
+      tlPlay.textContent = 'Reproducir años';
+    }
+    tlPlay.addEventListener('click', function(){
+      if (timer){ parar(); return; }
+      tlPlay.setAttribute('aria-pressed', 'true');
+      tlPlay.textContent = 'Pausar';
+      if (Number(tlRange.value) >= Number(tlRange.max)) tlRange.value = tlRange.min;
+      timer = setInterval(function(){
+        var v = Number(tlRange.value) + 2;
+        if (v > Number(tlRange.max)){ v = Number(tlRange.max); parar(); }
+        tlRange.value = v;
+        tlRange.dispatchEvent(new Event('input', {bubbles: true}));
+      }, 140);
+    });
+    tlRange.addEventListener('pointerdown', function(){ if (timer) parar(); });
+  }
+
+  /* 3. Perspectiva Facundo y Camila sobre fichas emergentes y panel de camino. */
+  var btnPersp = document.getElementById('pc-persp');
+  var modoHijos = false;
+  function textoParaHijos(txt){
+    if (!txt) return txt;
+    return txt
+      .replace(/\bPadre de Pablo\b/g, 'Abuelo paterno de Facundo y Camila')
+      .replace(/\bMadre de Pablo\b/g, 'Abuela paterna de Facundo y Camila')
+      .replace(/\bAbuelo paterno de Pablo\b/g, 'Bisabuelo de Facundo y Camila')
+      .replace(/\bAbuela paterna de Pablo\b/g, 'Bisabuela de Facundo y Camila')
+      .replace(/\bAbuelo materno de Pablo\b/g, 'Bisabuelo de Facundo y Camila')
+      .replace(/\bAbuela materna de Pablo\b/g, 'Bisabuela de Facundo y Camila')
+      .replace(/\bBisabuelo (paterno|materno) de Pablo\b/g, 'Tatarabuelo de Facundo y Camila')
+      .replace(/\bBisabuela (paterna|materna) de Pablo\b/g, 'Tatarabuela de Facundo y Camila')
+      .replace(/\bTatarabuelo (paterno|materno) de Pablo\b/g, 'Trastatarabuelo de Facundo y Camila')
+      .replace(/\bTatarabuela (paterna|materna) de Pablo\b/g, 'Trastatarabuela de Facundo y Camila')
+      .replace(/\bTrastatarabuelo (paterno|materno) de Pablo\b/g, 'Antepasado (7.ª gen.) de Facundo y Camila')
+      .replace(/\bTrastatarabuela (paterna|materna) de Pablo\b/g, 'Antepasada (7.ª gen.) de Facundo y Camila')
+      .replace(/de Pablo\b/g, 'de Facundo y Camila');
+  }
+  if (btnPersp){
+    var obs = new MutationObserver(function(){
+      if (!modoHijos) return;
+      var rol = document.querySelector('#emerge .ef-rol');
+      if (rol && /de Pablo/.test(rol.textContent)) rol.textContent = textoParaHijos(rol.textContent);
+      var camTit = document.getElementById('cam-tit');
+      if (camTit && /a Pablo$/.test(camTit.textContent)) camTit.textContent = camTit.textContent.replace(/a Pablo$/, 'a Facundo y Camila');
+    });
+    var emerge = document.getElementById('emerge'), cam = document.getElementById('camino');
+    if (emerge) obs.observe(emerge, {childList: true, subtree: true});
+    if (cam) obs.observe(cam, {childList: true, subtree: true});
+    btnPersp.addEventListener('click', function(){
+      modoHijos = !modoHijos;
+      btnPersp.setAttribute('aria-pressed', modoHijos ? 'true' : 'false');
+      btnPersp.textContent = modoHijos ? 'Viendo desde Facundo y Camila (volver a Pablo)' : 'Ver parentescos desde Facundo y Camila';
+    });
+  }
+
+  /* 4. Calculador de parentesco entre dos casillas (incluyendo el implexo Castellano). */
+  var calcIr = document.getElementById('calc-ir');
+  var calcA = document.getElementById('calc-a');
+  var calcB = document.getElementById('calc-b');
+  var calcRes = document.getElementById('calc-res');
+  function nomCasilla(n){
+    var li = document.getElementById('pc-' + n), sp = li && li.querySelector('.pc-nom');
+    return sp ? sp.textContent.trim() : ('Casilla ' + n);
+  }
+  function gen(n){ return Math.floor(Math.log2(n)) + 1; }
+  function calcularParentesco(){
+    var a = parseInt(calcA.value, 10), b = parseInt(calcB.value, 10);
+    if (!a || !b || a < 1 || b < 1){ calcRes.textContent = 'Ingresá dos números de casilla válidos.'; return; }
+    var nA = nomCasilla(a), nB = nomCasilla(b);
+    if (a === b){ calcRes.textContent = 'Es la misma casilla: ' + nA + ' (#' + a + ').'; return; }
+    /* Casos especiales del implexo Castellano (542/543 = 894/895) */
+    if ((a === 542 && b === 894) || (a === 894 && b === 542) || (a === 543 && b === 895) || (a === 895 && b === 543)){
+      calcRes.textContent = nA + ' (#' + a + ') y ' + nB + ' (#' + b + ') son la misma persona: entra al árbol por el Padrón I y por el Padrón III.';
+      return;
+    }
+    if ((a === 271 && b === 447) || (a === 447 && b === 271)){
+      calcRes.textContent = nA + ' (#' + a + ') y ' + nB + ' (#' + b + ') eran hermanas, hijas de Juan Alonso Castellano y María de Mena.';
+      return;
+    }
+    if ((a === 135 && b === 223) || (a === 223 && b === 135)){
+      calcRes.textContent = nA + ' (#' + a + ') y ' + nB + ' (#' + b + ') eran primas hermanas, nietas de Juan Alonso Castellano y María de Mena (542/543 = 894/895).';
+      return;
+    }
+    if ((a === 2 && b === 3) || (a === 3 && b === 2)){
+      calcRes.textContent = nA + ' (#2) y ' + nB + ' (#3) son los padres de Pablo y, además, primos séptimos entre sí por las hermanas Castellano (271 y 447).';
+      return;
+    }
+    /* Relacion directa ascendiente/descendiente en el arbol Sosa */
+    var x = a, y = b, d = 0;
+    if (x > y){ while (x > y){ x = Math.floor(x / 2); d++; } }
+    else { while (y > x){ y = Math.floor(y / 2); d++; } }
+    if (x === y){
+      var mayor = a > b ? nA + ' (#' + a + ')' : nB + ' (#' + b + ')';
+      var menor = a > b ? nB + ' (#' + b + ')' : nA + ' (#' + a + ')';
+      var grados = ['', 'padre o madre', 'abuelo o abuela', 'bisabuelo o bisabuela', 'tatarabuelo o tatarabuela', 'trastatarabuelo o trastatarabuela'];
+      var rol = grados[d] || ('antepasado directo a ' + d + ' generaciones');
+      calcRes.textContent = mayor + ' es ' + rol + ' de ' + menor + '.';
+      return;
+    }
+    if (Math.floor(a / 2) === Math.floor(b / 2)){
+      calcRes.textContent = nA + ' (#' + a + ') y ' + nB + ' (#' + b + ') son matrimonio (padres de ' + nomCasilla(Math.floor(a / 2)) + ', #' + Math.floor(a / 2) + ').';
+      return;
+    }
+    var gA = gen(a), gB = gen(b);
+    calcRes.textContent = nA + ' (#' + a + ', ' + gA + '.ª gen.) y ' + nB + ' (#' + b + ', ' + gB + '.ª gen.) convergen en Pablo (#1) por ramas separadas (distancia: ' + (gA - 1) + ' y ' + (gB - 1) + ' generaciones hasta él).';
+  }
+  if (calcIr){
+    calcIr.addEventListener('click', calcularParentesco);
+    document.querySelectorAll('.calc-par-ej button').forEach(function(b){
+      b.addEventListener('click', function(){
+        calcA.value = b.dataset.a; calcB.value = b.dataset.b; calcularParentesco();
+      });
+    });
+    calcularParentesco();
+  }
+
+  /* 5. Exportar arbol completo en formato GEDCOM 5.5.1 generado al vuelo. */
+  var btnGed = document.getElementById('btn-gedcom');
+  if (btnGed){
+    btnGed.addEventListener('click', function(){
+      var mapId = function(n){ return n === 894 ? 542 : (n === 895 ? 543 : n); };
+      var personas = {}, fams = {};
+      document.querySelectorAll('li[id^="pc-"]').forEach(function(li){
+        var n = parseInt(li.id.slice(3), 10);
+        if (!n) return;
+        var canon = mapId(n);
+        var nom = (li.querySelector('.pc-nom') || {textContent: ''}).textContent.trim();
+        var dato = (li.querySelector('.pc-dato') || {textContent: ''}).textContent.trim();
+        if (!personas[canon]) personas[canon] = {n: canon, nom: nom, dato: dato, sex: canon === 1 ? 'M' : (canon % 2 === 0 ? 'M' : 'F')};
+      });
+      /* Construir familias: padres (2n, 2n+1) de cada n presente */
+      Object.keys(personas).forEach(function(k){
+        var n = Number(k);
+        var p = mapId(n * 2), m = mapId(n * 2 + 1);
+        if (personas[p] || personas[m]){
+          var fid = 'F' + (personas[p] ? p : 0) + '_' + (personas[m] ? m : 0);
+          if (!fams[fid]) fams[fid] = {id: fid, husb: personas[p] ? p : null, wife: personas[m] ? m : null, chils: []};
+          if (fams[fid].chils.indexOf(n) < 0) fams[fid].chils.push(n);
+        }
+      });
+      /* Hijos de Pablo (#1): Facundo y Camila */
+      var out = [
+        '0 HEAD', '1 SOUR LosCuatroPadrones', '2 NAME Los cuatro padrones',
+        '1 GEDC', '2 VERS 5.5.1', '2 FORM LINEAGE-LINKED', '1 CHAR UTF-8'
+      ];
+      Object.keys(personas).sort(function(a, b){ return Number(a) - Number(b); }).forEach(function(k){
+        var p = personas[k];
+        var parts = p.nom.split(/\s+/);
+        var gName = parts.length > 1 ? parts[0] + ' /' + parts.slice(1).join(' ') + '/' : p.nom;
+        out.push('0 @I' + p.n + '@ INDI');
+        out.push('1 NAME ' + gName);
+        out.push('1 SEX ' + p.sex);
+        if (p.dato) out.push('1 NOTE Casilla #' + p.n + ': ' + p.dato.replace(/\s+/g, ' '));
+      });
+      out.push('0 @IFAC@ INDI', '1 NAME Facundo /de los Campos/', '1 SEX M');
+      out.push('0 @ICAM@ INDI', '1 NAME Camila /de los Campos/', '1 SEX F');
+      out.push('0 @F0@ FAM', '1 HUSB @I1@', '1 CHIL @IFAC@', '1 CHIL @ICAM@');
+      Object.keys(fams).forEach(function(fid){
+        var f = fams[fid];
+        out.push('0 @' + f.id + '@ FAM');
+        if (f.husb) out.push('1 HUSB @I' + f.husb + '@');
+        if (f.wife) out.push('1 WIFE @I' + f.wife + '@');
+        f.chils.forEach(function(c){ out.push('1 CHIL @I' + c + '@'); });
+      });
+      out.push('0 TRLR');
+      var blob = new Blob([out.join('\r\n')], {type: 'text/plain;charset=utf-8'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'los-cuatro-padrones.ged';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    });
+  }
 })();
 </script>
