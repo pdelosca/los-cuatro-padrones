@@ -1132,8 +1132,8 @@ document.addEventListener('DOMContentLoaded', function(){
   .or-pt circle.or-onda{fill:none!important}
   @keyframes or-onda{from{transform:scale(1.2); opacity:.9} to{transform:scale(3); opacity:0}}
   .or-hojas.con-viva .rumbo:not(.viva){opacity:.22}
-  .or-hojas .rumbo.viva{opacity:1; stroke-width:2.2; stroke-dasharray:9 6; animation:or-rumbo .9s linear infinite}
-  @keyframes or-rumbo{to{stroke-dashoffset:-15}}
+  .or-hojas .rumbo.viva{opacity:1; stroke-width:2.2; stroke-dasharray:9 6}
+  .or-viajero{fill:var(--tinta); stroke:var(--laton); stroke-width:2; pointer-events:none}
   .or-paseo{grid-column:1 / -1; display:flex; align-items:center; gap:1rem; min-height:2.75rem}
   .or-paseo button{min-height:2.75rem; padding:0 1rem; font-family:var(--rotulo); font-size:.95rem; background:var(--panel); color:var(--tinta); border:1px solid var(--laton); cursor:pointer}
   .or-paseo button:hover{background:rgba(224,177,88,.18)}
@@ -1182,14 +1182,15 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   @media screen and (min-width:112.5rem){
     .cartela-alto{display:grid; grid-template-columns:auto minmax(0,1fr); gap:4rem; align-items:center; text-align:left; padding:2.6rem 3.5rem}
-    .cartela-alto h1{margin:0; font-size:5.4rem}
-    .cartela-alto .bajada{margin:0; max-width:46rem; font-size:1.2rem}
+    .cartela-alto h1{margin:0; font-size:7.4rem; line-height:.98; letter-spacing:-.02em}
+    .cartela-alto .bajada{margin:0; max-width:54rem; font-size:1.5rem; line-height:1.5; text-wrap:pretty}
   }
   @media screen and (min-width:112.5rem){
     .linea-final{display:grid; grid-template-columns:var(--medida) minmax(0,1fr); column-gap:4rem}
     .linea-final > *{grid-column:1}
     .linea-final > h2{grid-column:1 / -1}
-    .linea-final > .cruces{grid-column:2; grid-row:2 / span 30; align-self:start; position:sticky; top:4rem; margin-top:.4rem}
+    .linea-final > .primos{grid-column:1 / -1; grid-row:2}
+    .linea-final > .cruces{grid-column:2; grid-row:3 / span 30; align-self:start; position:sticky; top:4rem; margin-top:.4rem}
   }
   @media screen and (min-width:118.75rem){
     :root{--hoja:min(112rem, 100vw - 24rem)}
@@ -1200,7 +1201,7 @@ document.addEventListener('DOMContentLoaded', function(){
     .leyenda-mapa h2 + p + p,.leyenda-mapa h2 + p + p + p{grid-column:2; grid-row:auto; margin-top:0}
   }
   @media (prefers-reduced-motion:reduce){
-    .or-onda{display:none} .or-hojas .rumbo.viva,a.mv-card{animation:none}
+    .or-onda{display:none} a.mv-card{animation:none}
     .or-pt circle,.or-pt text,.mv-caja{transition:none}
   }
   @media print{ .or-paseo,.mv{display:none} }
@@ -1219,14 +1220,11 @@ document.addEventListener('DOMContentLoaded', function(){
     .relato > .retrato{width:min(17rem, 100% - var(--medida) - 3rem); margin-right:max(0px, 100% - var(--medida) - 20rem)}
   }
   @media screen and (prefers-reduced-motion:no-preference){
-    .por-llegar{opacity:0; transform:translateY(1.2rem); filter:blur(6px)}
-    .llego{transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1), filter .7s cubic-bezier(.22,1,.36,1)}
     dialog.visor[open]{animation:visor-abre .35s cubic-bezier(.22,1,.36,1)}
     @keyframes visor-abre{from{opacity:0; transform:scale(.96); filter:blur(4px)}}
   }
   @media print{
     .lamina,.retrato{box-shadow:none; background:none}
-    .por-llegar{opacity:1; transform:none; filter:none}
   }
 
   /* Contador del mapa. Animación «number pop-in» de transitions.dev, de Jakub Antalik. */
@@ -1237,6 +1235,119 @@ document.addEventListener('DOMContentLoaded', function(){
     .or-cifra i + i{animation-delay:70ms}
     @keyframes cifra-entra{from{opacity:0; transform:translateY(.5rem); filter:blur(2px)}}
   }
+
+  /* ---------- DOBLE PÁGINA: capítulos en monitores grandes ----------
+     Cada generación es una escena: a la izquierda, fijos, el título y su gente;
+     a la derecha, el texto a dos columnas en tramos que entran en una pantalla. */
+  @media screen and (min-width:112.5rem){
+    .mv{display:none}
+    .padron{--riel:clamp(17rem,16vw,21rem); --calle:4rem; margin-top:9rem; background:rgba(11,32,54,.78); box-shadow:0 0 2rem 2rem rgba(11,32,54,.78)}
+    .padron-cartela{grid-template-columns:var(--riel) minmax(0,1fr); column-gap:var(--calle); align-items:end; border:0; background:none}
+    .padron-num{justify-content:flex-start; padding:0; border:0; font-size:9rem; line-height:.78}
+    .padron-tit{padding:0}
+    .padron-tit h2{font-size:5.6rem; line-height:1; letter-spacing:-.02em; margin:0 0 .9rem; text-wrap:balance}
+    .padron-tit .sitio-linea{font-size:1.1rem; letter-spacing:.01em}
+    .padron-cuerpo{border:0}
+    .relato{padding:0}
+    .relato p{max-width:none}
+    .relato p.entrada{margin:3.2rem 0 0 calc(var(--riel) + var(--calle)); max-width:58rem; padding:0; border:0;
+      font-family:var(--didona); font-size:1.95rem; line-height:1.42; text-wrap:pretty}
+    .escena{display:grid; grid-template-columns:var(--riel) minmax(0,1fr); column-gap:var(--calle); margin-top:5rem; padding-top:2.6rem; border-top:1px solid var(--linea-fuerte)}
+    .esc-riel{position:sticky; top:2.6rem; align-self:start; display:flex; flex-direction:column; max-height:calc(100vh - 5.2rem)}
+    .esc-riel h3{margin:0; font-family:var(--didona); font-weight:500; font-size:2.7rem; line-height:1.06; letter-spacing:-.01em; text-wrap:balance}
+    .relato .esc-riel p{margin:.8rem 0 1.8rem; font-family:var(--rotulo); font-size:1.05rem; color:var(--laton)}
+    .esc-gente{list-style:none; margin:0; padding:0; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--linea-fuerte) transparent}
+    .esc-gente a.nombre{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 1rem; padding:.42rem .3rem .42rem 0; border-bottom:1px solid var(--linea);
+      font-size:1.08rem; line-height:1.3; color:var(--tinta-3); text-decoration:none; background:none; transition:color .35s cubic-bezier(.16,1,.3,1), border-color .35s}
+    .esc-gente i{font-style:normal; font-variant-numeric:lining-nums tabular-nums}
+    .esc-gente small{grid-column:1 / -1; font-family:var(--grot); font-size:.82rem; line-height:1.45; color:var(--tinta-3)}
+    .esc-gente a.aca{color:var(--tinta); border-color:var(--laton)}
+    .esc-gente a.aca i{color:var(--laton)}
+    .esc-gente a.aca small{color:var(--tinta-2)}
+    .esc-gente a.nombre:is(:hover,:focus-visible,.eco){color:var(--laton)}
+    .tramo{font-size:1.06rem; line-height:1.68}
+    .tramo + .tramo{margin-top:2.4rem; padding-top:2.4rem; border-top:1px solid var(--linea)}
+    .tramo.cols{columns:2; column-gap:3.6rem; column-rule:1px solid var(--linea)}
+    .tramo.par{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:3.6rem; align-items:start}
+    .tramo.par > .tramo-fig{grid-column:1; grid-row:1; position:sticky; top:2.6rem}
+    .tramo.par.der > .tramo-fig{grid-column:2}
+    .tramo p{orphans:3; widows:3; text-wrap:pretty}
+    .tramo p:last-child{margin-bottom:0}
+    .tramo .lamina,.tramo .hermanos{margin:0; max-width:none; width:auto; box-sizing:border-box}
+    .tramo .lamina img{width:100%; height:auto}
+    .tramo .acta{margin:.4rem 0 1.4rem; break-inside:avoid}
+    .tramo .retrato{float:left; width:13rem; margin:.4rem 1.8rem 1rem 0; box-sizing:border-box}
+    .tramo .galeria{columns:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr); grid-template-rows:auto 1fr; gap:1.6rem; align-items:start; margin:0; width:auto}
+    .tramo .galeria .lamina:nth-child(-n+2){grid-row:1 / span 2}
+    .notas-fuente{columns:3; margin-top:5rem}
+    .origenes-mapa,.tiempo,.linea-final,.padron-completo{margin-top:9rem}
+    :is(.origenes-mapa,.tiempo,.linea-final) > h2{font-size:4.4rem; line-height:1.04; letter-spacing:-.02em; margin-bottom:1.6rem}
+    .linea-final > p{font-size:1.06rem; line-height:1.68}
+  }
+
+  /* ---------- MOVIMIENTO QUE CUENTA ALGO ----------
+     Cada animación agrega un dato: en qué año vas, cuál es la firma, de dónde a dónde
+     viajaron, cómo se alejan y se juntan dos ramas. Sin movimiento, se ve el final. */
+  /* El trazo sobre un documento */
+  .anota{position:relative; display:block}
+  .lamina .anota img{display:block; width:100%; margin:0}
+  .anota svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none}
+  .anota .aro{fill:none; stroke:#c8871a; stroke-width:7; stroke-linecap:round}
+  .anota .marca-texto{fill:none; stroke:#f2b632; stroke-width:33; mix-blend-mode:multiply; opacity:.75}
+  .anota.espera path{stroke-dashoffset:1; stroke-dasharray:1}
+  .anota.va path{stroke-dasharray:1; stroke-dashoffset:0; transition:stroke-dashoffset .9s cubic-bezier(.45,0,.2,1)}
+  .anota.va .marca-texto{transition-duration:.55s}
+  .anota.va path:nth-of-type(2){transition-delay:.5s} .anota.va path:nth-of-type(3){transition-delay:1s}
+
+  /* Primos séptimos */
+  .primos{margin:0 0 3rem; padding:0}
+  .primos a.nombre{color:var(--tinta)}
+  .pr-cuadro{max-width:var(--medida)}
+  .pr-origen,.pr-boda{text-align:center; padding:1rem; border:1px solid var(--laton); font-family:var(--didona); font-size:1.15rem; line-height:1.4}
+  .pr-origen small,.pr-boda small{display:block; margin-top:.3rem; font-family:var(--rotulo); font-size:.92rem; color:var(--tinta-2)}
+  .pr-gen{list-style:none; margin:0; padding:0}
+  .pr-gen li{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:0 .8rem; line-height:1.3; padding:.75rem .9rem; border:solid var(--laton); border-width:0 1px}
+  .pr-gen a:last-child{text-align:right}
+  .pr-gen span{text-align:center; font-family:var(--rotulo); font-size:.92rem; color:var(--laton)}
+  .primos figcaption{margin-top:1rem; max-width:var(--medida); font-size:.95rem; color:var(--tinta-2)}
+  .primos.espera :is(.pr-gen li,.pr-boda){opacity:0}
+  .primos.va :is(.pr-gen li,.pr-boda){transition:opacity .5s cubic-bezier(.16,1,.3,1) calc(var(--g) * 190ms), clip-path .5s cubic-bezier(.16,1,.3,1) calc(var(--g) * 190ms)}
+  .primos.espera :is(.pr-gen li,.pr-boda){clip-path:inset(0 0 100% 0)}
+  .primos.va :is(.pr-gen li,.pr-boda){clip-path:inset(-1px)}
+  @media screen and (min-width:112.5rem){
+    .primos{margin:1rem 0 4.5rem}
+    .pr-cuadro{max-width:none; display:grid; grid-template-columns:17rem minmax(0,1fr) 11rem; align-items:center}
+    .pr-gen{display:grid; grid-template-columns:repeat(7,minmax(0,1fr))}
+    .pr-gen li{grid-template-columns:none; grid-template-rows:4.6rem 7rem 4.6rem; gap:0; padding:0; border:0; text-align:center}
+    .pr-gen a.nombre{align-self:end; justify-self:center; padding:0 .7rem .8rem; line-height:1.25; text-decoration:none; background:none; border:0}
+    .pr-gen a:last-child{align-self:start; padding:.8rem .7rem 0; text-align:center}
+    .pr-gen span{display:grid; place-items:center; align-self:stretch; border:solid var(--laton); border-width:1px 0; font-size:1rem}
+    .pr-origen,.pr-boda{display:grid; align-content:center; height:7rem; box-sizing:border-box}
+    .pr-origen{font-size:1.02rem; line-height:1.3; padding:.4rem 1rem}
+    .pr-boda{font-size:1.6rem}
+    .primos figcaption{margin-top:.4rem; font-size:1rem}
+    .primos.espera :is(.pr-gen li,.pr-boda){clip-path:inset(0 100% 0 0)}
+    .primos.va :is(.pr-gen li,.pr-boda){clip-path:inset(-1px)}
+
+    /* El año por el que vas */
+    .esc-anio{margin:0 0 1.6rem; font-family:var(--rotulo); color:var(--tinta-2)}
+    .esc-anio .or-cifra{font-family:var(--didona); font-weight:500; font-size:2.1rem; line-height:1; margin-left:.35rem}
+    .esc-regla{position:relative; height:1px; margin:.9rem 0 .35rem; background:var(--linea-fuerte)}
+    .esc-regla i{position:absolute; inset:0; transition:transform .7s cubic-bezier(.16,1,.3,1)}
+    .esc-regla i::before{content:""; position:absolute; left:-.28rem; top:-.28rem; width:.56rem; height:.56rem; background:var(--laton); transform:rotate(45deg)}
+    .esc-puntas{display:flex; justify-content:space-between; font-size:.82rem; color:var(--tinta-3); font-variant-numeric:tabular-nums}
+  }
+  @media (prefers-reduced-motion:reduce){ .esc-regla i{transition:none} }
+  .tl-control{padding-bottom:.5rem}
+  @media screen and (min-width:112.5rem){
+    .puertas-grid{gap:1rem}
+    .puertas-grid a{padding:1.1rem 1.3rem 1.2rem}
+    .puertas-grid .pu-ano{font-size:.85rem; letter-spacing:.03em; text-transform:none; margin-bottom:.4rem}
+    .puertas-grid strong{font-family:var(--didona); font-weight:500; font-size:1.4rem; line-height:1.2; text-wrap:balance}
+    .puertas-grid span.pu-sub{font-size:.95rem; line-height:1.5; color:var(--tinta-2); margin-top:.5rem}
+  }
+  @media print{ .anota .marca-texto{mix-blend-mode:normal; opacity:.4} } /* con fusión, Chrome no genera el PDF */
+  @media screen and (min-width:112.5rem) and (max-width:149.99rem){ .pr-gen li{grid-template-rows:6.2rem 7rem 6.2rem} .pr-gen a.nombre{padding-inline:.4rem} }
 </style>
 
 <main class="plano">
@@ -1594,7 +1705,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <div class="galeria">
         <figure class="lamina">
           <img src="img/el-universal-cabezal-1830.webp" width="1100" height="205" loading="lazy" decoding="async" alt="Cabezal del diario El Universal, Montevideo, jueves 22 de julio de 1830">
-          <img class="recorte" src="img/el-universal-jura-1830.webp" width="620" height="649" loading="lazy" decoding="async" alt="Recorte del diario: «El Domingo 18 del corriente se ha celebrado el juramento de la constitucion política del Estado con todas las formalidades»">
+          <span class="anota recorte"><img src="img/el-universal-jura-1830.webp" width="620" height="649" loading="lazy" decoding="async" alt="Recorte del diario: «El Domingo 18 del corriente se ha celebrado el juramento de la constitucion política del Estado con todas las formalidades»"><svg viewBox="0 0 620 649" aria-hidden="true"><path class="marca-texto" pathLength="1" d="M 46 18 H 606"/><path class="marca-texto" pathLength="1" d="M 8 54 H 606"/><path class="marca-texto" pathLength="1" d="M 8 91 H 296"/></svg></span>
           <figcaption><em>El Universal</em>, número 316. El diario lleva fecha del jueves 22 y adentro corrige: era viernes 23</figcaption>
         </figure>
 
@@ -1604,7 +1715,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </figure>
 
         <figure class="lamina">
-          <img src="img/firmas-trinidad-1830.webp" width="1140" height="446" loading="lazy" decoding="async" alt="Firmas en tinta de vecinos de Trinidad; arriba, a la derecha, la de Felipe de los Campos, con una rúbrica grande">
+          <span class="anota"><img src="img/firmas-trinidad-1830.webp" width="1140" height="446" loading="lazy" decoding="async" alt="Firmas en tinta de vecinos de Trinidad; arriba, a la derecha, la de Felipe de los Campos, con una rúbrica grande"><svg viewBox="0 0 1140 446" aria-hidden="true"><path class="aro" pathLength="1" d="M 905 60 C 850 4 690 -4 628 60 C 560 132 640 236 770 232 C 900 228 960 140 900 74 C 872 44 820 26 760 22"/></svg></span>
           <figcaption>Firmas del acta de Trinidad, julio de 1830. La de Felipe de los Campos es la de arriba a la derecha. <em>Rememoraciones centenarias</em>, 1930</figcaption>
         </figure>
 
@@ -3346,6 +3457,22 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= CONFLUENCIA ================= -->
   <section class="linea-final" aria-labelledby="p5">
     <h2 id="p5">Donde las cuatro se juntan</h2>
+    <figure class="primos">
+      <div class="pr-cuadro">
+        <div class="pr-origen"><span><a class="nombre" href="#pc-542" data-f="542">Juan Alonso Castellano</a> y <a class="nombre" href="#pc-543" data-f="543">María de la Concepción de Mena</a></span><small>De Tenerife a Montevideo, 1729</small></div>
+        <ol class="pr-gen">
+          <li style="--g:0"><a class="nombre" href="#pc-271" data-f="271">María del Rosario Castellano</a><span>hermanas</span><a class="nombre" href="#pc-447" data-f="447">María Felipa Castellano</a></li>
+          <li style="--g:1"><a class="nombre" href="#pc-135" data-f="135">Ana de Sosa</a><span>primas hermanas</span><a class="nombre" href="#pc-223" data-f="223">Juana Francisca Medina</a></li>
+          <li style="--g:2"><a class="nombre" href="#pc-67" data-f="67">Gertrudis Martínez</a><span>primas segundas</span><a class="nombre" href="#pc-111" data-f="111">María del Rosario Vidal</a></li>
+          <li style="--g:3"><a class="nombre" href="#pc-33" data-f="33">Margarita García Martínez</a><span>primas terceras</span><a class="nombre" href="#pc-55" data-f="55">Eumenia Lima</a></li>
+          <li style="--g:4"><a class="nombre" href="#pc-16" data-f="16">Sandalio de los Campos</a><span>primos cuartos</span><a class="nombre" href="#pc-27" data-f="27">Julia Castellanos Lima</a></li>
+          <li style="--g:5"><a class="nombre" href="#pc-8" data-f="8">Delmiro de los Campos</a><span>primos quintos</span><a class="nombre" href="#pc-13" data-f="13">Eloísa Sacarello Castellanos</a></li>
+          <li style="--g:6"><a class="nombre" href="#pc-4" data-f="4">Eloy de los Campos Somma</a><span>primos sextos</span><a class="nombre" href="#pc-6" data-f="6">Raúl Alberto Nin Sacarello</a></li>
+        </ol>
+        <div class="pr-boda" style="--g:7">Mario y Erci<small>primos séptimos</small></div>
+      </div>
+      <figcaption>Dos hermanas y sus descendientes, generación por generación. Las dos líneas salen de la misma casa y se vuelven a juntar en un casamiento.</figcaption>
+    </figure>
     <p>
       Nada obligaba a que estas cuatro familias se encontraran. Entre Trinidad y Fraile
       Muerto hay doscientos cincuenta kilómetros en línea recta. Entre la Aguada y Campanero hay
@@ -4968,7 +5095,7 @@ document.addEventListener('DOMContentLoaded', function(){
   /* Margen vivo: en pantallas anchas, al costado del capítulo, quién es cada uno
      de los nombrados en el párrafo que se está leyendo. */
   (function(){
-    var ancha = matchMedia('(min-width:87.5rem)'), pedido = false, FOTOS = {};
+    var ancha = matchMedia('(min-width:87.5rem) and (max-width:112.49rem)'), pedido = false, FOTOS = {};
     document.querySelectorAll('.retrato[data-de]').forEach(function(r){ FOTOS[r.dataset.de] = r.querySelector('img').getAttribute('src'); });
     var caps = [].map.call(document.querySelectorAll('.relato'), function(rel){
       var pista = el('aside', 'mv'), cajon = el('div', 'mv-caja');
@@ -5030,6 +5157,136 @@ document.addEventListener('DOMContentLoaded', function(){
       });
     });
     mirar();
+  })();
+
+  /* Doble página: en monitores grandes, rearma cada capítulo en escenas (una por
+     generación) y tramos de dos columnas que entran en una pantalla. Al achicar la
+     ventana o al imprimir, devuelve todo a su orden original. */
+  (function(){
+    var grande = matchMedia('screen and (min-width:112.5rem)'), pedido = false, escenas = [];
+    var caps = [].map.call(document.querySelectorAll('.relato'), function(r){ return {rel: r, orden: null}; });
+    var DESDE = 1550, HASTA = 2000;
+    var EPOCAS = {Octava: 1750, 'Séptima': 1800, Sexta: 1840, Quinta: 1880, Cuarta: 1915, Tercera: 1950};
+    function anios(n){
+      return [].map.call(n.querySelectorAll('.anio'), function(a){ return Number((a.textContent.match(/1[5-9]\d\d|20\d\d/) || [0])[0]); })
+        .filter(Boolean);
+    }
+    /* El primer año del tramo que sea de la época de la escena (así no manda la fecha de un
+       libro citado ni la de un bisabuelo). Se mueven solo las cifras que cambian. */
+    function fechar(e, t){
+      var a = anios(t), caja = e.caja.querySelector('.esc-anio');
+      if (!caja || !a.length) return;
+      var cerca = a.filter(function(x){ return Math.abs(x - e.epoca) <= 40; });
+      if (!cerca.length) return;
+      var v = String(cerca[0]), b = caja.querySelector('.or-cifra'), previo = b.textContent;
+      if (v === previo) return;
+      b.textContent = '';
+      v.split('').forEach(function(d, i){ b.append(el(d === previo[i] ? 'span' : 'i', null, d)); });
+      caja.querySelector('.esc-regla i').style.transform = 'translateX(' + Math.max(0, Math.min(100, (v - DESDE) / (HASTA - DESDE) * 100)) + '%)';
+    }
+    function riel(mojon, nodos){
+      var caja = el('div', 'esc-riel'), partes = mojon.textContent.trim().split(' · '), vistos = [];
+      caja.append(el('h3', null, partes.slice(1).join(' · ') || partes[0]));
+      if (partes[1]) caja.append(el('p', null, partes[0]));
+      if (nodos.some(function(n){ return anios(n).length; })){
+        var t = el('div', 'esc-anio'), regla = el('div', 'esc-regla'), puntas = el('div', 'esc-puntas');
+        t.setAttribute('aria-hidden', 'true');
+        regla.append(el('i')); puntas.append(el('span', null, DESDE), el('span', null, HASTA));
+        t.append('Vas por', el('b', 'or-cifra'), regla, puntas); caja.append(t);
+      }
+      nodos.forEach(function(n){ n.querySelectorAll('a.nombre[data-f]').forEach(function(a){
+        if (FICHAS[a.dataset.f] && vistos.indexOf(a.dataset.f) < 0) vistos.push(a.dataset.f);
+      }); });
+      var lista = el('ul', 'esc-gente');
+      vistos.forEach(function(k){
+        var f = FICHAS[k], li = el('li'), a = el('a', 'nombre');
+        a.href = f.ir; a.dataset.f = k;
+        a.append(el('span', null, f.nom), el('i', null, f.n || ''));
+        if (vistos.length < 8) a.append(el('small', null, f.dat || f.rol || f.meta));
+        li.append(a); lista.append(li);
+      });
+      if (vistos.length) caja.append(lista);
+      return caja;
+    }
+    function componer(caja, nodos){
+      var tope = innerHeight * .62, tramo = null, lado = false, i, n;
+      function abrir(clase){ tramo = el('div', 'tramo ' + clase); caja.append(tramo); return tramo; }
+      for (i = 0; i < nodos.length; i++){
+        n = nodos[i];
+        if (n.matches('.galeria')){ abrir('ancho').append(n); tramo = null; continue; }
+        if (n.matches('.lamina, .hermanos')){
+          var par = abrir('par' + (lado ? ' der' : '')), fig = el('div', 'tramo-fig'), txt = el('div');
+          lado = !lado; fig.append(n); par.append(fig, txt);
+          var antes = par.previousSibling;
+          if (antes && antes.matches('.cols') && antes.offsetHeight < innerHeight * .16){ txt.append.apply(txt, antes.childNodes); antes.remove(); }
+          while (nodos[i + 1] && nodos[i + 1].matches('p, .acta') && txt.offsetHeight < fig.offsetHeight * .82) txt.append(nodos[++i]);
+          /* Si después de la lámina queda poco texto, la acompaña también el párrafo anterior. */
+          antes = par.previousSibling;
+          while (antes && antes.matches('.cols') && antes.childElementCount > 1 && antes.lastChild.matches('p') && txt.offsetHeight + antes.lastChild.offsetHeight < fig.offsetHeight * 1.1) txt.prepend(antes.lastChild);
+          tramo = null; continue;
+        }
+        if (!tramo) abrir('cols');
+        tramo.append(n);
+        if (tramo.offsetHeight > tope && tramo.childElementCount > 1 && !tramo.lastChild.matches('.retrato')){
+          tramo.lastChild.remove(); abrir('cols').append(n);
+        }
+      }
+      /* Un resto de pocas líneas se suma al tramo anterior. */
+      var u = caja.lastChild, p = u && u.previousSibling;
+      if (p && p.matches('.cols') && u.matches('.cols') && u.offsetHeight < innerHeight * .16){ p.append.apply(p, u.childNodes); u.remove(); }
+    }
+    function armar(c){
+      c.orden = [].slice.call(c.rel.children);
+      var esc = null, grupos = [];
+      c.orden.forEach(function(n){
+        if (n.matches('.mojon')){ esc = {mojon: n, nodos: []}; grupos.push(esc); }
+        else if (n.matches('.notas-fuente, .mv')) esc = null;
+        else if (esc) esc.nodos.push(n);
+      });
+      grupos.forEach(function(g){
+        var caja = el('section', 'escena'), cuerpo = el('div', 'esc-cuerpo'), r = riel(g.mojon, g.nodos);
+        g.mojon.replaceWith(caja); caja.append(r, cuerpo);
+        componer(cuerpo, g.nodos);
+        var e = {caja: caja, gente: r.querySelectorAll('a.nombre'), tramos: [].slice.call(cuerpo.children), epoca: EPOCAS[g.mojon.textContent.trim().split(' ')[0]] || 1880};
+        e.tramos.some(function(t){ fechar(e, t); return r.querySelector('.or-cifra i'); });
+        escenas.push(e);
+      });
+    }
+    function desarmar(c){
+      if (!c.orden) return;
+      c.orden.forEach(function(n){ c.rel.append(n); });
+      c.rel.querySelectorAll(':scope > .escena').forEach(function(e){ e.remove(); });
+      c.orden = null;
+    }
+    function mirar(){
+      pedido = false;
+      escenas.forEach(function(e){
+        var r = e.caja.getBoundingClientRect();
+        if (r.top > innerHeight || r.bottom < 0) return;
+        var linea = innerHeight * .4, t = e.tramos.filter(function(x){ return x.getBoundingClientRect().top <= linea; }).pop() || e.tramos[0], aca = {};
+        if (!t || t === e.previo) return;
+        e.previo = t; fechar(e, t);
+        t.querySelectorAll('a.nombre[data-f]').forEach(function(a){ aca[a.dataset.f] = 1; });
+        var primero = null;
+        e.gente.forEach(function(a){ a.classList.toggle('aca', !!aca[a.dataset.f]); if (!primero && aca[a.dataset.f]) primero = a; });
+        if (primero){ var l = primero.closest('ul'); l.scrollTop = primero.offsetTop - l.offsetTop - 60; }
+      });
+    }
+    function aplicar(si){
+      escenas = []; caps.forEach(desarmar);
+      if (si){ caps.forEach(armar); mirar(); }
+    }
+    grande.addEventListener('change', function(){ aplicar(grande.matches); });
+    addEventListener('beforeprint', function(){ aplicar(false); });
+    addEventListener('afterprint', function(){ aplicar(grande.matches); });
+    addEventListener('scroll', function(){ if (!pedido && escenas.length){ pedido = true; requestAnimationFrame(mirar); } }, {passive: true});
+    if (grande.matches){
+      aplicar(true);
+      var destino = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (destino) destino.scrollIntoView();
+      /* Las letras propias cambian las medidas: se recompone una vez cargadas. */
+      if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(function(){ if (scrollY < innerHeight) aplicar(grande.matches); });
+    }
   })();
 })();
 </script>
@@ -5333,7 +5590,22 @@ document.addEventListener('DOMContentLoaded', function(){
     onda.setAttribute('class', 'or-onda');
     c.after(onda);
     var r = hojas.querySelector(n > 20 ? '.rumbo[data-r="' + n + '"]' : '.rumbo.mar');
-    if (r) r.classList.add('viva');
+    if (r){ r.classList.add('viva'); viajar(r); }
+  }
+  /* La ruta se dibuja y un punto la recorre hasta Montevideo. */
+  var viaje = [];
+  function viajar(r){
+    viaje.forEach(function(a){ a.cancel(); }); viaje = [];
+    hojas.querySelectorAll('.or-viajero').forEach(function(e){ e.remove(); });
+    if (quieto.matches || !r.animate) return;
+    var largo = r.getTotalLength(), t = {duration: 1500, easing: 'cubic-bezier(.45,0,.2,1)'};
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    p.setAttribute('class', 'or-viajero'); p.setAttribute('r', 6);
+    p.style.offsetPath = 'path("' + r.getAttribute('d') + '")';
+    r.after(p);
+    viaje = [r.animate([{strokeDasharray: '0 ' + largo}, {strokeDasharray: largo + ' 0'}], t),
+      p.animate([{offsetDistance: '0%', opacity: 1}, {offsetDistance: '100%', opacity: 1, offset: .92}, {offsetDistance: '100%', opacity: 0}], t)];
+    viaje[1].onfinish = function(){ p.remove(); };
   }
   function llevar(el){ el.scrollIntoView({block: 'center', behavior: quieto.matches ? 'auto' : 'smooth'}); }
 
@@ -5393,18 +5665,20 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 <script>
-/* Las láminas entran al llegar a ellas. */
+/* Trazos sobre los documentos y diagrama de los primos: se dibujan una vez, al llegar. */
 (function(){
-  if (!window.IntersectionObserver) return;
+  if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var todos = document.querySelectorAll('.anota, .primos');
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
-      e.target.classList.add('llego'); e.target.classList.remove('por-llegar');
+      e.target.classList.add('va'); e.target.classList.remove('espera');
     });
-  }, {rootMargin: '0px 0px -8% 0px'});
-  document.querySelectorAll('.lamina, .retrato').forEach(function(f){
-    if (f.getBoundingClientRect().top > innerHeight){ f.classList.add('por-llegar'); io.observe(f); }
+  }, {rootMargin: '0px 0px -30% 0px'});
+  todos.forEach(function(f){
+    if (f.getBoundingClientRect().top > innerHeight * .7){ f.classList.add('espera'); io.observe(f); }
   });
+  addEventListener('beforeprint', function(){ todos.forEach(function(f){ f.classList.remove('espera'); }); });
 })();
 </script>
