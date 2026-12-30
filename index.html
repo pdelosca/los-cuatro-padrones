@@ -21,7 +21,6 @@ sus ríos verdaderos y los cuatro padrones señalados.
 FORM: Plano de mensura. Dirección fijada por el usuario, sin tirada.
 -->
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Cuatro familias que no se conocían entre sí, repartidas por el país, hasta que en Montevideo terminaron en la misma casa. La línea más larga llega al siglo XVI.">
 <meta property="og:type" content="website">
@@ -34,6 +33,7 @@ FORM: Plano de mensura. Dirección fijada por el usuario, sin tirada.
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Los cuatro padrones: mapa del Uruguay en azul con Flores, Cerro Largo, Montevideo y Lavalleja marcados.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Los cuatro padrones — de los Campos, Acosta, Nin y Márquez</title>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
@@ -1110,6 +1110,133 @@ document.addEventListener('DOMContentLoaded', function(){
   .calc-par-res{margin:.2rem 0 0; font-size:.9rem; line-height:1.5; color:var(--tinta)}
 
   @media print{ dialog.visor,.puertas,.tl-barra-ctl,.pc-herramientas,.calc-par{display:none!important} }
+  /* ---------- PANTALLA GRANDE Y MAPA VIVO (30/12/2026) ---------- */
+  a.or-n{color:inherit; text-decoration:none; position:relative; transition:background-color .2s, color .2s}
+  a.or-n::after{content:""; position:absolute; inset:-.6rem}
+  a.or-n:is(:hover,:focus-visible){background:var(--laton); color:var(--terreno)}
+  a.or-n:focus-visible{outline:2px solid var(--laton); outline-offset:3px}
+  .or-lista li > div{flex:1 1 auto; min-width:0}
+  .or-foto{flex:none; margin:.2rem 0 0}
+  .or-foto img{display:block; width:7.5rem; height:5rem; object-fit:cover; border:1px solid var(--linea-fuerte)}
+  @media (max-width:40rem){ .or-foto img{width:5rem; height:5rem} }
+  .or-lista li{transition:background-color .3s, box-shadow .3s}
+  .or-lista li.viva{background:rgba(224,177,88,.1); box-shadow:-.8rem 0 0 rgba(224,177,88,.1), .8rem 0 0 rgba(224,177,88,.1)}
+  .or-lista li.viva .or-n{background:var(--laton); color:var(--terreno)}
+  .or-pt circle,.or-pt text{transition:transform .35s cubic-bezier(.16,1,.3,1), fill .2s}
+  .or-hojas a{transition:opacity .3s}
+  .or-hojas.con-viva svg a:not(.viva):not(:hover):not(:focus-visible){opacity:.5}
+  .or-hojas svg a.viva circle{fill:var(--laton); transform:scale(1.45)}
+  .or-hojas svg a.viva text{fill:var(--terreno); transform:scale(1.35)}
+  .or-hojas svg a.viva .or-pt::after{content:none}
+  .or-onda{fill:none; stroke:var(--laton); stroke-width:1.5; pointer-events:none; animation:or-onda 1.8s ease-out infinite}
+  .or-pt circle.or-onda{fill:none!important}
+  @keyframes or-onda{from{transform:scale(1.2); opacity:.9} to{transform:scale(3); opacity:0}}
+  .or-hojas.con-viva .rumbo:not(.viva){opacity:.22}
+  .or-hojas .rumbo.viva{opacity:1; stroke-width:2.2; stroke-dasharray:9 6; animation:or-rumbo .9s linear infinite}
+  @keyframes or-rumbo{to{stroke-dashoffset:-15}}
+  .or-paseo{grid-column:1 / -1; display:flex; align-items:center; gap:1rem; min-height:2.75rem}
+  .or-paseo button{min-height:2.75rem; padding:0 1rem; font-family:var(--rotulo); font-size:.95rem; background:var(--panel); color:var(--tinta); border:1px solid var(--laton); cursor:pointer}
+  .or-paseo button:hover{background:rgba(224,177,88,.18)}
+  .or-paseo button:focus-visible{outline:2px solid var(--laton); outline-offset:2px}
+  .or-paseo span{font-family:var(--rotulo); font-size:.95rem; color:var(--tinta-2)}
+  .lamina .recorte{width:min(100%,24rem); margin-top:.6rem}
+  .mv{display:none}
+  .galeria .lamina{break-inside:avoid; margin:0 0 1.4rem}
+  @media (min-width:40rem){ .galeria{columns:2; column-gap:1.4rem; margin:2rem 0} .galeria .lamina .recorte{width:100%} }
+
+  @media screen and (min-width:75rem){
+    .puertas-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .origenes-mapa{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); column-gap:3rem; align-items:start}
+    .or-lista li{scroll-margin-top:0}
+    .origenes-mapa > :is(h2,.or-intro){grid-column:1 / -1}
+    .or-hojas{position:sticky; top:1.5rem; max-width:calc((100vh - 7rem) * 1.75)}
+    .or-lista{columns:auto; margin:0}
+  }
+  /* El margen de los capítulos acompaña la lectura: quién es quién en el párrafo que se está leyendo. */
+  @media screen and (min-width:87.5rem){
+    .relato{position:relative}
+    .relato > .lamina{z-index:1; position:relative}
+    .relato > .lamina img{width:auto; max-width:100%}
+    .relato > .lamina{max-width:none; width:min(46rem, 100% - var(--medida) - 3rem); margin-right:max(0px, 100% - var(--medida) - 49rem)}
+    .relato > .galeria{float:right; clear:right; width:calc(100% - var(--medida) - 3rem); margin:.4rem 0 2rem}
+    .relato .galeria .lamina img{width:100%}
+    .mv{display:block; position:absolute; top:2.4rem; bottom:2.6rem; right:2.6rem;
+      width:calc(100% - 5.2rem - var(--medida) - 3rem); pointer-events:none}
+    .mv-caja{position:sticky; top:18vh; opacity:0; visibility:hidden; transition:opacity .12s, visibility .12s}
+    .mv-caja.ver{transition-duration:.35s; opacity:1; visibility:visible; pointer-events:auto}
+    .mv-tit{margin:0 0 .9rem!important; padding-bottom:.6rem; border-bottom:1px solid var(--linea-fuerte); max-width:none;
+      font-family:var(--rotulo); font-size:.92rem; color:var(--laton)}
+    .mv-lista{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr)); gap:.8rem}
+    a.mv-card{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.2rem .9rem; align-content:start; padding:.9rem 1.1rem 1rem;
+      border:1px solid var(--linea-fuerte); background:var(--panel); color:var(--tinta); text-decoration:none; font-size:1rem;
+      transition:border-color .2s, background-color .2s; animation:mv-entra .4s cubic-bezier(.16,1,.3,1) backwards}
+    @keyframes mv-entra{from{opacity:0; transform:translateY(.6rem)}}
+    a.mv-card:is(:hover,:focus-visible,.eco){border-color:var(--laton); background:#15375a}
+    .mv-card b{font-family:var(--didona); font-weight:500; font-size:1.2rem; line-height:1.25}
+    .mv-card i{font-family:var(--didona); font-style:normal; font-size:1.1rem; color:var(--laton); font-variant-numeric:lining-nums}
+    .mv-card span{grid-column:1; font-family:var(--grot); font-size:.9rem; line-height:1.5; color:var(--tinta-2);
+      display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden}
+    .mv-card span:last-child{grid-column:1 / -1}
+    .mv-card img{width:4.2rem; height:4.2rem; object-fit:cover; border-radius:50%; grid-column:2; grid-row:2}
+    .relato a.nombre.eco{background:rgba(224,177,88,.28)}
+  }
+  @media screen and (min-width:112.5rem){
+    .cartela-alto{display:grid; grid-template-columns:auto minmax(0,1fr); gap:4rem; align-items:center; text-align:left; padding:2.6rem 3.5rem}
+    .cartela-alto h1{margin:0; font-size:5.4rem}
+    .cartela-alto .bajada{margin:0; max-width:46rem; font-size:1.2rem}
+  }
+  @media screen and (min-width:112.5rem){
+    .linea-final{display:grid; grid-template-columns:var(--medida) minmax(0,1fr); column-gap:4rem}
+    .linea-final > *{grid-column:1}
+    .linea-final > h2{grid-column:1 / -1}
+    .linea-final > .cruces{grid-column:2; grid-row:2 / span 30; align-self:start; position:sticky; top:4rem; margin-top:.4rem}
+  }
+  @media screen and (min-width:118.75rem){
+    :root{--hoja:min(112rem, 100vw - 24rem)}
+    .origenes-mapa{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+    .territorio{grid-template-columns:minmax(0,1fr) minmax(0,40rem); grid-template-rows:auto auto auto 1fr}
+    .mapa-caja{grid-row:1 / span 4}
+    .leyenda-mapa h2{align-self:start}
+    .leyenda-mapa h2 + p + p,.leyenda-mapa h2 + p + p + p{grid-column:2; grid-row:auto; margin-top:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .or-onda{display:none} .or-hojas .rumbo.viva,a.mv-card{animation:none}
+    .or-pt circle,.or-pt text,.mv-caja{transition:none}
+  }
+  @media print{ .or-paseo,.mv{display:none} }
+
+  /* ---------- LÁMINAS: un solo marco; la imagen queda con su color original ---------- */
+  .lamina,.retrato{border:1px solid var(--linea-fuerte); background:var(--panel); padding:.7rem .7rem 0; box-shadow:0 1.1rem 2.2rem rgba(4,14,26,.35)}
+  .lamina img,.retrato img,.or-foto img{border:0; border-radius:0; cursor:zoom-in}
+  .lamina figcaption,.retrato figcaption{margin:.7rem -.7rem 0; padding:.6rem .8rem .7rem; border-top:1px solid var(--linea);
+    font-family:var(--rotulo); font-size:.85rem; line-height:1.4; text-align:left; color:var(--tinta-2)}
+  .retrato{width:min(48%,12rem)}
+  .retrato img{width:100%; aspect-ratio:1; object-fit:cover; object-position:50% 20%}
+  .or-foto{padding:.3rem; border:1px solid var(--linea-fuerte); background:var(--panel)}
+  @media (max-width:600px){ .retrato{width:12rem} }
+  @media screen and (min-width:87.5rem){
+    .relato > .lamina img{width:100%}
+    .relato > .retrato{width:min(17rem, 100% - var(--medida) - 3rem); margin-right:max(0px, 100% - var(--medida) - 20rem)}
+  }
+  @media screen and (prefers-reduced-motion:no-preference){
+    .por-llegar{opacity:0; transform:translateY(1.2rem); filter:blur(6px)}
+    .llego{transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1), filter .7s cubic-bezier(.22,1,.36,1)}
+    dialog.visor[open]{animation:visor-abre .35s cubic-bezier(.22,1,.36,1)}
+    @keyframes visor-abre{from{opacity:0; transform:scale(.96); filter:blur(4px)}}
+  }
+  @media print{
+    .lamina,.retrato{box-shadow:none; background:none}
+    .por-llegar{opacity:1; transform:none; filter:none}
+  }
+
+  /* Contador del mapa. Animación «number pop-in» de transitions.dev, de Jakub Antalik. */
+  .or-cifra{display:inline-block; font-variant-numeric:tabular-nums; color:var(--laton)}
+  .or-cifra i{display:inline-block; font-style:normal}
+  @media (prefers-reduced-motion:no-preference){
+    .or-cifra i{animation:cifra-entra .5s cubic-bezier(.34,1.45,.64,1) backwards}
+    .or-cifra i + i{animation-delay:70ms}
+    @keyframes cifra-entra{from{opacity:0; transform:translateY(.5rem); filter:blur(2px)}}
+  }
 </style>
 
 <main class="plano">
@@ -1255,24 +1382,24 @@ document.addEventListener('DOMContentLoaded', function(){
           <path class="rio" d="M 202.9 426.7 L 207.6 401.3 L 209.9 382.6 L 213.5 358.5 L 221.7 326.4 L 259.5 280.9 L 309.0 246.1 L 365.6 256.8"/>
           <path class="rio" d="M 199.3 247.5 L 259.5 248.8 L 292.5 203.3 L 301.9 160.5"/>
           <path class="uruguay" d="M 240.0 322.5 L 233.9 322.1 L 233.5 322.3 L 233.4 323.0 L 232.7 322.8 L 230.4 327.6 L 228.2 326.7 L 226.3 328.0 L 223.2 327.5 L 222.4 325.5 L 220.6 324.9 L 220.3 329.2 L 214.7 333.6 L 216.7 339.0 L 216.6 344.5 L 214.5 345.0 L 215.3 347.9 L 214.3 352.6 L 212.6 357.4 L 210.3 359.2 L 212.7 362.5 L 211.3 367.4 L 207.4 370.4 L 209.0 374.0 L 208.0 378.1 L 209.9 380.8 L 207.5 386.4 L 210.3 400.9 L 202.9 405.8 L 202.2 414.4 L 200.8 416.8 L 202.5 425.8 L 206.9 430.1 L 207.5 432.5 L 210.3 433.0 L 212.7 435.3 L 215.8 440.9 L 222.0 439.5 L 232.7 440.2 L 238.3 445.7 L 250.9 449.1 L 249.2 450.5 L 251.9 452.5 L 254.2 451.6 L 255.4 453.3 L 262.0 449.6 L 266.6 448.5 L 274.4 449.7 L 276.5 452.3 L 281.1 451.7 L 283.7 454.2 L 295.7 447.9 L 302.4 445.9 L 304.0 442.8 L 311.1 438.8 L 311.1 435.2 L 316.4 429.6 L 317.5 424.7 L 320.6 420.8 L 316.8 419.3 L 316.8 415.4 L 315.2 412.2 L 315.9 407.8 L 313.7 405.8 L 315.0 405.6 L 314.7 402.3 L 315.9 403.0 L 317.5 399.3 L 321.0 399.0 L 321.4 398.9 L 321.3 398.9 L 321.3 398.8 L 321.4 398.9 L 321.2 398.8 L 321.0 399.0 L 320.5 398.6 L 322.1 397.3 L 322.0 394.4 L 324.8 393.0 L 324.8 391.1 L 319.8 389.4 L 318.3 386.7 L 315.5 385.9 L 312.2 376.2 L 306.4 371.4 L 303.4 371.7 L 295.0 364.3 L 292.0 359.0 L 286.1 358.6 L 285.0 356.9 L 283.7 357.0 L 282.1 353.9 L 280.6 355.7 L 276.7 353.7 L 274.1 347.8 L 272.4 347.2 L 268.8 342.2 L 266.9 343.0 L 266.7 345.5 L 265.4 345.2 L 261.6 348.8 L 258.7 349.0 L 259.1 342.6 L 255.8 339.5 L 254.9 336.3 L 250.0 333.2 L 248.1 330.1 L 246.1 329.4 L 246.2 328.2 L 244.4 327.8 L 243.7 325.2 L 240.7 324.1 L 240.0 322.5Z"/>
-          <path class="rumbo" d="M 194.6 448.1 Q 225.3 442.9 255.0 452.1"/>
-          <path class="rumbo" d="M 193.4 254.2 Q 248.0 345.8 255.0 452.1"/>
-          <path class="rumbo" d="M 221.7 195.3 Q 269.2 319.7 255.0 452.1"/>
-          <path class="rumbo" d="M 66.1 358.5 Q 171.8 382.7 255.0 452.1"/>
-          <path class="rumbo" d="M 37.7 181.9 Q 178.8 291.0 255.0 452.1"/>
-          <path class="rumbo" d="M 41.0 28.1 Q 198.9 214.4 255.0 452.1"/>
-          <path class="rumbo" d="M 346.8 379.9 Q 309.6 427.0 255.0 452.1"/>
-          <path class="rumbo" d="M 358.6 341.1 Q 320.1 409.1 255.0 452.1"/>
+          <path class="rumbo" data-r="21" d="M 194.6 448.1 Q 225.3 442.9 255.0 452.1"/>
+          <path class="rumbo" data-r="22" d="M 193.4 254.2 Q 248.0 345.8 255.0 452.1"/>
+          <path class="rumbo" data-r="23" d="M 221.7 195.3 Q 269.2 319.7 255.0 452.1"/>
+          <path class="rumbo" data-r="24" d="M 66.1 358.5 Q 171.8 382.7 255.0 452.1"/>
+          <path class="rumbo" data-r="25" d="M 37.7 181.9 Q 178.8 291.0 255.0 452.1"/>
+          <path class="rumbo" data-r="26" d="M 41.0 28.1 Q 198.9 214.4 255.0 452.1"/>
+          <path class="rumbo" data-r="27" d="M 346.8 379.9 Q 309.6 427.0 255.0 452.1"/>
+          <path class="rumbo" data-r="28" d="M 358.6 341.1 Q 320.1 409.1 255.0 452.1"/>
           <path class="rumbo mar" d="M 460 412.1 Q 375.0 497.1 255.0 452.1"/><text class="or-mar" x="450" y="488.1" text-anchor="end">de España, Italia y las islas</text>
           <circle class="or-mvd" cx="255.0" cy="452.1" r="4"/>
-          <a href="#or-21" aria-label="21, Buenos Aires"><g class="or-pt" transform="translate(194.6 448.1)"><circle r="12"/><text y=".5">21</text></g></a>
-          <a href="#or-22" aria-label="22, Corrientes"><g class="or-pt" transform="translate(193.4 254.2)"><circle r="12"/><text y=".5">22</text></g></a>
-          <a href="#or-23" aria-label="23, Asunción del Paraguay"><g class="or-pt" transform="translate(221.7 195.3)"><circle r="12"/><text y=".5">23</text></g></a>
-          <a href="#or-24" aria-label="24, Córdoba del Tucumán"><g class="or-pt" transform="translate(66.1 358.5)"><circle r="12"/><text y=".5">24</text></g></a>
-          <a href="#or-25" aria-label="25, Salta"><g class="or-pt" transform="translate(37.7 181.9)"><circle r="12"/><text y=".5">25</text></g></a>
-          <a href="#or-26" aria-label="26, Chuquisaca, hoy Sucre"><g class="or-pt" transform="translate(41.0 28.1)"><circle r="12"/><text y=".5">26</text></g></a>
-          <a href="#or-27" aria-label="27, Río Grande"><g class="or-pt" transform="translate(346.8 379.9)"><circle r="12"/><text y=".5">27</text></g></a>
-          <a href="#or-28" aria-label="28, Camaquã, Brasil"><g class="or-pt" transform="translate(358.6 341.1)"><circle r="12"/><text y=".5">28</text></g></a>
+          <a id="orp-21" href="#or-21" aria-label="21, Buenos Aires"><g class="or-pt" transform="translate(194.6 448.1)"><circle r="12"/><text y=".5">21</text></g></a>
+          <a id="orp-22" href="#or-22" aria-label="22, Corrientes"><g class="or-pt" transform="translate(193.4 254.2)"><circle r="12"/><text y=".5">22</text></g></a>
+          <a id="orp-23" href="#or-23" aria-label="23, Asunción del Paraguay"><g class="or-pt" transform="translate(221.7 195.3)"><circle r="12"/><text y=".5">23</text></g></a>
+          <a id="orp-24" href="#or-24" aria-label="24, Córdoba del Tucumán"><g class="or-pt" transform="translate(66.1 358.5)"><circle r="12"/><text y=".5">24</text></g></a>
+          <a id="orp-25" href="#or-25" aria-label="25, Salta"><g class="or-pt" transform="translate(37.7 181.9)"><circle r="12"/><text y=".5">25</text></g></a>
+          <a id="orp-26" href="#or-26" aria-label="26, Chuquisaca, hoy Sucre"><g class="or-pt" transform="translate(41.0 28.1)"><circle r="12"/><text y=".5">26</text></g></a>
+          <a id="orp-27" href="#or-27" aria-label="27, Río Grande"><g class="or-pt" transform="translate(346.8 379.9)"><circle r="12"/><text y=".5">27</text></g></a>
+          <a id="orp-28" href="#or-28" aria-label="28, Camaquã, Brasil"><g class="or-pt" transform="translate(358.6 341.1)"><circle r="12"/><text y=".5">28</text></g></a>
         </svg>
         <figcaption>El sur de América</figcaption>
       </figure>
@@ -1286,20 +1413,20 @@ document.addEventListener('DOMContentLoaded', function(){
           <path class="tierra" d="M 267.8 200.3 L 282.0 190.3 L 289.1 196.3 L 280.0 207.0 L 267.8 200.3Z"/>
           <path class="tierra" d="M 296.2 187.4 L 306.4 189.5 L 302.3 192.2 L 296.2 187.4Z"/>
           <path class="tierra" d="M 244.5 215.1 L 251.6 212.4 L 247.5 219.1 L 244.5 215.1Z"/>
-          <a href="#or-1" aria-label="1, Vizcaya"><g class="or-pt" transform="translate(156.2 100.8)"><circle r="12"/><text y=".5">1</text></g></a>
-          <a href="#or-2" aria-label="2, Galicia"><g class="or-pt" transform="translate(50.7 102.2)"><circle r="12"/><text y=".5">2</text></g></a>
-          <a href="#or-3" aria-label="3, León"><g class="or-pt" transform="translate(99.4 121.0)"><circle r="12"/><text y=".5">3</text></g></a>
-          <a href="#or-4" aria-label="4, Braga, Portugal"><g class="or-pt" transform="translate(48.7 146.5)"><circle r="12"/><text y=".5">4</text></g></a>
-          <a href="#or-5" aria-label="5, Córdoba"><g class="or-pt" transform="translate(121.7 243.3)"><circle r="12"/><text y=".5">5</text></g></a>
-          <a href="#or-6" aria-label="6, Sevilla y Cádiz"><g class="or-pt" transform="translate(93.3 270.2)"><circle r="12"/><text y=".5">6</text></g></a>
-          <a href="#or-7" aria-label="7, Torrejón de Ardoz, Madrid"><g class="or-pt" transform="translate(148.7 175.8)"><circle r="12"/><text y=".5">7</text></g></a>
-          <a href="#or-8" aria-label="8, Badajoz"><g class="or-pt" transform="translate(77.7 218.3)"><circle r="12"/><text y=".5">8</text></g></a>
-          <a href="#or-9" aria-label="9, Melo, Portugal"><g class="or-pt vago" transform="translate(67.0 174.7)"><circle r="12"/><text y=".5">9</text></g></a>
-          <a href="#or-10" aria-label="10, Valencia"><g class="or-pt" transform="translate(210.0 201.6)"><circle r="12"/><text y=".5">10</text></g></a>
-          <a href="#or-11" aria-label="11, El Vendrell, Cataluña"><g class="or-pt" transform="translate(247.5 154.6)"><circle r="12"/><text y=".5">11</text></g></a>
-          <a href="#or-12" aria-label="12, Génova"><g class="or-pt" transform="translate(401.7 67.2)"><circle r="12"/><text y=".5">12</text></g></a>
-          <a href="#or-13" aria-label="13, Pinerolo, Piamonte"><g class="or-pt" transform="translate(367.2 55.1)"><circle r="12"/><text y=".5">13</text></g></a>
-          <a href="#or-14" aria-label="14, Italia, sin pueblo conocido"><g class="or-pt vago" transform="translate(487.0 121.0)"><circle r="12"/><text y=".5">14</text></g></a>
+          <a id="orp-1" href="#or-1" aria-label="1, Vizcaya"><g class="or-pt" transform="translate(156.2 100.8)"><circle r="12"/><text y=".5">1</text></g></a>
+          <a id="orp-2" href="#or-2" aria-label="2, Galicia"><g class="or-pt" transform="translate(50.7 102.2)"><circle r="12"/><text y=".5">2</text></g></a>
+          <a id="orp-3" href="#or-3" aria-label="3, León"><g class="or-pt" transform="translate(99.4 121.0)"><circle r="12"/><text y=".5">3</text></g></a>
+          <a id="orp-4" href="#or-4" aria-label="4, Braga, Portugal"><g class="or-pt" transform="translate(48.7 146.5)"><circle r="12"/><text y=".5">4</text></g></a>
+          <a id="orp-5" href="#or-5" aria-label="5, Córdoba"><g class="or-pt" transform="translate(121.7 243.3)"><circle r="12"/><text y=".5">5</text></g></a>
+          <a id="orp-6" href="#or-6" aria-label="6, Sevilla y Cádiz"><g class="or-pt" transform="translate(93.3 270.2)"><circle r="12"/><text y=".5">6</text></g></a>
+          <a id="orp-7" href="#or-7" aria-label="7, Torrejón de Ardoz, Madrid"><g class="or-pt" transform="translate(148.7 175.8)"><circle r="12"/><text y=".5">7</text></g></a>
+          <a id="orp-8" href="#or-8" aria-label="8, Badajoz"><g class="or-pt" transform="translate(77.7 218.3)"><circle r="12"/><text y=".5">8</text></g></a>
+          <a id="orp-9" href="#or-9" aria-label="9, Melo, Portugal"><g class="or-pt vago" transform="translate(67.0 174.7)"><circle r="12"/><text y=".5">9</text></g></a>
+          <a id="orp-10" href="#or-10" aria-label="10, Valencia"><g class="or-pt" transform="translate(210.0 201.6)"><circle r="12"/><text y=".5">10</text></g></a>
+          <a id="orp-11" href="#or-11" aria-label="11, El Vendrell, Cataluña"><g class="or-pt" transform="translate(247.5 154.6)"><circle r="12"/><text y=".5">11</text></g></a>
+          <a id="orp-12" href="#or-12" aria-label="12, Génova"><g class="or-pt" transform="translate(401.7 67.2)"><circle r="12"/><text y=".5">12</text></g></a>
+          <a id="orp-13" href="#or-13" aria-label="13, Pinerolo, Piamonte"><g class="or-pt" transform="translate(367.2 55.1)"><circle r="12"/><text y=".5">13</text></g></a>
+          <a id="orp-14" href="#or-14" aria-label="14, Italia, sin pueblo conocido"><g class="or-pt vago" transform="translate(487.0 121.0)"><circle r="12"/><text y=".5">14</text></g></a>
         </svg>
         <figcaption>España, Portugal e Italia</figcaption>
       </figure>
@@ -1310,8 +1437,8 @@ document.addEventListener('DOMContentLoaded', function(){
           <path class="tierra" d="M 99.3 70.1 L 127.3 81.5 L 152.7 94.6 L 170.5 106.0 L 159.1 106.0 L 133.6 94.6 L 108.2 79.9 L 99.3 70.1Z"/>
           <path class="tierra" d="M 131.1 16.3 L 140.0 13.0 L 146.4 24.5 L 140.0 29.4 L 131.1 16.3Z"/>
           <path class="tierra" d="M 218.9 70.1 L 235.5 62.0 L 254.5 63.6 L 262.2 78.3 L 241.8 86.4 L 222.7 81.5 L 218.9 70.1Z"/>
-          <a href="#or-15" aria-label="15, Faial"><g class="or-pt" transform="translate(50.9 97.8)"><circle r="12"/><text y=".5">15</text></g></a>
-          <a href="#or-16" aria-label="16, Pico y São Jorge"><g class="or-pt" transform="translate(117.1 107.6)"><circle r="12"/><text y=".5">16</text></g></a>
+          <a id="orp-15" href="#or-15" aria-label="15, Faial"><g class="or-pt" transform="translate(50.9 97.8)"><circle r="12"/><text y=".5">15</text></g></a>
+          <a id="orp-16" href="#or-16" aria-label="16, Pico y São Jorge"><g class="or-pt" transform="translate(117.1 107.6)"><circle r="12"/><text y=".5">16</text></g></a>
         </svg>
         <figcaption>Azores, islas del centro</figcaption>
       </figure>
@@ -1324,43 +1451,43 @@ document.addEventListener('DOMContentLoaded', function(){
           <path class="tierra" d="M 240.6 60.8 L 261.9 39.6 L 261.9 53.1 L 246.3 62.6 L 240.6 60.8Z"/>
           <path class="tierra" d="M 60.1 104.5 L 66.4 99.8 L 72.6 106.3 L 66.4 111.0 L 60.1 104.5Z"/>
           <path class="tierra" d="M 18.1 126.9 L 28.5 121.6 L 31.1 127.5 L 24.4 133.4 L 18.1 126.9Z"/>
-          <a href="#or-17" aria-label="17, La Palma"><g class="or-pt" transform="translate(32.7 73.2)"><circle r="12"/><text y=".5">17</text></g></a>
-          <a href="#or-18" aria-label="18, Tenerife"><g class="or-pt" transform="translate(103.7 95.6)"><circle r="12"/><text y=".5">18</text></g></a>
-          <a href="#or-19" aria-label="19, Lanzarote"><g class="or-pt" transform="translate(251.5 51.4)"><circle r="12"/><text y=".5">19</text></g></a>
-          <a href="#or-20" aria-label="20, Canarias, sin isla conocida"><g class="or-pt vago" transform="translate(194.4 32.5)"><circle r="12"/><text y=".5">20</text></g></a>
+          <a id="orp-17" href="#or-17" aria-label="17, La Palma"><g class="or-pt" transform="translate(32.7 73.2)"><circle r="12"/><text y=".5">17</text></g></a>
+          <a id="orp-18" href="#or-18" aria-label="18, Tenerife"><g class="or-pt" transform="translate(103.7 95.6)"><circle r="12"/><text y=".5">18</text></g></a>
+          <a id="orp-19" href="#or-19" aria-label="19, Lanzarote"><g class="or-pt" transform="translate(251.5 51.4)"><circle r="12"/><text y=".5">19</text></g></a>
+          <a id="orp-20" href="#or-20" aria-label="20, Canarias, sin isla conocida"><g class="or-pt vago" transform="translate(194.4 32.5)"><circle r="12"/><text y=".5">20</text></g></a>
         </svg>
         <figcaption>Canarias</figcaption>
       </figure>
     </div>
     <ol class="or-lista">
-      <li id="or-1"><span class="or-n">1</span><div><strong>Vizcaya</strong><p><a class="nombre" href="#pc-64" data-f="64">Miguel de los Campos</a>, de Las Carreras, ya bautizaba hijos en Las Piedras en <span class="anio">1794</span>. <a class="nombre" href="#pc-66" data-f="66">Manuel García de la Fuente</a>, casi seguro de Galdames, pobló al norte del río Negro.</p></div></li>
-      <li id="or-2"><span class="or-n">2</span><div><strong>Galicia</strong><p><a class="nombre" href="#pc-398" data-f="398">Vicente González Beade</a> y <a class="nombre" href="#pc-399" data-f="399">Margarita Rosa Ramos</a>, de La Coruña, vinieron a poblar la Patagonia y en <span class="anio">1781</span> estaban en Canelones. <a class="nombre" href="#pc-471" data-f="471">Luisa Devesa</a>, coruñesa, llegó a San Carlos en <span class="anio">1780</span>. <a class="nombre" href="#pc-232" data-f="232">Ramón Antonio Del Puerto</a> era de San Martín de Rioba.</p></div></li>
-      <li id="or-3"><span class="or-n">3</span><div><strong>León</strong><p><a class="nombre" href="#pc-470" data-f="470">Marcos Pérez</a>, casi seguro de Antoñán del Valle, labrador, en San Carlos desde <span class="anio">1780</span>. Más de dos siglos antes había salido de ahí <a class="nombre" href="#pc-105470" data-f="105470">Bartolomé González de Villaverde</a>.</p></div></li>
-      <li id="or-4"><span class="or-n">4</span><div><strong>Braga, Portugal</strong><p><a class="nombre" href="#pc-110" data-f="110">Manuel Fernandes Lima</a>, casi seguro de Santa Maria de Tregosa. Se casó en Montevideo en <span class="anio">1815</span> y tenía tienda en la Plaza.</p></div></li>
-      <li id="or-5"><span class="or-n">5</span><div><strong>Córdoba</strong><p><a class="nombre" href="#pc-62" data-f="62">Rafael Cabal Flores</a> se presentó en Montevideo en <span class="anio">1846</span>, a los veintitrés años. <a class="nombre" href="#pc-409" data-f="409">Ana del Pino y Negrete</a>, hermana del virrey Del Pino, era de Baena.</p></div></li>
-      <li id="or-6"><span class="or-n">6</span><div><strong>Sevilla y Cádiz</strong><p><a class="nombre" href="#pc-410" data-f="410">Juan Antonio Carbajo</a> y <a class="nombre" href="#pc-204" data-f="204">Esteban Liñán</a>, militares, sevillanos. <a class="nombre" href="#pc-222" data-f="222">Mateo Vidal</a>, de Sanlúcar, en Montevideo antes de <span class="anio">1778</span>. <a class="nombre" href="#pc-198" data-f="198">Juan Matías Pareja</a>, gaditano, se casó en Canelones en <span class="anio">1802</span>. De la zona salieron, mucho antes, dos que se casaron en Buenos Aires: <a class="nombre" href="#pc-13182" data-f="13182">Jacinto Vela de Hinojosa</a>, de Vejer o de Jerez, en <span class="anio">1638</span>, y <a class="nombre" href="#pc-6590" data-f="6590">Fernando de Astudillo</a>, de Utrera, en <span class="anio">1656</span>.</p></div></li>
-      <li id="or-7"><span class="or-n">7</span><div><strong>Torrejón de Ardoz, Madrid</strong><p><a class="nombre" href="#pc-1646" data-f="1646">Juan de Rivas</a>, capitán, se casó en Buenos Aires en <span class="anio">1720</span>.</p></div></li>
-      <li id="or-8"><span class="or-n">8</span><div><strong>Badajoz</strong><p><a class="nombre" href="#pc-822" data-f="822">Francisco Rodríguez Cardoso</a>, ingeniero militar, llegó a Montevideo en <span class="anio">1740</span>.</p></div></li>
-      <li id="or-9" class="vago"><span class="or-n">9</span><div><strong>Melo, Portugal</strong><p><a class="nombre" href="#pc-268" data-f="268">Domingo Martínez</a>, desertor de la Colonia del Sacramento, se casó en Montevideo en <span class="anio">1729</span>.</p></div></li>
-      <li id="or-10"><span class="or-n">10</span><div><strong>Valencia</strong><p><a class="nombre" href="#pc-388" data-f="388">Fulgencio Alagón</a>, soldado, en el Río de la Plata desde <span class="anio">1736</span>. <a class="nombre" href="#pc-824" data-f="824">Miguel Francisco Calatayud</a>, de Atzeneta, tuvo a su hijo en Buenos Aires.</p></div></li>
-      <li id="or-11"><span class="or-n">11</span><div><strong>El Vendrell, Cataluña</strong><p><a class="nombre" href="#pc-96" data-f="96">Esteban Nin y Soler</a> se casó en Colonia en <span class="anio">1821</span>.</p></div></li>
-      <li id="or-12"><span class="or-n">12</span><div><strong>Génova</strong><p><a class="nombre" href="#pc-52" data-f="52">Antonio Bartolomeo Sacarello Parodi</a> se casó en Paysandú en <span class="anio">1853</span>. Un Juan Bautista Sacarello, muy probablemente su padre, mandaba entonces una goleta.</p></div></li>
-      <li id="or-13"><span class="or-n">13</span><div><strong>Pinerolo, Piamonte</strong><p><a class="nombre" href="#pc-390" data-f="390">Juan Bautista Crosa</a>, pífano del regimiento de Mallorca, llegó en <span class="anio">1765</span>. Su apodo le dio el nombre a Peñarol.</p></div></li>
-      <li id="or-14" class="vago"><span class="or-n">14</span><div><strong>Italia, sin pueblo conocido</strong><p><a class="nombre" href="#pc-18" data-f="18">Juan Soma</a> ya estaba en Canelones en <span class="anio">1868</span>.</p></div></li>
-      <li id="or-15"><span class="or-n">15</span><div><strong>Faial</strong><p><a class="nombre" href="#pc-466" data-f="466">Felipe Dutra</a> y <a class="nombre" href="#pc-467" data-f="467">María Silveira</a>, de Feteira, bautizaban hijas en Río Grande desde <span class="anio">1753</span>. Su hija Ignacia pasó a San Carlos. Todo esto, casi seguro.</p></div></li>
-      <li id="or-16"><span class="or-n">16</span><div><strong>Pico y São Jorge</strong><p><a class="nombre" href="#pc-478" data-f="478">Tomé Dutra</a>, de Pico, y <a class="nombre" href="#pc-479" data-f="479">María Ignacia Gómez</a>, de São Jorge, casi seguro los que bautizaron en Río Grande en <span class="anio">1759</span> y <span class="anio">1761</span>. De Pico eran también <a class="nombre" href="#pc-380" data-f="380">Antônio José Tavares</a>, <a class="nombre" href="#pc-381" data-f="381">Maria Francisca Rosa</a> y <a class="nombre" href="#pc-383" data-f="383">Rosa Maria da Encarnação</a>, casi seguro bisabuelos de Antonia González, y de São Jorge otro, <a class="nombre" href="#pc-378" data-f="378">Paulo Ferreira</a>.</p></div></li>
-      <li id="or-17"><span class="or-n">17</span><div><strong>La Palma</strong><p><a class="nombre" href="#pc-892" data-f="892">José Fernández de Medina</a> y <a class="nombre" href="#pc-893" data-f="893">Lucía Lorenzo</a>, entre los primeros pobladores de Montevideo, <span class="anio">1726</span>. <a class="nombre" href="#pc-828" data-f="828">Juan de la Cruz</a>, de Mazo, llegó en <span class="anio">1751</span> y tuvo estancia en Carreta Quemada.</p></div></li>
-      <li id="or-18"><span class="or-n">18</span><div><strong>Tenerife</strong><p><a class="nombre" href="#pc-542" data-f="542">Juan Alonso Castellano</a> y <a class="nombre" href="#pc-543" data-f="543">María de la Concepción de Mena</a>, pobladores de <span class="anio">1729</span>. En el mismo grupo venían <a class="nombre" href="#pc-538" data-f="538">José Domínguez de la Sierra</a> y <a class="nombre" href="#pc-539" data-f="539">María de Torres</a>, de Villaflor, y <a class="nombre" href="#pc-1930" data-f="1930">Juan Bautista de Saa</a>. <a class="nombre" href="#pc-1934" data-f="1934">Silvestre Pérez Bravo</a>, del Sauzal, había llegado tres años antes. <a class="nombre" href="#pc-98" data-f="98">Francisco Aguilar y Leal</a> salió en barco propio en <span class="anio">1810</span> y se quedó en Maldonado.</p></div></li>
-      <li id="or-19"><span class="or-n">19</span><div><strong>Lanzarote</strong><p><a class="nombre" href="#pc-92" data-f="92">Jerónimo Duarte</a> y <a class="nombre" href="#pc-93" data-f="93">Pedra Peres da Silva</a>, casi seguro los padres de Antonio Duarte. En <span class="anio">1826</span> bautizaban hijos en Camaquã, en el sur del Brasil.</p></div></li>
-      <li id="or-20" class="vago"><span class="or-n">20</span><div><strong>Canarias, sin isla conocida</strong><p><a class="nombre" href="#pc-122" data-f="122">Marcial Calleros</a> y <a class="nombre" href="#pc-123" data-f="123">Rosalía Luzardo</a> eran labradores en Maldonado en <span class="anio">1836</span>. <a class="nombre" href="#pc-38" data-f="38">Francisco Peraza</a> bautizaba hijos en San Carlos en <span class="anio">1841</span>.</p></div></li>
-      <li id="or-21"><span class="or-n">21</span><div><strong>Buenos Aires</strong><p><a class="nombre" href="#pc-130" data-f="130">Juan Chavarría</a> se casó en Montevideo en <span class="anio">1769</span>. <a class="nombre" href="#pc-412" data-f="412">Pedro Calatayud</a> salió con Artigas en <span class="anio">1811</span>. <a class="nombre" href="#pc-106" data-f="106">Eugenio Aberastury</a> se fue a Paysandú, y Buenos Aires volvió a dar a <a class="nombre" href="#pc-31" data-f="31">Elena Cabal Martínez</a>, nacida ahí en <span class="anio">1871</span>.</p></div></li>
-      <li id="or-22"><span class="or-n">22</span><div><strong>Corrientes</strong><p><a class="nombre" href="#pc-262" data-f="262">Cristóbal Muñoz</a> y <a class="nombre" href="#pc-263" data-f="263">Catalina Rodríguez</a>. Su hija Teresa se casó en Montevideo en <span class="anio">1769</span>. También <a class="nombre" href="#pc-1659" data-f="1659">María Aguirre</a>, que ya vivía en Montevideo en <span class="anio">1740</span>.</p></div></li>
-      <li id="or-23"><span class="or-n">23</span><div><strong>Asunción del Paraguay</strong><p><a class="nombre" href="#pc-52735" data-f="52735">Mariana González de Santa Cruz</a> nació ahí y se casó en <span class="anio">1589</span>. <a class="nombre" href="#pc-240" data-f="240">Juan Nicolás Fernández de Mora</a> se casó en <span class="anio">1796</span>. También era paraguayo <a class="nombre" href="#pc-44" data-f="44">Félix Brito</a>, no se sabe de qué pueblo.</p></div></li>
-      <li id="or-24"><span class="or-n">24</span><div><strong>Córdoba del Tucumán</strong><p><a class="nombre" href="#pc-242" data-f="242">Felipe de la Cruz Sejas</a>, nombrado en Tala en <span class="anio">1840</span>.</p></div></li>
-      <li id="or-25"><span class="or-n">25</span><div><strong>Salta</strong><p><a class="nombre" href="#pc-108" data-f="108">Francisco Remigio Castellanos</a>, abogado. Las diferencias con Rosas lo llevaron al exilio en Montevideo, donde murió en <span class="anio">1839</span>.</p></div></li>
-      <li id="or-26"><span class="or-n">26</span><div><strong>Chuquisaca, hoy Sucre</strong><p><a class="nombre" href="#pc-109" data-f="109">Manuela Elías</a>, y el hijo que tuvo ahí con Remigio Castellanos en <span class="anio">1807</span>, <a class="nombre" href="#pc-54" data-f="54">José María Castellanos</a>.</p></div></li>
-      <li id="or-27"><span class="or-n">27</span><div><strong>Río Grande</strong><p><a class="nombre" href="#pc-135" data-f="135">Ana de Sosa</a> y los suyos llegaron a Montevideo hacia <span class="anio">1763</span>. Fue también la escala de los azorianos.</p></div></li>
-      <li id="or-28"><span class="or-n">28</span><div><strong>Camaquã, Brasil</strong><p><a class="nombre" href="#pc-46" data-f="46">Antonio Duarte</a> y <a class="nombre" href="#pc-47" data-f="47">Antonia González</a>, casi seguro casados ahí en <span class="anio">1857</span>. En <span class="anio">1877</span> ya tenían una hija en Cerro Largo.</p></div></li>
+      <li id="or-1"><a class="or-n" href="#orp-1" aria-label="1, ver Vizcaya en el mapa">1</a><div><strong>Vizcaya</strong><p><a class="nombre" href="#pc-64" data-f="64">Miguel de los Campos</a>, de Las Carreras, ya bautizaba hijos en Las Piedras en <span class="anio">1794</span>. <a class="nombre" href="#pc-66" data-f="66">Manuel García de la Fuente</a>, casi seguro de Galdames, pobló al norte del río Negro.</p></div><figure class="or-foto"><img src="img/portugalete-ria-1848.webp" width="960" height="594" loading="lazy" decoding="async" alt="Portugalete, sobre la ría de Bilbao"><figcaption hidden>Portugalete, sobre la ría de Bilbao</figcaption></figure></li>
+      <li id="or-2"><a class="or-n" href="#orp-2" aria-label="2, ver Galicia en el mapa">2</a><div><strong>Galicia</strong><p><a class="nombre" href="#pc-398" data-f="398">Vicente González Beade</a> y <a class="nombre" href="#pc-399" data-f="399">Margarita Rosa Ramos</a>, de La Coruña, vinieron a poblar la Patagonia y en <span class="anio">1781</span> estaban en Canelones. <a class="nombre" href="#pc-471" data-f="471">Luisa Devesa</a>, coruñesa, llegó a San Carlos en <span class="anio">1780</span>. <a class="nombre" href="#pc-232" data-f="232">Ramón Antonio Del Puerto</a> era de San Martín de Rioba.</p></div><figure class="or-foto"><img src="img/la-coruna-1792.webp" width="960" height="465" loading="lazy" decoding="async" alt="La Coruña vista desde el puerto"><figcaption hidden>La Coruña en 1792</figcaption></figure></li>
+      <li id="or-3"><a class="or-n" href="#orp-3" aria-label="3, ver León en el mapa">3</a><div><strong>León</strong><p><a class="nombre" href="#pc-470" data-f="470">Marcos Pérez</a>, casi seguro de Antoñán del Valle, labrador, en San Carlos desde <span class="anio">1780</span>. Más de dos siglos antes había salido de ahí <a class="nombre" href="#pc-105470" data-f="105470">Bartolomé González de Villaverde</a>.</p></div></li>
+      <li id="or-4"><a class="or-n" href="#orp-4" aria-label="4, ver Braga, Portugal en el mapa">4</a><div><strong>Braga, Portugal</strong><p><a class="nombre" href="#pc-110" data-f="110">Manuel Fernandes Lima</a>, casi seguro de Santa Maria de Tregosa. Se casó en Montevideo en <span class="anio">1815</span> y tenía tienda en la Plaza.</p></div></li>
+      <li id="or-5"><a class="or-n" href="#orp-5" aria-label="5, ver Córdoba en el mapa">5</a><div><strong>Córdoba</strong><p><a class="nombre" href="#pc-62" data-f="62">Rafael Cabal Flores</a> se presentó en Montevideo en <span class="anio">1846</span>, a los veintitrés años. <a class="nombre" href="#pc-409" data-f="409">Ana del Pino y Negrete</a>, hermana del virrey Del Pino, era de Baena.</p></div></li>
+      <li id="or-6"><a class="or-n" href="#orp-6" aria-label="6, ver Sevilla y Cádiz en el mapa">6</a><div><strong>Sevilla y Cádiz</strong><p><a class="nombre" href="#pc-410" data-f="410">Juan Antonio Carbajo</a> y <a class="nombre" href="#pc-204" data-f="204">Esteban Liñán</a>, militares, sevillanos. <a class="nombre" href="#pc-222" data-f="222">Mateo Vidal</a>, de Sanlúcar, en Montevideo antes de <span class="anio">1778</span>. <a class="nombre" href="#pc-198" data-f="198">Juan Matías Pareja</a>, gaditano, se casó en Canelones en <span class="anio">1802</span>. De la zona salieron, mucho antes, dos que se casaron en Buenos Aires: <a class="nombre" href="#pc-13182" data-f="13182">Jacinto Vela de Hinojosa</a>, de Vejer o de Jerez, en <span class="anio">1638</span>, y <a class="nombre" href="#pc-6590" data-f="6590">Fernando de Astudillo</a>, de Utrera, en <span class="anio">1656</span>.</p></div></li>
+      <li id="or-7"><a class="or-n" href="#orp-7" aria-label="7, ver Torrejón de Ardoz, Madrid en el mapa">7</a><div><strong>Torrejón de Ardoz, Madrid</strong><p><a class="nombre" href="#pc-1646" data-f="1646">Juan de Rivas</a>, capitán, se casó en Buenos Aires en <span class="anio">1720</span>.</p></div></li>
+      <li id="or-8"><a class="or-n" href="#orp-8" aria-label="8, ver Badajoz en el mapa">8</a><div><strong>Badajoz</strong><p><a class="nombre" href="#pc-822" data-f="822">Francisco Rodríguez Cardoso</a>, ingeniero militar, llegó a Montevideo en <span class="anio">1740</span>.</p></div></li>
+      <li id="or-9" class="vago"><a class="or-n" href="#orp-9" aria-label="9, ver Melo, Portugal en el mapa">9</a><div><strong>Melo, Portugal</strong><p><a class="nombre" href="#pc-268" data-f="268">Domingo Martínez</a>, desertor de la Colonia del Sacramento, se casó en Montevideo en <span class="anio">1729</span>.</p></div></li>
+      <li id="or-10"><a class="or-n" href="#orp-10" aria-label="10, ver Valencia en el mapa">10</a><div><strong>Valencia</strong><p><a class="nombre" href="#pc-388" data-f="388">Fulgencio Alagón</a>, soldado, en el Río de la Plata desde <span class="anio">1736</span>. <a class="nombre" href="#pc-824" data-f="824">Miguel Francisco Calatayud</a>, de Atzeneta, tuvo a su hijo en Buenos Aires.</p></div></li>
+      <li id="or-11"><a class="or-n" href="#orp-11" aria-label="11, ver El Vendrell, Cataluña en el mapa">11</a><div><strong>El Vendrell, Cataluña</strong><p><a class="nombre" href="#pc-96" data-f="96">Esteban Nin y Soler</a> se casó en Colonia en <span class="anio">1821</span>.</p></div></li>
+      <li id="or-12"><a class="or-n" href="#orp-12" aria-label="12, ver Génova en el mapa">12</a><div><strong>Génova</strong><p><a class="nombre" href="#pc-52" data-f="52">Antonio Bartolomeo Sacarello Parodi</a> se casó en Paysandú en <span class="anio">1853</span>. Un Juan Bautista Sacarello, muy probablemente su padre, mandaba entonces una goleta.</p></div><figure class="or-foto"><img src="img/bartolome-sacarello.webp" width="180" height="180" loading="lazy" decoding="async" alt="Retrato de Bartolomé Sacarello"><figcaption hidden>Bartolomé Sacarello, nacido en Génova</figcaption></figure></li>
+      <li id="or-13"><a class="or-n" href="#orp-13" aria-label="13, ver Pinerolo, Piamonte en el mapa">13</a><div><strong>Pinerolo, Piamonte</strong><p><a class="nombre" href="#pc-390" data-f="390">Juan Bautista Crosa</a>, pífano del regimiento de Mallorca, llegó en <span class="anio">1765</span>. Su apodo le dio el nombre a Peñarol.</p></div></li>
+      <li id="or-14" class="vago"><a class="or-n" href="#orp-14" aria-label="14, ver Italia, sin pueblo conocido en el mapa">14</a><div><strong>Italia, sin pueblo conocido</strong><p><a class="nombre" href="#pc-18" data-f="18">Juan Soma</a> ya estaba en Canelones en <span class="anio">1868</span>.</p></div></li>
+      <li id="or-15"><a class="or-n" href="#orp-15" aria-label="15, ver Faial en el mapa">15</a><div><strong>Faial</strong><p><a class="nombre" href="#pc-466" data-f="466">Felipe Dutra</a> y <a class="nombre" href="#pc-467" data-f="467">María Silveira</a>, de Feteira, bautizaban hijas en Río Grande desde <span class="anio">1753</span>. Su hija Ignacia pasó a San Carlos. Todo esto, casi seguro.</p></div></li>
+      <li id="or-16"><a class="or-n" href="#orp-16" aria-label="16, ver Pico y São Jorge en el mapa">16</a><div><strong>Pico y São Jorge</strong><p><a class="nombre" href="#pc-478" data-f="478">Tomé Dutra</a>, de Pico, y <a class="nombre" href="#pc-479" data-f="479">María Ignacia Gómez</a>, de São Jorge, casi seguro los que bautizaron en Río Grande en <span class="anio">1759</span> y <span class="anio">1761</span>. De Pico eran también <a class="nombre" href="#pc-380" data-f="380">Antônio José Tavares</a>, <a class="nombre" href="#pc-381" data-f="381">Maria Francisca Rosa</a> y <a class="nombre" href="#pc-383" data-f="383">Rosa Maria da Encarnação</a>, casi seguro bisabuelos de Antonia González, y de São Jorge otro, <a class="nombre" href="#pc-378" data-f="378">Paulo Ferreira</a>.</p></div></li>
+      <li id="or-17"><a class="or-n" href="#orp-17" aria-label="17, ver La Palma en el mapa">17</a><div><strong>La Palma</strong><p><a class="nombre" href="#pc-892" data-f="892">José Fernández de Medina</a> y <a class="nombre" href="#pc-893" data-f="893">Lucía Lorenzo</a>, entre los primeros pobladores de Montevideo, <span class="anio">1726</span>. <a class="nombre" href="#pc-828" data-f="828">Juan de la Cruz</a>, de Mazo, llegó en <span class="anio">1751</span> y tuvo estancia en Carreta Quemada.</p></div></li>
+      <li id="or-18"><a class="or-n" href="#orp-18" aria-label="18, ver Tenerife en el mapa">18</a><div><strong>Tenerife</strong><p><a class="nombre" href="#pc-542" data-f="542">Juan Alonso Castellano</a> y <a class="nombre" href="#pc-543" data-f="543">María de la Concepción de Mena</a>, pobladores de <span class="anio">1729</span>. En el mismo grupo venían <a class="nombre" href="#pc-538" data-f="538">José Domínguez de la Sierra</a> y <a class="nombre" href="#pc-539" data-f="539">María de Torres</a>, de Villaflor, y <a class="nombre" href="#pc-1930" data-f="1930">Juan Bautista de Saa</a>. <a class="nombre" href="#pc-1934" data-f="1934">Silvestre Pérez Bravo</a>, del Sauzal, había llegado tres años antes. <a class="nombre" href="#pc-98" data-f="98">Francisco Aguilar y Leal</a> salió en barco propio en <span class="anio">1810</span> y se quedó en Maldonado.</p></div></li>
+      <li id="or-19"><a class="or-n" href="#orp-19" aria-label="19, ver Lanzarote en el mapa">19</a><div><strong>Lanzarote</strong><p><a class="nombre" href="#pc-92" data-f="92">Jerónimo Duarte</a> y <a class="nombre" href="#pc-93" data-f="93">Pedra Peres da Silva</a>, casi seguro los padres de Antonio Duarte. En <span class="anio">1826</span> bautizaban hijos en Camaquã, en el sur del Brasil.</p></div></li>
+      <li id="or-20" class="vago"><a class="or-n" href="#orp-20" aria-label="20, ver Canarias, sin isla conocida en el mapa">20</a><div><strong>Canarias, sin isla conocida</strong><p><a class="nombre" href="#pc-122" data-f="122">Marcial Calleros</a> y <a class="nombre" href="#pc-123" data-f="123">Rosalía Luzardo</a> eran labradores en Maldonado en <span class="anio">1836</span>. <a class="nombre" href="#pc-38" data-f="38">Francisco Peraza</a> bautizaba hijos en San Carlos en <span class="anio">1841</span>.</p></div></li>
+      <li id="or-21"><a class="or-n" href="#orp-21" aria-label="21, ver Buenos Aires en el mapa">21</a><div><strong>Buenos Aires</strong><p><a class="nombre" href="#pc-130" data-f="130">Juan Chavarría</a> se casó en Montevideo en <span class="anio">1769</span>. <a class="nombre" href="#pc-412" data-f="412">Pedro Calatayud</a> salió con Artigas en <span class="anio">1811</span>. <a class="nombre" href="#pc-106" data-f="106">Eugenio Aberastury</a> se fue a Paysandú, y Buenos Aires volvió a dar a <a class="nombre" href="#pc-31" data-f="31">Elena Cabal Martínez</a>, nacida ahí en <span class="anio">1871</span>.</p></div></li>
+      <li id="or-22"><a class="or-n" href="#orp-22" aria-label="22, ver Corrientes en el mapa">22</a><div><strong>Corrientes</strong><p><a class="nombre" href="#pc-262" data-f="262">Cristóbal Muñoz</a> y <a class="nombre" href="#pc-263" data-f="263">Catalina Rodríguez</a>. Su hija Teresa se casó en Montevideo en <span class="anio">1769</span>. También <a class="nombre" href="#pc-1659" data-f="1659">María Aguirre</a>, que ya vivía en Montevideo en <span class="anio">1740</span>.</p></div></li>
+      <li id="or-23"><a class="or-n" href="#orp-23" aria-label="23, ver Asunción del Paraguay en el mapa">23</a><div><strong>Asunción del Paraguay</strong><p><a class="nombre" href="#pc-52735" data-f="52735">Mariana González de Santa Cruz</a> nació ahí y se casó en <span class="anio">1589</span>. <a class="nombre" href="#pc-240" data-f="240">Juan Nicolás Fernández de Mora</a> se casó en <span class="anio">1796</span>. También era paraguayo <a class="nombre" href="#pc-44" data-f="44">Félix Brito</a>, no se sabe de qué pueblo.</p></div></li>
+      <li id="or-24"><a class="or-n" href="#orp-24" aria-label="24, ver Córdoba del Tucumán en el mapa">24</a><div><strong>Córdoba del Tucumán</strong><p><a class="nombre" href="#pc-242" data-f="242">Felipe de la Cruz Sejas</a>, nombrado en Tala en <span class="anio">1840</span>.</p></div></li>
+      <li id="or-25"><a class="or-n" href="#orp-25" aria-label="25, ver Salta en el mapa">25</a><div><strong>Salta</strong><p><a class="nombre" href="#pc-108" data-f="108">Francisco Remigio Castellanos</a>, abogado. Las diferencias con Rosas lo llevaron al exilio en Montevideo, donde murió en <span class="anio">1839</span>.</p></div><figure class="or-foto"><img src="img/francisco-remigio-castellanos.webp" width="360" height="360" loading="lazy" decoding="async" alt="Retrato de Francisco Remigio Castellanos"><figcaption hidden>Francisco Remigio Castellanos, por Cayetano Gallino</figcaption></figure></li>
+      <li id="or-26"><a class="or-n" href="#orp-26" aria-label="26, ver Chuquisaca, hoy Sucre en el mapa">26</a><div><strong>Chuquisaca, hoy Sucre</strong><p><a class="nombre" href="#pc-109" data-f="109">Manuela Elías</a>, y el hijo que tuvo ahí con Remigio Castellanos en <span class="anio">1807</span>, <a class="nombre" href="#pc-54" data-f="54">José María Castellanos</a>.</p></div></li>
+      <li id="or-27"><a class="or-n" href="#orp-27" aria-label="27, ver Río Grande en el mapa">27</a><div><strong>Río Grande</strong><p><a class="nombre" href="#pc-135" data-f="135">Ana de Sosa</a> y los suyos llegaron a Montevideo hacia <span class="anio">1763</span>. Fue también la escala de los azorianos.</p></div></li>
+      <li id="or-28"><a class="or-n" href="#orp-28" aria-label="28, ver Camaquã, Brasil en el mapa">28</a><div><strong>Camaquã, Brasil</strong><p><a class="nombre" href="#pc-46" data-f="46">Antonio Duarte</a> y <a class="nombre" href="#pc-47" data-f="47">Antonia González</a>, casi seguro casados ahí en <span class="anio">1857</span>. En <span class="anio">1877</span> ya tenían una hija en Cerro Largo.</p></div></li>
     </ol>
   </section>
   <!-- /ORIGENES -->
@@ -1464,6 +1591,13 @@ document.addEventListener('DOMContentLoaded', function(){
           En Montevideo se juró el domingo 18, y <em>El Universal</em> celebraba que el buen tiempo dejara seguir las fiestas. En Trinidad ese día hubo mal tiempo y no se pudo. Se hizo enseguida, en la misma semana, y el 22 los vecinos firmaron un acta que lo cuenta: habían adornado la plaza y las puertas de la iglesia; hubo misa con descargas de fusilería, y después, en una mesa puesta bajo unos arcos en el centro de la plaza, se leyó la Constitución en voz alta y la juraron todos. Siguieron un banquete, dos noches de baile y luminarias, y juegos de sortija. "¡Tal es el efecto de las virtudes republicanas!", dice el acta. La firman diecinueve vecinos, y el primero es el juez.
         </p>
 
+        <div class="galeria">
+        <figure class="lamina">
+          <img src="img/el-universal-cabezal-1830.webp" width="1100" height="205" loading="lazy" decoding="async" alt="Cabezal del diario El Universal, Montevideo, jueves 22 de julio de 1830">
+          <img class="recorte" src="img/el-universal-jura-1830.webp" width="620" height="649" loading="lazy" decoding="async" alt="Recorte del diario: «El Domingo 18 del corriente se ha celebrado el juramento de la constitucion política del Estado con todas las formalidades»">
+          <figcaption><em>El Universal</em>, número 316. El diario lleva fecha del jueves 22 y adentro corrige: era viernes 23</figcaption>
+        </figure>
+
         <figure class="lamina">
           <img src="img/jura-montevideo-blanes-1872.webp" width="725" height="447" loading="lazy" decoding="async" alt="Pintura de una plaza llena de gente y banderas, con un estrado a la derecha">
           <figcaption>La jura en Montevideo, como la imaginó Juan Manuel Blanes en un boceto de 1872, cuarenta y dos años después</figcaption>
@@ -1473,6 +1607,12 @@ document.addEventListener('DOMContentLoaded', function(){
           <img src="img/firmas-trinidad-1830.webp" width="1140" height="446" loading="lazy" decoding="async" alt="Firmas en tinta de vecinos de Trinidad; arriba, a la derecha, la de Felipe de los Campos, con una rúbrica grande">
           <figcaption>Firmas del acta de Trinidad, julio de 1830. La de Felipe de los Campos es la de arriba a la derecha. <em>Rememoraciones centenarias</em>, 1930</figcaption>
         </figure>
+
+        <figure class="lamina">
+          <img src="img/plaza-durazno-besnes-1839.webp" width="1200" height="791" loading="lazy" decoding="async" alt="Acuarela con los cuatro frentes de una plaza: casas bajas de azotea y ranchos de paja">
+          <figcaption>La plaza del Durazno, el departamento por el que lo eligieron diputado, en marzo de 1839. Acuarela de Juan Manuel Besnes e Irigoyen, en <em>Rememoraciones centenarias</em>, 1930</figcaption>
+        </figure>
+        </div>
 
         <p>
           Apenas jurada, lo eligieron diputado por
@@ -1824,6 +1964,11 @@ document.addEventListener('DOMContentLoaded', function(){
         <p>
           Cuándo llegó Juan no se sabe, pero el 9 de noviembre de <span class="anio">1868</span> se casó con Joaquina en la parroquia de Guadalupe, en la villa de Canelones, donde vivían los dos. El cura escribió Somma, con doble m; a él lo anotó natural de Italia y a ella, natural de Canarias. A la madre de Juan la llamó Gregoria Mármol. Nueve meses después, el 14 de agosto de <span class="anio">1869</span>, bautizaron allí a su hijo José Eusebio, el mismo José que treinta y un años después iba a declarar la muerte de su madre. Esa vez el cura puso a Joaquina "natural de España", y fueron padrinos Gregorio Peraza y Luisa Díaz, la abuela del niño. Después nació María, entre <span class="anio">1871</span> y <span class="anio">1873</span><a class="ast" id="ra-4" href="#nota-1-8" aria-label="Nota: María Soma, entre 1871 y 1873">*</a>.
         </p>
+
+        <figure class="lamina">
+          <img src="img/plaza-guadalupe-besnes-1839.webp" width="1200" height="822" loading="lazy" decoding="async" alt="Acuarela con los cuatro frentes de una plaza; arriba, una iglesia baja al lado de una casa de altos">
+          <figcaption>La plaza de la villa de Guadalupe, hoy Canelones, en marzo de 1839. Acuarela de Juan Manuel Besnes e Irigoyen, en <em>Rememoraciones centenarias</em>, 1930</figcaption>
+        </figure>
 
         <p>
           Joaquina tenía además una hija mayor, Paulina, que en <span class="anio">1876</span> bautizó en Trinidad a un hijo natural. En <span class="anio">1885</span>, ya casada con el italiano Felipe Longo, bautizó a una hija, Rosa, que tuvo de madrina a su tía Rosa Peraza. Las dos partidas nombran a Joaquina como abuela, pero la primera da por abuelo a Juan Soma y la segunda a un Francisco sin apellido: el padre de Paulina queda en duda. La de 1885, además, la anota española, como a su madre.
@@ -2441,7 +2586,7 @@ document.addEventListener('DOMContentLoaded', function(){
           Sexta generación · Bartolo y Eugenia
         </div>
 
-        <figure class="retrato">
+        <figure class="retrato" data-de="52">
           <img decoding="async" loading="lazy" src="img/bartolome-sacarello.webp" width="180" height="180" alt="Retrato de Bartolomé Sacarello: hombre calvo, de barba canosa y saco oscuro">
           <figcaption>Bartolomé Sacarello. <em>Historia de Paysandú. Diccionario biográfico</em>, tomo III, 1958</figcaption>
         </figure>
@@ -2561,7 +2706,7 @@ document.addEventListener('DOMContentLoaded', function(){
           Bolivia.
         </p>
 
-        <figure class="retrato">
+        <figure class="retrato" data-de="108">
           <img src="img/francisco-remigio-castellanos.webp" width="360" height="360" loading="lazy" decoding="async" alt="Retrato de Francisco Remigio Castellanos: hombre de pelo corto y patillas, saco oscuro y cuello blanco alto">
           <figcaption>Francisco Remigio Castellanos, por Cayetano Gallino. Museo Histórico Nacional</figcaption>
         </figure>
@@ -3215,6 +3360,9 @@ document.addEventListener('DOMContentLoaded', function(){
       El 26 de enero de <span class="anio">1946</span> un mecánico de Trinidad y una muchacha de Fraile Muerto se casaron en Montevideo. Eloy tenía veintiséis años y Reina veinticuatro. Seis años después, del otro lado de la ciudad, un cirujano nieto del secretario del Senado se casó con una médica que había sido alumna suya, hija de un hacendado de las sierras. Tuvieron ocho hijos. Una generación después se
       encontraron Mario, hijo de la primera pareja, y Erci, hija de la segunda. Ahí las cuatro ramas
       pasaron a ser una, y este plano pasó de cuatro padrones a uno.
+    </p>
+    <p id="esc-primos">
+      Mario y Erci son, además, primos séptimos. <a class="nombre" href="#pc-542" data-f="542">Juan Alonso Castellano</a> y <a class="nombre" href="#pc-543" data-f="543">María de la Concepción de Mena</a> llegaron de Tenerife a poblar Montevideo en <span class="anio">1729</span>, con su hija <a class="nombre" href="#pc-271" data-f="271">María del Rosario</a>. A <a class="nombre" href="#pc-447" data-f="447">María Felipa</a> la tuvieron acá, hacia <span class="anio">1732</span>. De la mayor viene Mario, por los de los Campos; de la menor viene Erci, por los Nin. Dos siglos y pico después, las dos puntas de esa familia volvieron a juntarse en un casamiento.
     </p>
 
     <div class="mojon">
@@ -4816,13 +4964,80 @@ document.addEventListener('DOMContentLoaded', function(){
   /* La lupa del índice deja el cursor en el buscador. */
   var lupa = document.getElementById('ind-buscar'), campo = document.getElementById('bus-persona');
   if (lupa && campo) lupa.addEventListener('click', function(){ setTimeout(function(){ campo.focus({preventScroll: true}); }, 50); });
+
+  /* Margen vivo: en pantallas anchas, al costado del capítulo, quién es cada uno
+     de los nombrados en el párrafo que se está leyendo. */
+  (function(){
+    var ancha = matchMedia('(min-width:87.5rem)'), pedido = false, FOTOS = {};
+    document.querySelectorAll('.retrato[data-de]').forEach(function(r){ FOTOS[r.dataset.de] = r.querySelector('img').getAttribute('src'); });
+    var caps = [].map.call(document.querySelectorAll('.relato'), function(rel){
+      var pista = el('aside', 'mv'), cajon = el('div', 'mv-caja');
+      pista.setAttribute('aria-label', 'Quién es quién en este tramo');
+      cajon.append(el('p', 'mv-tit'), el('div', 'mv-lista')); pista.append(cajon);
+      var c = {rel: rel, cajon: cajon, previo: '',
+        partes: [].filter.call(rel.children, function(e){ return e.matches('p, .mojon'); }),
+        lado: [].filter.call(rel.children, function(e){ return e.matches('.retrato, .hermanos, .lamina, .galeria, .notas-fuente'); })};
+      rel.append(pista);
+      return c;
+    });
+    function pintar(c){
+      var linea = innerHeight * .42, k = -1, i, vistos = [], titulo = '';
+      for (i = 0; i < c.partes.length; i++) if (c.partes[i].getBoundingClientRect().top <= linea) k = i;
+      for (i = k; i >= 0; i--){
+        if (c.partes[i].matches('.mojon')){ titulo = c.partes[i].textContent.trim(); break; }
+        if (!vistos.length) c.partes[i].querySelectorAll('a.nombre[data-f]').forEach(function(a){
+          if (FICHAS[a.dataset.f] && vistos.indexOf(a.dataset.f) < 0) vistos.push(a.dataset.f);
+        });
+      }
+      vistos = vistos.slice(0, c.cajon.offsetWidth > 560 ? 6 : 3);
+      var clave = titulo + '|' + vistos.join();
+      if (clave !== c.previo){
+        c.previo = clave;
+        c.cajon.firstChild.textContent = titulo;
+        var l = c.cajon.lastChild; l.textContent = '';
+        vistos.forEach(function(n, j){
+          var f = FICHAS[n], a = el('a', 'nombre mv-card');
+          a.href = f.ir; a.dataset.f = n; a.style.animationDelay = j * 60 + 'ms';
+          a.append(el('b', null, f.nom), el('i', null, f.n || ''));
+          if (FOTOS[n]){ var im = el('img'); im.src = FOTOS[n]; im.alt = ''; a.append(im); }
+          a.append(el('span', null, f.dat || f.rol || f.meta));
+          l.append(a);
+        });
+      }
+      var r = c.cajon.getBoundingClientRect();
+      c.cajon.classList.toggle('ver', vistos.length > 0 && !c.lado.some(function(e){
+        var q = e.getBoundingClientRect(); return q.top < r.bottom + 48 && q.bottom > r.top - 24;
+      }));
+    }
+    function mirar(){
+      pedido = false;
+      if (!ancha.matches) return;
+      caps.forEach(function(c){
+        var r = c.rel.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) pintar(c);
+      });
+    }
+    function pedir(){ if (!pedido){ pedido = true; requestAnimationFrame(mirar); } }
+    addEventListener('scroll', pedir, {passive: true});
+    addEventListener('resize', pedir);
+    /* Pasar por un nombre marca su tarjeta, y al revés. */
+    ['pointerover', 'pointerout'].forEach(function(t){
+      document.addEventListener(t, function(e){
+        var a = e.target.closest && e.target.closest('.relato a.nombre[data-f]');
+        if (a) a.closest('.relato').querySelectorAll('a.nombre[data-f="' + a.dataset.f + '"]').forEach(function(x){
+          if (x !== a) x.classList.toggle('eco', t === 'pointerover');
+        });
+      });
+    });
+    mirar();
+  })();
 })();
 </script>
 
 <script>
 /* Visor ampliable al hacer clic en cualquier lamina o retrato. */
 (function(){
-  var imgs = document.querySelectorAll('.lamina img, .retrato img');
+  var imgs = document.querySelectorAll('.lamina img, .retrato img, .or-foto img');
   if (!imgs.length || typeof HTMLDialogElement === 'undefined') return;
   var dlg = document.createElement('dialog');
   dlg.className = 'visor';
@@ -5085,5 +5300,111 @@ document.addEventListener('DOMContentLoaded', function(){
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
     });
   }
+})();
+</script>
+<script>
+/* Mapa de orígenes: el número de la lista enciende el del mapa, y al revés. */
+(function(){
+  var hojas = document.querySelector('.or-hojas'), lista = document.querySelector('.or-lista');
+  if (!hojas || !lista) return;
+  var filas = [].slice.call(lista.children), ancha = matchMedia('(min-width:75rem)');
+  var quieto = matchMedia('(prefers-reduced-motion:reduce)');
+  var actual = 0, fijo = 0, reloj = 0, pedido = false;
+  var punto = function(n){ return document.getElementById('orp-' + n); };
+
+  function encender(n){
+    if (n === actual) return;
+    hojas.querySelectorAll('.viva').forEach(function(e){ e.classList.remove('viva'); });
+    hojas.querySelectorAll('.or-onda').forEach(function(e){ e.remove(); });
+    if (actual) filas[actual - 1].classList.remove('viva');
+    actual = n;
+    hojas.classList.toggle('con-viva', !!n);
+    cartel.textContent = '';
+    if (n){
+      var cifra = document.createElement('b');
+      cifra.className = 'or-cifra';
+      String(n).split('').forEach(function(d){ var i = document.createElement('i'); i.textContent = d; cifra.append(i); });
+      cartel.append(cifra, ' de ' + filas.length + ' · ' + filas[n - 1].querySelector('strong').textContent);
+    }
+    if (!n) return;
+    filas[n - 1].classList.add('viva');
+    var p = punto(n), c = p.querySelector('circle'), onda = c.cloneNode();
+    p.classList.add('viva');
+    onda.setAttribute('class', 'or-onda');
+    c.after(onda);
+    var r = hojas.querySelector(n > 20 ? '.rumbo[data-r="' + n + '"]' : '.rumbo.mar');
+    if (r) r.classList.add('viva');
+  }
+  function llevar(el){ el.scrollIntoView({block: 'center', behavior: quieto.matches ? 'auto' : 'smooth'}); }
+
+  /* Con el mapa al lado, la lista enciende sola el renglón que queda a media pantalla. */
+  function mirar(){
+    pedido = false;
+    if (!ancha.matches || fijo) return;
+    var medio = innerHeight / 2, r = lista.getBoundingClientRect();
+    if (r.top > innerHeight * .8 || r.bottom < innerHeight * .2){ encender(0); return; }
+    var mejor = 1, d = Infinity;
+    filas.forEach(function(f, i){
+      var q = f.getBoundingClientRect(), x = Math.abs((q.top + q.bottom) / 2 - medio);
+      if (x < d){ d = x; mejor = i + 1; }
+    });
+    encender(mejor);
+  }
+  /* Mientras la página se desliza hacia el elegido, no se encienden los de paso. */
+  addEventListener('scrollend', function(){ fijo = 0; });
+  function elegir(n){ encender(n); fijo = n; }
+  addEventListener('scroll', function(){ if (!pedido){ pedido = true; requestAnimationFrame(mirar); } }, {passive: true});
+
+  hojas.addEventListener('click', function(e){
+    var a = e.target.closest('a[id^="orp-"]');
+    if (!a) return;
+    e.preventDefault(); parar();
+    var n = Number(a.id.slice(4));
+    elegir(n); llevar(filas[n - 1]);
+    filas[n - 1].querySelector('.or-n').focus({preventScroll: true});
+  });
+  lista.addEventListener('click', function(e){
+    var a = e.target.closest('a.or-n');
+    if (!a) return;
+    e.preventDefault(); parar();
+    var n = Number(a.textContent);
+    elegir(n); llevar(ancha.matches ? filas[n - 1] : punto(n).closest('figure'));
+  });
+
+  /* Recorrido automático */
+  var barra = document.createElement('div'), boton = document.createElement('button'), cartel = document.createElement('span');
+  barra.className = 'or-paseo'; boton.type = 'button'; boton.textContent = 'Recorrer el mapa';
+  barra.append(boton, cartel); hojas.append(barra);
+  function parar(){ clearInterval(reloj); reloj = 0; boton.textContent = 'Recorrer el mapa'; }
+  function paso(){
+    var n = actual % filas.length + 1;
+    elegir(n);
+    if (ancha.matches) llevar(filas[n - 1]); else llevar(punto(n).closest('figure'));
+    if (n === filas.length) parar();
+  }
+  boton.addEventListener('click', function(){
+    if (reloj){ parar(); return; }
+    if (actual === filas.length || ancha.matches && actual < 3) encender(0);
+    boton.textContent = 'Pausar'; reloj = setInterval(paso, 3500); paso();
+  });
+  ['wheel', 'touchmove'].forEach(function(t){ addEventListener(t, function(){ fijo = 0; if (reloj) parar(); }, {passive: true}); });
+  addEventListener('keydown', function(e){ if (reloj && /^(Arrow|Page|Home|End|Escape)/.test(e.key)) parar(); });
+  mirar();
+})();
+</script>
+<script>
+/* Las láminas entran al llegar a ellas. */
+(function(){
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.add('llego'); e.target.classList.remove('por-llegar');
+    });
+  }, {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('.lamina, .retrato').forEach(function(f){
+    if (f.getBoundingClientRect().top > innerHeight){ f.classList.add('por-llegar'); io.observe(f); }
+  });
 })();
 </script>
