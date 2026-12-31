@@ -463,9 +463,7 @@ document.addEventListener('DOMContentLoaded', function(){
   /* ---------- certificacion ---------- */
   .certificacion{
     margin:6rem 0 0; border:1px solid var(--linea-fuerte); background:var(--panel);
-    display:grid; grid-template-columns:minmax(0,1fr);
   }
-  @media (min-width:56rem){ .certificacion{grid-template-columns:minmax(0,1fr) 20rem} }
   .cert-cuerpo{padding:2rem 1.8rem}
   .cert-cuerpo p{font-size:1.02rem; color:var(--tinta-2); margin:0 0 1.6rem}
   .cert-firma{
@@ -5584,31 +5582,13 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
   </section>
 
-  <!-- ================= CIERRE ================= -->
-  <section class="certificacion" aria-label="Certificación">
-    <div class="cert-cuerpo">
-      <p>
-        El plano se cierra en la octava generación, con un matrimonio de una aldea de Vizcaya, José de los Campos y Felipa de Escajal, y un hijo suyo que cruzó el mar y tenía campo entre dos arroyos y a
-        quien le ratificaron la posesión bajo tres gobiernos distintos. De ahí para acá, más de doscientos
-        años, once departamentos y siete países de origen caben en las casillas de este padrón.
-      </p>
-      <p class="cert-firma">Pablo Ignacio de los Campos Nin</p>
-    </div>
-    <dl class="cert-datos">
-      <div><dt>Generaciones</dt><dd>Dieciocho, con Facundo y Camila, los hijos de Pablo, y las nueve de más allá del abanico</dd></div>
-      <div><dt>Departamentos</dt><dd>Once</dd></div>
-      <div><dt>Con nombre</dt><dd>396</dd></div>
-      <div><dt>Fecha</dt><dd>IX · MMXXVI</dd></div>
-    </dl>
-  </section>
-
   <!-- ================= NÚMEROS ================= -->
   <section class="numeros" aria-labelledby="t-num">
     <h2 id="t-num">El libro en números</h2>
     <dl class="nu-cifras">
       <div><dt>antepasados con nombre, contando a Pablo</dt><dd>396</dd></div>
       <div><dt>generaciones, de Pablo hacia atrás</dt><dd>17</dd></div>
-      <div><dt>hacia ese año nació <a class="nombre" href="#pc-52734">Francisco García Romero</a>, en Extremadura. Es la fecha de nacimiento más antigua del libro</dt><dd>1559</dd></div>
+      <div><dt>hacia ese año nació <a class="nombre" href="#pc-52734">Francisco García Romero</a>, el más antiguo del libro</dt><dd>1559</dd></div>
       <div><dt>casillas que repiten persona: Mario y Erci comparten antepasados</dt><dd>4</dd></div>
     </dl>
     <div class="nu-cuadros">
@@ -5646,7 +5626,18 @@ document.addEventListener('DOMContentLoaded', function(){
       </div>
   </section>
 
-  <!-- ================= CIERRE ================= -->
+  <!-- ================= CERTIFICACIÓN Y CIERRE ================= -->
+  <section class="certificacion" aria-label="Certificación">
+    <div class="cert-cuerpo">
+      <p>
+        El abanico se cierra en la octava generación, con un matrimonio de una aldea de Vizcaya, José de los Campos y Felipa de Escajal, y un hijo suyo que cruzó el mar y tenía campo entre dos arroyos y a
+        quien le ratificaron la posesión bajo tres gobiernos distintos. De ahí para acá, más de doscientos
+        años, once departamentos y siete países de origen caben en las casillas de este padrón.
+      </p>
+      <p class="cert-firma">Pablo Ignacio de los Campos Nin</p>
+    </div>
+  </section>
+
   <section class="cierre" aria-labelledby="t-cierre">
     <h2 id="t-cierre">Este libro sigue</h2>
     <p>Facundo, Camila: armé este libro para ustedes. Acá está lo que pude encontrar de la gente que vino antes. Algún día, si quieren, lo siguen ustedes.</p>
