@@ -1454,7 +1454,7 @@ document.addEventListener('DOMContentLoaded', function(){
     .cartela{display:contents}
     .cartela-alto,.cartela-pie{border:1px solid var(--linea-fuerte); background:var(--panel)}
     .cartela-alto{order:1; margin-top:1rem; padding:1.8rem 1.2rem 1.7rem}
-    .hoja > .puertas{order:2}
+    .hoja .puertas{order:2}
     .cartela-pie{order:3}
     .campo:first-child{grid-column:1/-1; border-right:0!important}
     .campo:nth-child(even):not(:last-child){border-right:1px solid var(--linea-fuerte)}
@@ -1611,7 +1611,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   @media screen and (min-width:75rem){ .or-intro{max-width:none; columns:2; column-gap:3rem} }
   @media screen and (max-width:40rem){ .tl-txt{width:fit-content; padding-right:.5rem; background:var(--terreno)} .js-tl .tl-fila:not(.vive) .tl-txt{opacity:1; color:var(--tinta-2)} }
-  @media screen and (max-width:40rem){ .hoja > .puertas{margin-top:1.5rem} .indice{box-shadow:none} .padron-cuerpo .plena figcaption{padding-inline:1rem} }
+  @media screen and (max-width:40rem){ .hoja .puertas{margin-top:1.5rem} .indice{box-shadow:none} .padron-cuerpo .plena figcaption{padding-inline:1rem} }
   @media screen and (min-width:60rem){
     .cartela .cartela-alto{display:grid; grid-template-columns:minmax(0,1fr) min(54%, 100svh - 5rem); grid-template-rows:1fr auto 1fr; gap:0 4rem; min-height:100svh; align-items:center; padding:2.5rem 0; box-sizing:border-box}
     .cartela-alto h1{grid-area:1/1; align-self:end; font-size:clamp(3.6rem,6.9vw,11rem); margin:0 0 2.2rem}
@@ -2002,6 +2002,38 @@ document.addEventListener('DOMContentLoaded', function(){
       }
     }
   }
+
+  /* ---------- pantallas fijas: portada, historias y aperturas ----------
+     Cada una queda quieta un tramo (--pausa) y la siguiente sube por encima como una hoja.
+     La clase .fijas la pone el script solo en pantallas grandes y con movimiento permitido. */
+  .tramo-fijo,.ap-fija{display:contents}
+  @media screen{
+    .fijas{--pausa:45svh}
+    .fijas .tramo-fijo{display:block}
+    .fijas .tramo-fijo::after{content:""; display:block; height:calc(var(--pausa) + 100svh)}
+    .fijas :is(.cartela-alto,.puertas,.ap-fija){position:sticky; top:var(--tope,0px)}
+    .fijas .cartela-pie,.fijas .territorio{margin-top:-100svh}
+    .fijas .historias,.fijas .cartela-pie,.fijas .territorio{position:relative; z-index:1}
+    .fijas :is(.cartela-pie,.puertas,.territorio)::before{content:""; position:absolute; z-index:-1; inset:0 -50vw; background:var(--terreno)}
+    .fijas :is(.cartela-pie,.territorio)::before{box-shadow:0 -1.6rem 3.2rem rgba(3,10,18,.5)}
+    .fijas .cartela-pie{border-top:0; margin-bottom:0}
+    .fijas .hoja .puertas{box-sizing:border-box; min-height:100svh; margin:0; padding:2rem 0; display:flex; flex-direction:column; justify-content:center; z-index:0}
+    .fijas .puertas .pu-foto img{transform:scale(calc(1.22 - .22 * var(--abre,1)))}
+    .fijas .cuarto img{transform:scale(calc(1 + .09 * var(--quieta,0)))}
+    .fijas .cartela-alto{transform:translateY(calc(var(--sale,0) * -7svh))}
+
+    .fijas .padron-cartela{--h:100svh; height:calc(200svh + var(--pausa)); view-timeline:none}
+    .fijas .linea-final > .padron-cartela{height:calc(100svh + var(--pausa))}
+    .fijas .ap-fija{display:block; height:100svh}
+    .fijas .padron-cuerpo{margin-top:-100svh; z-index:1}
+    .fijas .padron-cuerpo::before{box-shadow:0 -1.6rem 3.2rem rgba(3,10,18,.45)}
+    /* La foto se descubre con desplazamientos opuestos del marco y la imagen, que no obligan a repintar. */
+    .fijas .padron > .padron-cartela .ap-foto,.fijas .padron-cartela .ap-foto{animation:none}
+    .fijas .padron-cartela .ap-foto .marco{animation:none; clip-path:none; will-change:transform; transform:translateX(calc((1 - var(--abre,1)) * 44%))}
+    .fijas .padron-cartela .ap-foto .marco img{animation:none; will-change:transform; transform:translate(calc((1 - var(--abre,1)) * -34%),calc(var(--sale,0) * -5%)) scale(calc(1.2 - .1 * var(--abre,1)))}
+    .fijas .padron-num{animation:none; transform:translateY(calc((1 - var(--abre,1)) * 30% - var(--sale,0) * 22%))}
+    .fijas .padron-tit{transform:translateY(calc((1 - var(--abre,1)) * 3.5rem - var(--sale,0) * 4rem))}
+  }
 </style>
 
 <div class="atajos"><a href="#p1">Saltar al capítulo I</a><button type="button" id="atajo-indice" hidden>Abrir el índice</button></div>
@@ -2010,7 +2042,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
   <!-- ================= CARTELA ================= -->
   <header class="cartela" id="portada">
-    <div class="cartela-alto">
+    <div class="tramo-fijo"><div class="cartela-alto">
       <h1>Los cuatro<br><em>padrones</em></h1>
       <p class="bajada">
         Cuatro familias que no se conocían entre sí, repartidas por el país durante casi
@@ -2031,7 +2063,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <a class="patio" href="#p5"><b>V</b>Donde las cuatro se juntan</a>
         <svg viewBox="0 0 800 800" preserveAspectRatio="none" aria-hidden="true"><path class="muro" d="M5 5H795V795H5Z"/><path class="tabique" d="M400 5V296M400 504V795M5 400H296M504 400H795M296 296H318M366 296H504V318M504 366V504H482M434 504H296V482M296 434V296"/><path class="hoja-puerta" d="M318 296V248A48 48 0 0 1 366 296M504 318H552A48 48 0 0 1 504 366M482 504V552A48 48 0 0 1 434 504M296 482H248A48 48 0 0 1 296 434"/></svg>
       </nav>
-    </div>
+    </div></div>
     <dl class="cartela-pie">
       <div class="campo"><dt>Generaciones</dt><dd>Dieciocho, con Facundo y Camila, los hijos de Pablo, y las nueve de más allá del abanico</dd></div>
       <div class="campo"><dt>Dato fechado más antiguo</dt><dd>1589</dd></div>
@@ -2041,7 +2073,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </dl>
   </header>
 
-  <section class="puertas" aria-labelledby="t-puertas">
+  <div class="tramo-fijo historias"><section class="puertas" aria-labelledby="t-puertas">
     <h2 id="t-puertas">Entrar por una historia</h2>
     <ul class="puertas-grid">
       <li><a href="#esc-colonia"><span class="pu-foto"><img src="img/plano-colonia-1762-tarjeta.webp" width="720" height="543" decoding="async" alt=""></span><span class="pu-ano">1823 · Colonia</span><strong>La explosión de la iglesia</strong><span class="pu-sub">Un rayo vuela el depósito de pólvora y el yerno preside el Cabildo abierto.</span></a></li>
@@ -2053,7 +2085,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <li><a href="#esc-pintado"><span class="pu-foto"><img src="img/puerta-ciudadela-tarjeta.webp" width="720" height="720" decoding="async" alt=""></span><span class="pu-ano">1751–1768 · Montevideo</span><strong>El acta raspada y el sargento</strong><span class="pu-sub">«Algo mal visto por cumplir con puntualidad» y cinco hijos naturales.</span></a></li>
       <li><a href="#esc-fitito"><span class="pu-foto"><img src="img/fiat-600-uruguay-2009-tarjeta.webp" width="720" height="564" decoding="async" alt=""></span><span class="pu-ano">Siglo XX · Montevideo</span><strong>El Fitito sin frenos por Garibaldi</strong><span class="pu-sub">Lala, la pierna en la azotea, el Hospital Maciel y una cuadra contra la pared.</span></a></li>
     </ul>
-  </section>
+  </section></div>
 
   <!-- ================= TERRITORIO ================= -->
   <section class="territorio" id="mapa" aria-labelledby="t-territorio">
@@ -2283,12 +2315,12 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN I ================= -->
   <section class="padron" aria-labelledby="p1">
     <div class="padron-cartela">
-      <figure class="ap-foto"><span class="marco"><img src="img/la-doma-blanes-1875.webp" width="1868" height="1495" loading="lazy" decoding="async" alt="Óleo: un domador montado y otro jinete sujetando al caballo, en campo abierto al atardecer"></span><figcaption><em>La doma</em>, de Juan Manuel Blanes, hacia 1875. Museo Nacional de Artes Visuales</figcaption></figure>
+      <div class="ap-fija"><figure class="ap-foto"><span class="marco"><img src="img/la-doma-blanes-1875.webp" width="1868" height="1495" loading="lazy" decoding="async" alt="Óleo: un domador montado y otro jinete sujetando al caballo, en campo abierto al atardecer"></span><figcaption><em>La doma</em>, de Juan Manuel Blanes, hacia 1875. Museo Nacional de Artes Visuales</figcaption></figure>
       <div class="padron-num">I</div>
       <div class="padron-tit">
         <h2 id="p1">de los Campos y Soma</h2>
         <div class="sitio-linea">Trinidad · Flores · rama del abuelo paterno, Eloy</div>
-      </div>
+      </div></div>
     </div>
     <div class="padron-cuerpo">
       <div class="relato">
@@ -2929,12 +2961,12 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN II ================= -->
   <section class="padron" aria-labelledby="p2">
     <div class="padron-cartela">
-      <figure class="ap-foto"><span class="marco"><img src="img/arroyo-fraile-muerto-2014.webp" srcset="img/arroyo-fraile-muerto-2014-tel.webp 1080w, img/arroyo-fraile-muerto-2014.webp 1920w" sizes="(max-width:40rem) 70vw, 1920px" width="1920" height="1440" loading="lazy" decoding="async" alt="El arroyo Fraile Muerto al atardecer, con los árboles reflejados en el agua"></span><figcaption>El arroyo Fraile Muerto en 2014. Foto de Julianaestavillo, Wikimedia Commons, CC BY-SA 3.0</figcaption></figure>
+      <div class="ap-fija"><figure class="ap-foto"><span class="marco"><img src="img/arroyo-fraile-muerto-2014.webp" srcset="img/arroyo-fraile-muerto-2014-tel.webp 1080w, img/arroyo-fraile-muerto-2014.webp 1920w" sizes="(max-width:40rem) 70vw, 1920px" width="1920" height="1440" loading="lazy" decoding="async" alt="El arroyo Fraile Muerto al atardecer, con los árboles reflejados en el agua"></span><figcaption>El arroyo Fraile Muerto en 2014. Foto de Julianaestavillo, Wikimedia Commons, CC BY-SA 3.0</figcaption></figure>
       <div class="padron-num">II</div>
       <div class="padron-tit">
         <h2 id="p2">Acosta y Britos</h2>
         <div class="sitio-linea">Fraile Muerto y Tacuarí · Cerro Largo · rama de la abuela paterna, Reina</div>
-      </div>
+      </div></div>
     </div>
     <div class="padron-cuerpo">
       <div class="relato">
@@ -3202,12 +3234,12 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN III ================= -->
   <section class="padron" aria-labelledby="p3">
     <div class="padron-cartela">
-      <figure class="ap-foto"><span class="marco"><img src="img/montevideo-azoteas-1865.webp" srcset="img/montevideo-azoteas-1865-tel.webp 1080w, img/montevideo-azoteas-1865.webp 1529w" sizes="(max-width:40rem) 70vw, 1529px" width="1529" height="855" loading="lazy" decoding="async" alt="Azoteas de Montevideo, con el puerto lleno de barcos y el Cerro al fondo"></span><figcaption>Montevideo desde las azoteas, con el puerto y el Cerro, en 1865. Autor desconocido</figcaption></figure>
+      <div class="ap-fija"><figure class="ap-foto"><span class="marco"><img src="img/montevideo-azoteas-1865.webp" srcset="img/montevideo-azoteas-1865-tel.webp 1080w, img/montevideo-azoteas-1865.webp 1529w" sizes="(max-width:40rem) 70vw, 1529px" width="1529" height="855" loading="lazy" decoding="async" alt="Azoteas de Montevideo, con el puerto lleno de barcos y el Cerro al fondo"></span><figcaption>Montevideo desde las azoteas, con el puerto y el Cerro, en 1865. Autor desconocido</figcaption></figure>
       <div class="padron-num">III</div>
       <div class="padron-tit">
         <h2 id="p3">Nin y Sacarello</h2>
         <div class="sitio-linea">Montevideo · rama del abuelo materno, Raúl</div>
-      </div>
+      </div></div>
     </div>
     <div class="padron-cuerpo">
       <div class="relato">
@@ -3927,12 +3959,12 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN IV ================= -->
   <section class="padron" aria-labelledby="p4">
     <div class="padron-cartela">
-      <figure class="ap-foto"><span class="marco"><img src="img/cerro-arequita-1907.webp" srcset="img/cerro-arequita-1907-tel.webp 1080w, img/cerro-arequita-1907.webp 2000w" sizes="(max-width:40rem) 70vw, 2000px" width="2000" height="1070" loading="lazy" decoding="async" alt="El cerro Arequita, de cima chata y paredes de piedra, visto desde el campo"></span><figcaption>El cerro Arequita, al norte de Minas, en 1907. <em>Panorama Nacional</em></figcaption></figure>
+      <div class="ap-fija"><figure class="ap-foto"><span class="marco"><img src="img/cerro-arequita-1907.webp" srcset="img/cerro-arequita-1907-tel.webp 1080w, img/cerro-arequita-1907.webp 2000w" sizes="(max-width:40rem) 70vw, 2000px" width="2000" height="1070" loading="lazy" decoding="async" alt="El cerro Arequita, de cima chata y paredes de piedra, visto desde el campo"></span><figcaption>El cerro Arequita, al norte de Minas, en 1907. <em>Panorama Nacional</em></figcaption></figure>
       <div class="padron-num">IV</div>
       <div class="padron-tit">
         <h2 id="p4">Márquez y Fernández</h2>
         <div class="sitio-linea">Minas y Campanero · Lavalleja · rama de la abuela materna, María Ercilia</div>
-      </div>
+      </div></div>
     </div>
     <div class="padron-cuerpo">
       <div class="relato">
@@ -4294,9 +4326,9 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= CONFLUENCIA ================= -->
   <section class="linea-final" aria-labelledby="p5">
     <div class="padron-cartela">
-      <figure class="ap-foto"><span class="marco"><img src="img/villa-colon-1922.webp" srcset="img/villa-colon-1922-tel.webp 1080w, img/villa-colon-1922.webp 2000w" sizes="(max-width:40rem) 70vw, 2000px" width="2000" height="1767" loading="lazy" decoding="async" alt="Un camino entre dos filas de eucaliptos altos en Villa Colón"></span><figcaption>Villa Colón en 1922. Centro de Fotografía de Montevideo, 03276FMHGE</figcaption></figure>
+      <div class="ap-fija"><figure class="ap-foto"><span class="marco"><img src="img/villa-colon-1922.webp" srcset="img/villa-colon-1922-tel.webp 1080w, img/villa-colon-1922.webp 2000w" sizes="(max-width:40rem) 70vw, 2000px" width="2000" height="1767" loading="lazy" decoding="async" alt="Un camino entre dos filas de eucaliptos altos en Villa Colón"></span><figcaption>Villa Colón en 1922. Centro de Fotografía de Montevideo, 03276FMHGE</figcaption></figure>
       <div class="padron-num">V</div>
-      <div class="padron-tit"><h2 id="p5">Donde las cuatro se juntan</h2></div>
+      <div class="padron-tit"><h2 id="p5">Donde las cuatro se juntan</h2></div></div>
     </div>
     <figure class="primos">
       <div class="pr-cuadro">
@@ -6654,7 +6686,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if (aca === FIN && van === FIN && quieta() && !mapa.classList.contains('libre') && (e.movementX || e.movementY)) libre(true);
   });
   /* Con el teclado, durante el recorrido el mapa va al departamento enfocado. */
-  mapa.addEventListener('focusin', function(e){ var d = aca <= PASOS && e.target.matches(':focus-visible') && e.target.querySelector('.dep'); if (d){ mostrar([d.id.slice(4)]); camara(encuadre([d.id.slice(4)])); } });
+  mapa.addEventListener('focusin', function(e){ var d = aca <= PASOS && e.target.matches(':focus-visible') && e.target.querySelector('.dep'); if (d && d.id){ mostrar([d.id.slice(4)]); camara(encuadre([d.id.slice(4)])); } });
   mapa.addEventListener('focusout', function(e){ if (aca <= PASOS && !mapa.contains(e.relatedTarget)){ mostrar(lugares(aca)); viaje(van); } });
   /* Mientras la página se mueve, el mapa no responde al mouse. */
   addEventListener('scroll', function(){
@@ -6664,6 +6696,69 @@ document.addEventListener('DOMContentLoaded', function(){
   addEventListener('resize', medir); quieto.addEventListener('change', function(){ aca = -1; medir(); });
   new ResizeObserver(medir).observe(fija);
   mapa.classList.add('guiado'); medir();
+})();
+</script>
+<script>
+/* Portada, historias y aperturas de capítulo: quedan fijas un tramo y sus fotos se acomodan con inercia,
+   para que los golpes de la rueda no se noten. */
+(function(){
+  var raiz = document.documentElement, cabe = matchMedia('(min-width:60rem) and (min-height:34rem) and (prefers-reduced-motion:no-preference)');
+  var PAUSA = .45, cuadro = 0, antes = 0;
+  var fijas = [].map.call(document.querySelectorAll('.cartela-alto, .puertas, .ap-fija'), function(e){
+    return {e: e, caja: e.parentNode, v: null, alto: 0, foto: e.matches('.ap-fija')};
+  });
+  function tope(v){ return Math.max(0, Math.min(1, v)); }
+  function andar(t){
+    var dt = Math.max(0, Math.min(.05, (t - antes) / 1000)), h = innerHeight, sigue = false; antes = t; cuadro = 0;
+    if (!cabe.matches) return;
+    var rs = fijas.map(function(f){ return f.caja.getBoundingClientRect(); });
+    fijas.forEach(function(f, i){
+      var r = rs[i], s = -r.top - Math.max(0, f.alto - h), q = tope(s / (PAUSA * h));
+      var m = [tope(tope(1 - r.top / h) * .5 + q * .65), q, tope((s - PAUSA * h) / h)];
+      var lejos = r.top > h || r.bottom < 0;
+      if (!f.v || lejos) f.v = f.fuera && f.v && f.v.join() === m.join() ? f.v : m;
+      else {
+        if (f.fuera && r.top < -h * .1) f.v = m;
+        f.v = f.v.map(function(a, k){ var d = m[k] - a; return Math.abs(d) < .0008 ? m[k] : a + d * (1 - Math.exp(-dt / .16)); });
+        if (f.v.join() !== m.join()) sigue = true;
+      }
+      f.fuera = lejos;
+      var c = f.v.map(function(x){ return x.toFixed(4); }).join();
+      if (c !== f.puesto){ f.puesto = c; c = c.split(','); ['--abre', '--quieta', '--sale'].forEach(function(n, k){ f.e.style.setProperty(n, c[k]); }); }
+    });
+    if (sigue) pedir();
+  }
+  function pedir(){ if (!cuadro) cuadro = requestAnimationFrame(andar); }
+  function medir(){
+    raiz.classList.toggle('fijas', cabe.matches);
+    fijas.forEach(function(f){ f.alto = f.e.offsetHeight; f.e.style.setProperty('--tope', Math.min(0, innerHeight - f.alto) + 'px'); });
+    antes = performance.now(); pedir();
+  }
+  /* Los enlaces llevan al comienzo de la pantalla fija, no a donde haya quedado pegada. */
+  function comienzo(f, suave){ scrollTo({top: scrollY + f.caja.getBoundingClientRect().top, behavior: suave || 'instant'}); }
+  function dueno(el){ return cabe.matches && el ? fijas.filter(function(f){ return f.e.contains(el); })[0] : null; }
+  fijas.forEach(function(f){
+    f.e.querySelectorAll('[id]').forEach(function(el){
+      el.scrollIntoView = function(o){ if (dueno(el)) comienzo(f, o && o.behavior || 'auto'); else Element.prototype.scrollIntoView.call(el, o); };
+    });
+    /* Con el teclado, si la hoja siguiente ya la tapa, vuelve a mostrarse. */
+    f.e.addEventListener('focusin', function(e){
+      if (dueno(f.e) && e.target.matches(':focus-visible') && -f.caja.getBoundingClientRect().top - Math.max(0, f.alto - innerHeight) > PAUSA * innerHeight) comienzo(f);
+    });
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'), el = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (dueno(el)) setTimeout(function(){ if (location.hash === a.getAttribute('href')) el.scrollIntoView(); }, 0);
+  });
+  /* La foto de la apertura se prepara antes de llegar, para que no aparezca de golpe. */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(x){ if (!x.isIntersecting) return; io.unobserve(x.target); var i = x.target.querySelector('img'); i.loading = 'eager'; if (i.decode) i.decode().catch(function(){}); });
+  }, {rootMargin: '250% 0px'});
+  fijas.forEach(function(f){ if (f.foto) io.observe(f.caja); });
+  addEventListener('scroll', function(){ if (!cuadro){ antes = performance.now(); pedir(); } }, {passive: true});
+  addEventListener('resize', medir); cabe.addEventListener('change', medir);
+  medir(); new ResizeObserver(medir).observe(fijas[1].e);
+  var el = document.getElementById(location.hash.slice(1)); if (dueno(el)) addEventListener('load', function(){ el.scrollIntoView({behavior: 'instant'}); });
 })();
 </script>
 <script>
