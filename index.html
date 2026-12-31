@@ -1680,6 +1680,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .vi-foto{grid-area:foto; min-width:0; min-height:0; display:grid; place-items:center; touch-action:none; cursor:zoom-in; user-select:none}
   .vi-foto.cerca{cursor:grab; z-index:0} .vi-foto.cerca:active{cursor:grabbing}
   dialog.visor .vi-foto img{display:block; max-width:none; max-height:none; border:0; border-radius:.25rem; cursor:inherit; will-change:transform}
+  .vi-foto > img{grid-area:1/1} .vi-foto > img[aria-hidden]{pointer-events:none}
   .vi-cab,.vi-ant,.vi-sig,.vi-pie{position:relative; z-index:1}
   .vi-pie{grid-area:pie; margin:0 auto; max-width:62rem; padding:.9rem 0 1.3rem; min-height:3.2rem; font-family:var(--rotulo); font-size:1.05rem; line-height:1.4; color:var(--tinta-2); text-align:center; text-wrap:balance; transition:opacity .2s}
   .vi-foto.cerca ~ .vi-pie{opacity:0}
@@ -5989,7 +5990,7 @@ document.addEventListener('DOMContentLoaded', function(){
     boton('vi-sig', 'Imagen siguiente', '<path d="m9 4 8 8-8 8"/>') + '<p class="vi-pie"></p>';
   document.body.appendChild(dlg);
   function q(s){ return dlg.querySelector(s); }
-  var foto = q('.vi-foto'), im = q('img'), pie = q('.vi-pie'), cuenta = q('.vi-cuenta'), bZoom = q('.vi-zoom');
+  var foto = q('.vi-foto'), im = q('.vi-foto img'), pie = q('.vi-pie'), cuenta = q('.vi-cuenta'), bZoom = q('.vi-zoom');
   var lista = [], n = 0, z = 1, x = 0, y = 0, W = 0, H = 0, cerrando = false;
   function animar(el, k, ms){ return quieto.matches ? null : el.animate(k, {duration: ms, easing: 'cubic-bezier(.2,.8,.2,1)'}); }
   function medir(){
@@ -6016,7 +6017,19 @@ document.addEventListener('DOMContentLoaded', function(){
     var r = foto.getBoundingClientRect();
     acercar(z > 1 ? 1 : Math.max(2.4, im.naturalWidth / W || 0), px == null ? r.left + r.width / 2 : px, py == null ? r.top + r.height / 2 : py, true);
   }
+  /* Fundido: la imagen que se va queda un instante debajo de la que entra. */
+  var sale = null;
+  function quitar(){ if (sale){ sale.remove(); sale = null; } }
+  function fundir(sentido){
+    var s = sale; im.style.opacity = '';
+    animar(im, [{opacity: 0, transform: 'translateX(' + sentido * 24 + 'px)'}, {opacity: 1, transform: 'none'}], 420);
+    if (!s) return;
+    var a = animar(s, [{opacity: 1, transform: s.style.transform}, {opacity: 0, transform: 'translateX(' + sentido * -24 + 'px) ' + s.style.transform}], 420);
+    if (a) a.onfinish = function(){ if (sale === s) quitar(); }; else quitar();
+  }
   function mostrar(i, sentido){
+    quitar();
+    if (sentido && !quieto.matches){ sale = im.cloneNode(); sale.alt = ''; sale.setAttribute('aria-hidden', 'true'); foto.insertBefore(sale, im); }
     n = (i + lista.length) % lista.length; z = 1;
     var o = lista[n], fig = o.closest('figure'), fc = fig && fig.querySelector('figcaption');
     im.src = o.currentSrc || o.src; im.alt = o.alt || '';
@@ -6024,7 +6037,11 @@ document.addEventListener('DOMContentLoaded', function(){
     pie.querySelectorAll('[id]').forEach(function(e){ e.removeAttribute('id'); });
     cuenta.textContent = (n + 1) + ' de ' + lista.length;
     medir(); poner();
-    if (sentido) animar(im, [{opacity: 0, transform: 'translateX(' + sentido * 60 + 'px)'}, {opacity: 1, transform: 'none'}], 280);
+    im.onload = im.onerror = null; im.style.opacity = '';
+    if (sentido){
+      if (im.complete) fundir(sentido);
+      else { im.style.opacity = 0; im.onload = im.onerror = function(){ im.onload = im.onerror = null; fundir(sentido); }; }
+    }
     [n + 1, n - 1].forEach(function(k){ var v = lista[(k + lista.length) % lista.length]; if (v) new Image().src = v.currentSrc || v.src; });
   }
   im.addEventListener('load', function(){ medir(); poner(); });
@@ -6046,6 +6063,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   function cerrar(){
     if (!dlg.open || cerrando) return;
+    quitar(); im.onload = im.onerror = null; im.style.opacity = '';
     var o = lista[n]; z = 1; poner();
     var r = caja(o);
     if (r.bottom < 0 || r.top > innerHeight) o.scrollIntoView({block: 'center', behavior: 'instant'});
