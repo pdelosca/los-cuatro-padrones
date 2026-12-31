@@ -66,14 +66,12 @@ document.addEventListener('DOMContentLoaded', function(){
       removeEventListener('scroll', alBajar);
       soltarMapa();
     }, {passive: true});
-    var h1 = document.querySelector('h1'), hecho = false;
-    function entintar(){
-      if (!hecho && h1){ hecho = true; h1.classList.add('entintar'); }
+    function alCargar(){
       if (!matchMedia('(max-width: 40rem)').matches) setTimeout(soltarMapa, 3000);
     }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(entintar);
-    else entintar();
-    setTimeout(entintar, 2500);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alCargar);
+    else alCargar();
+    setTimeout(alCargar, 2500);
     // cada casilla del abanico sabe su generacion por su numero: n = 2^g ... 2^(g+1)-1
     document.querySelectorAll('.abanico .sec.lleno').forEach(function(p){
       var t = p.querySelector('title'), n = t ? parseInt(t.textContent, 10) : 0;
@@ -148,8 +146,8 @@ document.addEventListener('DOMContentLoaded', function(){
     border-bottom:1px solid var(--linea-fuerte);
   }
   .marca{
-    font-family:var(--rotulo); font-size:.7rem; font-weight:700;
-    letter-spacing:.28em; text-transform:uppercase; color:var(--laton);
+    font-family:var(--rotulo); font-size:.875rem; font-weight:700;
+    letter-spacing:.01em; color:var(--laton);
     margin:0 0 1.6rem;
   }
   h1{
@@ -168,8 +166,8 @@ document.addEventListener('DOMContentLoaded', function(){
   .campo{padding:1.1rem 1.3rem; border-right:1px solid var(--linea-fuerte)}
   .campo:last-child{border-right:none}
   .campo dt{
-    font-family:var(--rotulo); font-size:.72rem; font-weight:700;
-    letter-spacing:.14em; text-transform:uppercase; color:var(--tinta-3);
+    font-family:var(--rotulo); font-size:.875rem; font-weight:700;
+    letter-spacing:.01em; color:var(--tinta-3);
     margin:0 0 .35rem;
   }
   .campo dd{margin:0; font-family:var(--didona); font-size:1.3rem; line-height:1.3}
@@ -214,7 +212,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .mapa .instrumento{fill:none; stroke:var(--tinta-3); stroke-width:1}
   .mapa .norte path{fill:var(--tinta-2); stroke:none}
   .mapa .norte .aro{stroke:var(--linea-fuerte)}
-  .mapa .norte text{font-size:12px; fill:var(--tinta-3); letter-spacing:.1em}
+  .mapa .norte text{font-size:12px; fill:var(--tinta-3); letter-spacing:.01em}
   .mapa .escala path{stroke:var(--tinta-3)}
   .mapa .escala .lleno{fill:var(--tinta-3); stroke:none}
   .mapa .escala text{font-size:11px; fill:var(--tinta-3)}
@@ -284,8 +282,7 @@ document.addEventListener('DOMContentLoaded', function(){
     border:1px solid var(--linea-fuerte); background:rgba(224,177,88,.05);
   }
   .hermanos h3{
-    font-family:var(--rotulo); font-size:.72rem; font-weight:700; letter-spacing:.18em;
-    text-transform:uppercase; color:var(--laton); margin:0 0 .8rem;
+    font-family:var(--rotulo); font-size:.875rem; font-weight:700; letter-spacing:.01em; color:var(--laton); margin:0 0 .8rem;
   }
   .hermanos ol{list-style:none; margin:0; padding:0}
   .hermanos li{
@@ -327,7 +324,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .retrato{float:right; width:min(40%,180px); margin:.3rem 0 1rem 1.4rem}
   .retrato img{display:block; width:100%; height:auto; border-radius:50%}
   .retrato figcaption{
-    margin-top:.5rem; font-family:var(--rotulo); font-size:.74rem; line-height:1.35;
+    margin-top:.5rem; font-family:var(--rotulo); font-size:.875rem; line-height:1.35;
     letter-spacing:.02em; color:var(--tinta-3); text-align:center;
   }
   @media (max-width:600px){ .retrato{float:none; width:150px; margin:1.2rem auto} }
@@ -347,8 +344,7 @@ document.addEventListener('DOMContentLoaded', function(){
     max-width:var(--medida);
   }
   .notas-fuente h3{
-    font-family:var(--rotulo); font-size:.78rem; font-weight:700; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--tinta-3); margin:0 0 .9rem;
+    font-family:var(--rotulo); font-size:.875rem; font-weight:700; letter-spacing:.01em; color:var(--tinta-3); margin:0 0 .9rem;
   }
   .notas-fuente p{
     font-size:.88rem; line-height:1.65; color:var(--tinta-3); margin:0 0 .7rem;
@@ -368,8 +364,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   .escalones li:last-child{border-bottom:1px solid var(--linea)}
   .escalones .gen{
-    font-family:var(--rotulo); font-size:.72rem; font-weight:700; letter-spacing:.16em;
-    text-transform:uppercase; color:var(--tinta-3); padding-top:.35rem;
+    font-family:var(--rotulo); font-size:.875rem; font-weight:700; letter-spacing:.01em; color:var(--tinta-3); padding-top:.35rem;
   }
   .escalones .quienes{font-family:var(--didona); font-size:1.2rem; line-height:1.45}
   .escalones .quienes span{display:block; font-family:var(--grot); font-size:.92rem; color:var(--tinta-2); margin-top:.25rem}
@@ -429,8 +424,8 @@ document.addEventListener('DOMContentLoaded', function(){
     }
   }
   .pc-gen{
-    display:block; font-family:var(--rotulo); font-size:.7rem; font-weight:700;
-    letter-spacing:.16em; text-transform:uppercase; color:var(--tinta-3);
+    display:block; font-family:var(--rotulo); font-size:.875rem; font-weight:700;
+    letter-spacing:.01em; color:var(--tinta-3);
   }
   .pc-tit{display:block; font-family:var(--didona); font-size:1.35rem; color:var(--tinta); line-height:1.2; margin:.15rem 0}
   .pc-rango{display:block; font-family:var(--rotulo); font-size:.82rem; color:var(--laton); font-variant-numeric:tabular-nums}
@@ -477,8 +472,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .cert-datos > div{padding:1rem 1.2rem; border-bottom:1px solid var(--linea-fuerte)}
   .cert-datos > div:nth-child(odd){border-right:1px solid var(--linea-fuerte)}
   .cert-datos dt{
-    font-family:var(--rotulo); font-size:.72rem; font-weight:700; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--tinta-3); margin:0 0 .3rem;
+    font-family:var(--rotulo); font-size:.875rem; font-weight:700; letter-spacing:.01em; color:var(--tinta-3); margin:0 0 .3rem;
   }
   .cert-datos dd{margin:0; font-family:var(--didona); font-size:1.15rem}
 
@@ -514,21 +508,6 @@ document.addEventListener('DOMContentLoaded', function(){
   .js-mov .abanico.dibujar text:not(.r7):not(.r8):not(.anillo){
     animation:aparece .55s cubic-bezier(.16,1,.3,1) calc(var(--g,0) * 150ms) forwards
   }
-  /* El titulo se entinta como la carátula de un plano: primero el contorno a
-     tiralíneas, de izquierda a derecha, y después la tinta. Arranca cuando cargó
-     la Bodoni (.entintar lo pone el script), para no cambiar de letra a mitad. */
-  .js-mov h1{clip-path:inset(-15% 105% -15% -5%)}
-  .js-mov h1.entintar{
-    color:transparent; -webkit-text-stroke:1px var(--tinta);
-    animation:tiralineas 1.7s cubic-bezier(.45,0,.2,1) forwards, entinta 1s ease-out 1.55s forwards;
-  }
-  .js-mov h1.entintar em{
-    color:transparent; -webkit-text-stroke:1px var(--laton);
-    animation:entinta-laton 1s ease-out 2s forwards;
-  }
-  @keyframes tiralineas{to{clip-path:inset(-15% -5% -15% -5%)}}
-  @keyframes entinta{to{color:var(--tinta); -webkit-text-stroke-color:transparent}}
-  @keyframes entinta-laton{to{color:var(--laton); -webkit-text-stroke-color:transparent}}
   @keyframes trazo{to{stroke-dashoffset:0}}
   @keyframes aparece{to{opacity:1}}
 
@@ -549,8 +528,6 @@ document.addEventListener('DOMContentLoaded', function(){
     .mapa .borde,.mapa .rio,
     .js-mov .mapa .borde,.js-mov .mapa .rio{stroke-dasharray:none; stroke-dashoffset:0; animation:none}
     .mapa .sitio,.js-mov .mapa .sitio{opacity:1; animation:none}
-    .js-mov h1,.js-mov h1.entintar{clip-path:none; animation:none; color:inherit; -webkit-text-stroke:0}
-    .js-mov h1.entintar em{animation:none; color:var(--laton); -webkit-text-stroke:0}
     .js-mov .abanico .sec.lleno,
     .js-mov .abanico text:not(.r7):not(.r8):not(.anillo){opacity:1; animation:none}
 
@@ -804,7 +781,7 @@ document.addEventListener('DOMContentLoaded', function(){
     border:1px solid var(--linea-fuerte);
   }
   .ef-sello b{font-family:var(--didona); font-weight:500; font-size:1.65rem; line-height:1; color:var(--laton); font-variant-numeric:lining-nums tabular-nums}
-  .ef-sello small{font-family:var(--rotulo); font-size:.6875rem; letter-spacing:.06em; color:var(--tinta-3); margin-top:.2rem}
+  .ef-sello small{font-family:var(--rotulo); font-size:.875rem; letter-spacing:.01em; color:var(--tinta-3); margin-top:.2rem}
   .ef-nom{margin:0; font-family:var(--didona); font-weight:500; font-size:1.36rem; line-height:1.2; text-wrap:balance}
   .ef-nom:focus{outline:none}
   .ef-rol{margin:.3rem 0 0; color:var(--tinta-2); font-size:.95rem; line-height:1.4; max-width:none}
@@ -1007,28 +984,6 @@ document.addEventListener('DOMContentLoaded', function(){
   /* ---------- visor ampliable de laminas y retratos ---------- */
   .lamina img, .retrato img{cursor:zoom-in; transition:border-color .18s ease, box-shadow .18s ease}
   .lamina img:hover, .retrato img:hover{border-color:var(--laton); box-shadow:0 4px 18px rgba(0,0,0,.12)}
-  dialog.visor{
-    border:1px solid var(--linea-fuerte); background:var(--papel); color:var(--tinta);
-    padding:1rem 1.1rem .9rem; max-width:min(94vw, 1320px); max-height:92vh;
-    box-shadow:0 18px 50px rgba(0,0,0,.38); overflow:auto;
-  }
-  dialog.visor::backdrop{background:rgba(20,18,15,.78)}
-  dialog.visor figure{margin:0; display:flex; flex-direction:column; align-items:center}
-  dialog.visor img{
-    display:block; max-width:100%; max-height:78vh; width:auto; height:auto;
-    border:1px solid var(--linea-fuerte); cursor:zoom-out;
-  }
-  dialog.visor figcaption{
-    margin-top:.75rem; font-family:var(--rotulo); font-size:.86rem; line-height:1.45;
-    color:var(--tinta-3); text-align:center; max-width:68ch;
-  }
-  dialog.visor .visor-cerrar{
-    position:sticky; top:0; float:right; margin:-.25rem -.25rem .5rem .5rem;
-    border:1px solid var(--linea-fuerte); background:var(--papel); color:var(--tinta);
-    font-family:var(--rotulo); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
-    padding:.28rem .6rem; cursor:pointer;
-  }
-  dialog.visor .visor-cerrar:hover{border-color:var(--laton); color:var(--laton)}
   .abanico .sec.cruce{stroke:var(--laton); stroke-width:1.6}
   .abanico.con-rastro .sec{opacity:.24; transition:opacity .16s ease, stroke .16s ease}
   .abanico.con-rastro .sec.en-rastro{opacity:1; stroke:var(--laton); stroke-width:1.8}
@@ -1038,8 +993,7 @@ document.addEventListener('DOMContentLoaded', function(){
   /* ---------- vitrina: entrar por una historia ---------- */
   .puertas{margin:2.2rem 0 2.6rem; padding:1.4rem 0; border-top:1px solid var(--linea); border-bottom:1px solid var(--linea)}
   .puertas h2{
-    font-family:var(--rotulo); font-size:.78rem; font-weight:700; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--tinta-3); margin:0 0 .9rem;
+    font-family:var(--rotulo); font-size:.875rem; font-weight:700; letter-spacing:.01em; color:var(--tinta-3); margin:0 0 .9rem;
   }
   .puertas-grid{
     display:grid; grid-template-columns:repeat(auto-fill, minmax(15.5rem, 1fr));
@@ -1051,7 +1005,7 @@ document.addEventListener('DOMContentLoaded', function(){
     transition:border-color .16s ease, background-color .16s ease;
   }
   .puertas-grid a:hover,.puertas-grid a:focus-visible{border-color:var(--laton); background:rgba(154,114,56,.06); outline:none}
-  .puertas-grid .pu-ano{display:block; font-family:var(--rotulo); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--laton); margin-bottom:.2rem}
+  .puertas-grid .pu-ano{display:block; font-family:var(--rotulo); font-size:.875rem; letter-spacing:.01em; color:var(--laton); margin-bottom:.2rem}
   .puertas-grid strong{display:block; font-size:.94rem; line-height:1.3; font-weight:600}
   .puertas-grid span.pu-sub{display:block; font-size:.82rem; line-height:1.35; color:var(--tinta-3); margin-top:.2rem}
   p[id^="esc-"]:target{background:rgba(154,114,56,.12); box-shadow:-8px 0 0 rgba(154,114,56,.12), 8px 0 0 rgba(154,114,56,.12); transition:background-color .4s ease}
@@ -1059,8 +1013,7 @@ document.addEventListener('DOMContentLoaded', function(){
   /* ---------- cruces invisibles ---------- */
   .cruces{margin:2rem 0 2.4rem; padding:1.2rem 1.3rem; border:1px solid var(--linea-fuerte); background:rgba(154,114,56,.035)}
   .cruces h3{
-    font-family:var(--rotulo); font-size:.8rem; font-weight:700; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--tinta-2); margin:0 0 .9rem;
+    font-family:var(--rotulo); font-size:.8rem; font-weight:700; letter-spacing:.01em; color:var(--tinta-2); margin:0 0 .9rem;
   }
   .cruces-lista{list-style:none; margin:0; padding:0; display:grid; gap:.75rem}
   .cruces-lista li{
@@ -1068,8 +1021,8 @@ document.addEventListener('DOMContentLoaded', function(){
     padding-top:.7rem; border-top:1px solid var(--linea); font-size:.9rem; line-height:1.45;
   }
   .cruces-lista li:first-child{border-top:none; padding-top:0}
-  .cruces-lista .cr-ano{font-family:var(--rotulo); font-size:.78rem; font-weight:700; letter-spacing:.06em; color:var(--laton)}
-  .cruces-lista .cr-ramas{display:block; font-family:var(--rotulo); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--tinta-3); margin-bottom:.15rem}
+  .cruces-lista .cr-ano{font-family:var(--rotulo); font-size:.875rem; font-weight:700; letter-spacing:.01em; color:var(--laton)}
+  .cruces-lista .cr-ramas{display:block; font-family:var(--rotulo); font-size:.875rem; letter-spacing:.01em; color:var(--tinta-3); margin-bottom:.15rem}
   .cruces-lista a{color:var(--tinta); text-decoration:underline; text-decoration-color:var(--linea-fuerte); text-underline-offset:2px}
   .cruces-lista a:hover{color:var(--laton); text-decoration-color:var(--laton)}
   @media (max-width:36rem){ .cruces-lista li{grid-template-columns:1fr} }
@@ -1079,7 +1032,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .tl-filtros{display:flex; flex-wrap:wrap; gap:.35rem}
   .tl-filtros button,.tl-play,.pc-btn{
     border:1px solid var(--linea-fuerte); background:transparent; color:var(--tinta-2);
-    font-family:var(--rotulo); font-size:.74rem; letter-spacing:.08em; text-transform:uppercase;
+    font-family:var(--rotulo); font-size:.875rem; letter-spacing:.01em;
     padding:.3rem .62rem; cursor:pointer; transition:border-color .15s ease, color .15s ease, background-color .15s ease;
   }
   .tl-filtros button:hover,.tl-play:hover,.pc-btn:hover{border-color:var(--laton); color:var(--laton)}
@@ -1092,8 +1045,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .pc-herramientas{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1rem 0 1.1rem}
   .calc-par{margin:.8rem 0 1.2rem; border:1px solid var(--linea); padding:.65rem .9rem; max-width:var(--medida)}
   .calc-par summary{
-    font-family:var(--rotulo); font-size:.78rem; font-weight:700; letter-spacing:.1em;
-    text-transform:uppercase; color:var(--tinta-2); cursor:pointer;
+    font-family:var(--rotulo); font-size:.875rem; font-weight:700; letter-spacing:.01em; color:var(--tinta-2); cursor:pointer;
   }
   .calc-par-cuerpo{margin-top:.75rem; display:grid; gap:.6rem}
   .calc-par-fila{display:flex; flex-wrap:wrap; align-items:center; gap:.45rem}
@@ -1104,7 +1056,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .calc-par-ej{display:flex; flex-wrap:wrap; gap:.35rem}
   .calc-par-ej button{
     border:1px solid var(--linea); background:transparent; color:var(--tinta-3);
-    font-family:var(--rotulo); font-size:.72rem; padding:.22rem .5rem; cursor:pointer;
+    font-family:var(--rotulo); font-size:.875rem; padding:.22rem .5rem; cursor:pointer;
   }
   .calc-par-ej button:hover{border-color:var(--laton); color:var(--tinta)}
   .calc-par-res{margin:.2rem 0 0; font-size:.9rem; line-height:1.5; color:var(--tinta)}
@@ -1220,8 +1172,6 @@ document.addEventListener('DOMContentLoaded', function(){
     .relato > .retrato{width:min(17rem, 100% - var(--medida) - 3rem); margin-right:max(0px, 100% - var(--medida) - 20rem)}
   }
   @media screen and (prefers-reduced-motion:no-preference){
-    dialog.visor[open]{animation:visor-abre .35s cubic-bezier(.22,1,.36,1)}
-    @keyframes visor-abre{from{opacity:0; transform:scale(.96)}}
   }
   @media print{
     .lamina,.retrato{box-shadow:none; background:none}
@@ -1603,8 +1553,6 @@ document.addEventListener('DOMContentLoaded', function(){
     .cartela .cartela-pie{border:0; background:none; border-top:1px solid var(--linea-fuerte); gap:0 2rem}
     .cartela-pie .campo{border:0!important; padding:1.2rem 0}
 
-    .js-mov h1.entintar{animation-duration:.7s,.35s; animation-delay:0s,.45s}
-    .js-mov h1.entintar em{animation-duration:.35s; animation-delay:.6s}
 
     /* ---- mapa, orígenes y línea de tiempo ---- */
     .mapa .dep.padron{fill:rgba(224,177,88,.3)}
@@ -1707,6 +1655,132 @@ document.addEventListener('DOMContentLoaded', function(){
   h1,.padron-num{font-variation-settings:normal}
   .relato p.entrada{font-weight:500; font-variation-settings:"opsz" 9}
   .relato a.nombre{font-weight:500}
+  /* ---------- láminas de a dos, a la misma altura ---------- */
+  @media screen and (min-width:112.5rem){
+    .tramo.duo{display:grid; grid-template-columns:minmax(0,var(--a,1fr)) minmax(0,var(--b,1fr)); column-gap:2.4rem; align-items:start}
+    .par + .duo,.cols + .duo{margin-top:2.6rem}
+  }
+
+  /* ---------- visor: la imagen ocupa la pantalla ---------- */
+  dialog.visor{
+    position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none; box-sizing:border-box; margin:0; padding:0; border:0; overflow:hidden;
+    background:#06121f; color:var(--tinta); box-shadow:none;
+  }
+  dialog.visor[open]{display:grid; grid-template:"cab cab cab" auto "ant foto sig" minmax(0,1fr) ". pie ." auto / 5rem minmax(0,1fr) 5rem}
+  dialog.visor::backdrop{background:#06121f}
+  .vi-cab{grid-area:cab; display:flex; align-items:center; gap:.4rem; padding:.7rem .9rem .5rem 1.4rem}
+  .vi-cuenta{margin:0 auto 0 0; padding:.2rem .7rem; border-radius:1rem; background:#06121f; font-family:var(--rotulo); font-size:1rem; color:var(--tinta-2); font-variant-numeric:tabular-nums}
+  dialog.visor .vi-b{display:grid; place-items:center; width:2.9rem; height:2.9rem; padding:0; border:0; border-radius:50%; background:#1b3046; color:#f2f6fa; cursor:pointer; transition:background-color .15s,color .15s,transform .15s}
+  dialog.visor .vi-b:hover{background:var(--laton); color:var(--terreno)}
+  dialog.visor .vi-b:active{transform:scale(.93)}
+  dialog.visor .vi-b:focus-visible{outline:2px solid var(--laton); outline-offset:3px}
+  .vi-b svg{width:1.25rem; height:1.25rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+  .vi-b[aria-pressed="true"] .mas{display:none}
+  .vi-ant{grid-area:ant; place-self:center} .vi-sig{grid-area:sig; place-self:center}
+  .vi-foto{grid-area:foto; min-width:0; min-height:0; display:grid; place-items:center; touch-action:none; cursor:zoom-in; user-select:none}
+  .vi-foto.cerca{cursor:grab; z-index:0} .vi-foto.cerca:active{cursor:grabbing}
+  dialog.visor .vi-foto img{display:block; max-width:none; max-height:none; border:0; border-radius:.25rem; cursor:inherit; will-change:transform}
+  .vi-cab,.vi-ant,.vi-sig,.vi-pie{position:relative; z-index:1}
+  .vi-pie{grid-area:pie; margin:0 auto; max-width:62rem; padding:.9rem 0 1.3rem; min-height:3.2rem; font-family:var(--rotulo); font-size:1.05rem; line-height:1.4; color:var(--tinta-2); text-align:center; text-wrap:balance; transition:opacity .2s}
+  .vi-foto.cerca ~ .vi-pie{opacity:0}
+  html:has(dialog.visor[open]){scrollbar-color:#06121f #06121f}
+  @media (max-width:40rem){
+    dialog.visor[open]{grid-template:"cab cab cab" auto "foto foto foto" minmax(0,1fr) "pie pie pie" auto "ant . sig" auto / auto 1fr auto; padding-bottom:calc(.8rem + env(safe-area-inset-bottom))}
+    .vi-pie{padding:.9rem 1.2rem .4rem} .vi-ant{margin-left:1.1rem} .vi-sig{margin-right:1.1rem}
+  }
+  @media screen{
+    .lamina:has(img){position:relative}
+    .lamina.ap-foto{position:absolute}
+    .lup{position:absolute; top:.7rem; right:.7rem; z-index:1; display:grid; place-items:center; width:2.2rem; height:2.2rem; border-radius:50%; background:rgba(6,18,31,.72); color:#f2f6fa; pointer-events:none; opacity:0; transition:opacity .2s}
+    .lup svg{width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+    .lamina:hover .lup,.lamina:has(img:focus-visible) .lup{opacity:1}
+    @media (hover:none){ .lup{opacity:1} }
+    @media (max-width:74.99rem){ .lamina.ap-foto{position:relative} }
+  }
+  @media print{ .lup{display:none} }
+
+  /* ---------- fichas, índice y botones ---------- */
+  .emerge{border-radius:.8rem} .emerge.hojita{border-radius:1.1rem 1.1rem 0 0}
+  .emerge.hojita::before{height:4px; border-radius:2px}
+  .em-cerrar{border-radius:50%}
+  .ef-sello{border-radius:.4rem}
+  button.ef-ir{padding-inline:0}
+  .ef-ir svg{transition:transform .2s} .ef-ir:hover svg{transform:translateX(.25rem)}
+  .btn-ir,.volver-lugar,.atajos :is(a,button),.tl-hechos button,.tl-filtros button,.tl-play,.pc-btn,.or-paseo button,.pi-cab input{border-radius:.45rem}
+  .btn-ir,.volver-lugar,.or-paseo button,.tl-hechos button{transition:background-color .15s,color .15s,border-color .15s,transform .15s}
+  :is(.btn-ir,.or-paseo button,.tl-hechos button,.tl-play):active{transform:scale(.97)}
+  .pi-cap{padding-inline:.6rem} .pi-cap,.pi-tramo{border-radius:.3rem; transition:color .15s,background-color .15s}
+  :is(.pi-cap,.pi-tramo):hover{background:rgba(207,224,238,.06)}
+  @media (max-width:40rem){
+    .panel-ind{border-radius:1.1rem 1.1rem 0 0}
+    .pi-cab{position:relative; padding-top:1.5rem}
+    .pi-cab::before{content:""; position:absolute; top:.6rem; left:50%; width:2.6rem; height:4px; margin-left:-1.3rem; border-radius:2px; background:var(--linea-fuerte)}
+  }
+  @media screen and (prefers-reduced-motion:no-preference){
+    .panel-ind{translate:-100% 0; transition:translate .32s cubic-bezier(.16,1,.3,1),overlay .32s allow-discrete,display .32s allow-discrete}
+    .panel-ind::backdrop{opacity:0; transition:opacity .25s,overlay .32s allow-discrete,display .32s allow-discrete}
+    .panel-ind[open]{translate:0 0} .panel-ind[open]::backdrop{opacity:1}
+    @starting-style{ .panel-ind[open]{translate:-100% 0} .panel-ind[open]::backdrop{opacity:0} }
+    @media (max-width:40rem){ .panel-ind{translate:0 100%} @starting-style{ .panel-ind[open]{translate:0 100%} } }
+  }
+
+  /* ---------- movimiento ligado al scroll: solo transform, opacidad y recorte ---------- */
+  .marco{display:block; overflow:clip}
+  @media screen and (min-width:75rem){ .ap-foto .marco{height:100%} }
+  @media screen and (prefers-reduced-motion:no-preference){
+    .cuarto img{animation:cuarto-entra .9s cubic-bezier(.16,1,.3,1) both}
+    .cuarto:nth-of-type(2) img{animation-delay:.09s} .cuarto:nth-of-type(3) img{animation-delay:.18s} .cuarto:nth-of-type(4) img{animation-delay:.27s}
+    @keyframes cuarto-entra{from{opacity:0; scale:1.12}}
+    .cuarto img{transition:scale .6s cubic-bezier(.16,1,.3,1)} .cuarto:is(:hover,:focus-visible) img{scale:1.05}
+    .cuarto{overflow:clip}
+    .puertas-grid img{transition:scale .5s cubic-bezier(.16,1,.3,1)}
+    @supports (animation-timeline:view()){
+      body::after{content:""; position:fixed; z-index:7; inset:0 0 auto; height:3px; background:var(--laton); transform-origin:0 0; animation:avance linear both; animation-timeline:scroll(root)}
+      @keyframes avance{from{transform:scaleX(0)}}
+      .marco img{animation:parallax linear both; animation-timeline:view()}
+      @keyframes parallax{from{transform:translateY(-6%) scale(1.13)} to{transform:translateY(6%) scale(1.13)}}
+      .marco{animation:abre linear both; animation-timeline:view(); animation-range:entry 0% cover 48%}
+      .ap-foto .marco{animation-name:telon; animation-range:entry 0% entry 92%}
+      @keyframes abre{from{clip-path:inset(0 14% round 1.4rem)} to{clip-path:inset(0 0% round 0rem)}}
+      @keyframes telon{from{clip-path:inset(0 0 0 42%)} to{clip-path:inset(0 0 0 0%)}}
+      .padron-num{animation:numeral linear both; animation-timeline:view(); animation-range:exit 0% exit 100%}
+      @keyframes numeral{to{transform:translateY(-45%); opacity:.2}}
+      .lamina:not(.plena,.ap-foto) > img,.puertas-grid li{animation:asoma cubic-bezier(.2,.7,.3,1) both; animation-timeline:view(); animation-range:entry 0% entry 70%}
+      @keyframes asoma{from{transform:translateY(2.6rem)}}
+      .tl-barra{transform-origin:0 50%; animation:avance linear both; animation-timeline:view(); animation-range:entry 0% cover 28%}
+      .relato p.entrada{view-timeline:--ent block}
+      .pal{animation:palabra linear both; animation-timeline:--ent; animation-range:cover calc(16% + var(--i) * 26%) cover calc(24% + var(--i) * 26%)}
+      @keyframes palabra{from{color:#5f6b76}}
+    }
+  }
+
+  /* ---------- lectura ---------- */
+  .relato p:not(.entrada) a.nombre{font-family:inherit; font-size:inherit; font-weight:500; letter-spacing:inherit}
+  .lamina img,.puertas img,.or-foto img{background:var(--linea)}
+  .tl-fila{padding:.45rem 0 .75rem}
+  .tl-filtros button{border:0; border-bottom:2px solid transparent; border-radius:0; background:none; color:var(--tinta-2)}
+  .tl-filtros button:hover{color:var(--tinta)}
+  .tl-filtros button[aria-pressed="true"]{background:none; color:var(--laton); border-bottom-color:var(--laton)}
+  .cert-datos > div:is(:first-child,:last-child){grid-column:1/-1}
+  .cert-datos > div:nth-child(odd){border-right:0}
+  .cert-datos > div:nth-child(2){border-right:1px solid var(--linea-fuerte)}
+  @media screen and (min-width:75rem){
+    .tiempo .or-intro{columns:auto; max-width:62ch}
+    .padron-cartela{--h:min(80svh,60rem)}
+    .padron-cartela .padron-num{top:auto; bottom:calc(var(--tb) - .6rem)}
+  }
+  @media screen and (min-width:90rem){
+    .indice{transition:background-color .3s,border-color .3s}
+    .indice.claro{--terreno:#f5f1e8; --panel:#fcfaf4; --tinta:#14283a; --tinta-2:#3a5062; --tinta-3:#526575; --laton:#80500a; --linea:#ddd5c3; --linea-fuerte:#b9ad95; background:var(--panel)}
+  }
+
+  /* ---------- padrón completo: las generaciones largas se abren a pedido ---------- */
+  .pc-mas{grid-column:-2/-1; justify-self:start; min-height:2.75rem; margin:.2rem 1.4rem 1rem; padding:0 1.1rem; border:1px solid var(--linea-fuerte); border-radius:.45rem; background:none; color:var(--laton); font-family:var(--rotulo); font-size:1rem; cursor:pointer}
+  .pc-lista[hidden]{padding:0} .pc-lista[hidden] + .pc-mas{margin-top:1.1rem}
+  @media screen and (min-width:56rem){ .pc-banda:has(.pc-mas) .pc-rot{grid-row:1/span 2} }
+  .pc-mas:hover{border-color:var(--laton)} .pc-mas:focus-visible{outline:2px solid var(--laton); outline-offset:3px}
+  @media print{ .pc-mas{display:none} .pc-lista[hidden]{display:block!important; content-visibility:visible!important} }
+  @media screen{ .pc-cartela .pc-busqueda{margin-bottom:1.4rem} }
 </style>
 
 <div class="atajos"><a href="#p1">Saltar al capítulo I</a><button type="button" id="atajo-indice" hidden>Abrir el índice</button></div>
@@ -1748,14 +1822,14 @@ document.addEventListener('DOMContentLoaded', function(){
   <section class="puertas" aria-labelledby="t-puertas">
     <h2 id="t-puertas">Entrar por una historia</h2>
     <ul class="puertas-grid">
-      <li><a href="#esc-colonia"><img src="img/plano-colonia-1762-tarjeta.webp" width="720" height="543" loading="lazy" decoding="async" alt=""><span class="pu-ano">1823 · Colonia</span><strong>La explosión de la iglesia</strong><span class="pu-sub">Un rayo vuela el depósito de pólvora y el yerno preside el Cabildo abierto.</span></a></li>
-      <li><a href="#esc-carbajo"><img src="img/fortaleza-santa-teresa-1907-tarjeta.webp" width="720" height="417" loading="lazy" decoding="async" alt=""><span class="pu-ano">1740–1784 · Montevideo y Malvinas</span><strong>El corsario y el ingeniero</strong><span class="pu-sub">Cinco campañas contra argelinos, Malvinas y el solar del Palacio Gómez.</span></a></li>
-      <li><a href="#esc-minuan"><img src="img/rada-montevideo-dhastrel-1840-tarjeta.webp" width="720" height="424" loading="lazy" decoding="async" alt=""><span class="pu-ano">1730–1732 · Montevideo</span><strong>La guerra y la paz minuana</strong><span class="pu-sub">Un antepasado desata el conflicto y otro negocia la paz con el cacique Tacú.</span></a></li>
-      <li><a href="#esc-vielma"><img src="img/plaza-guadalupe-besnes-1839-tarjeta.webp" width="720" height="502" loading="lazy" decoding="async" alt=""><span class="pu-ano">1753–1775 · Canelones</span><strong>El testamento trucho</strong><span class="pu-sub">Quince días en la Ciudadela y un falso heredero rechazado nueve años después.</span></a></li>
-      <li><a href="#esc-penarol"><img src="img/talleres-penarol-2011-tarjeta.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><span class="pu-ano">1765–1790 · Miguelete</span><strong>Por qué Peñarol se llama Peñarol</strong><span class="pu-sub">Un pífano piamontés, inquilino de otro antepasado, bautiza un barrio entero.</span></a></li>
-      <li><a href="#esc-santo"><img src="img/martires-caaro-1919-tarjeta.webp" width="484" height="720" loading="lazy" decoding="async" alt=""><span class="pu-ano">1589 · Asunción y Buenos Aires</span><strong>La hermana de un santo</strong><span class="pu-sub">Mariana González de Santa Cruz y nueve mujeres seguidas hasta el siglo XIX.</span></a></li>
-      <li><a href="#esc-pintado"><img src="img/puerta-ciudadela-tarjeta.webp" width="720" height="720" loading="lazy" decoding="async" alt=""><span class="pu-ano">1751–1768 · Montevideo</span><strong>El acta raspada y el sargento</strong><span class="pu-sub">«Algo mal visto por cumplir con puntualidad» y cinco hijos naturales.</span></a></li>
-      <li><a href="#esc-fitito"><img src="img/fiat-600-uruguay-2009-tarjeta.webp" width="720" height="564" loading="lazy" decoding="async" alt=""><span class="pu-ano">Siglo XX · Montevideo</span><strong>El Fitito sin frenos por Garibaldi</strong><span class="pu-sub">Lala, la pierna en la azotea, el Hospital Maciel y una cuadra contra la pared.</span></a></li>
+      <li><a href="#esc-colonia"><img src="img/plano-colonia-1762-tarjeta.webp" width="720" height="543" decoding="async" alt=""><span class="pu-ano">1823 · Colonia</span><strong>La explosión de la iglesia</strong><span class="pu-sub">Un rayo vuela el depósito de pólvora y el yerno preside el Cabildo abierto.</span></a></li>
+      <li><a href="#esc-carbajo"><img src="img/fortaleza-santa-teresa-1907-tarjeta.webp" width="720" height="417" decoding="async" alt=""><span class="pu-ano">1740–1784 · Montevideo y Malvinas</span><strong>El corsario y el ingeniero</strong><span class="pu-sub">Cinco campañas contra argelinos, Malvinas y el solar del Palacio Gómez.</span></a></li>
+      <li><a href="#esc-minuan"><img src="img/rada-montevideo-dhastrel-1840-tarjeta.webp" width="720" height="424" decoding="async" alt=""><span class="pu-ano">1730–1732 · Montevideo</span><strong>La guerra y la paz minuana</strong><span class="pu-sub">Un antepasado desata el conflicto y otro negocia la paz con el cacique Tacú.</span></a></li>
+      <li><a href="#esc-vielma"><img src="img/plaza-guadalupe-besnes-1839-tarjeta.webp" width="720" height="502" decoding="async" alt=""><span class="pu-ano">1753–1775 · Canelones</span><strong>El testamento trucho</strong><span class="pu-sub">Quince días en la Ciudadela y un falso heredero rechazado nueve años después.</span></a></li>
+      <li><a href="#esc-penarol"><img src="img/talleres-penarol-2011-tarjeta.webp" width="720" height="540" decoding="async" alt=""><span class="pu-ano">1765–1790 · Miguelete</span><strong>Por qué Peñarol se llama Peñarol</strong><span class="pu-sub">Un pífano piamontés, inquilino de otro antepasado, bautiza un barrio entero.</span></a></li>
+      <li><a href="#esc-santo"><img src="img/martires-caaro-1919-tarjeta.webp" width="484" height="720" decoding="async" alt=""><span class="pu-ano">1589 · Asunción y Buenos Aires</span><strong>La hermana de un santo</strong><span class="pu-sub">Mariana González de Santa Cruz y nueve mujeres seguidas hasta el siglo XIX.</span></a></li>
+      <li><a href="#esc-pintado"><img src="img/puerta-ciudadela-tarjeta.webp" width="720" height="720" decoding="async" alt=""><span class="pu-ano">1751–1768 · Montevideo</span><strong>El acta raspada y el sargento</strong><span class="pu-sub">«Algo mal visto por cumplir con puntualidad» y cinco hijos naturales.</span></a></li>
+      <li><a href="#esc-fitito"><img src="img/fiat-600-uruguay-2009-tarjeta.webp" width="720" height="564" decoding="async" alt=""><span class="pu-ano">Siglo XX · Montevideo</span><strong>El Fitito sin frenos por Garibaldi</strong><span class="pu-sub">Lala, la pierna en la azotea, el Hospital Maciel y una cuadra contra la pared.</span></a></li>
     </ul>
   </section>
 
@@ -1979,7 +2053,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN I ================= -->
   <section class="padron" aria-labelledby="p1">
     <div class="padron-cartela">
-      <figure class="ap-foto"><img src="img/la-doma-blanes-1875.webp" width="1868" height="1495" loading="lazy" decoding="async" alt="Óleo: un domador montado y otro jinete sujetando al caballo, en campo abierto al atardecer"><figcaption><em>La doma</em>, de Juan Manuel Blanes, hacia 1875. Museo Nacional de Artes Visuales</figcaption></figure>
+      <figure class="ap-foto"><span class="marco"><img src="img/la-doma-blanes-1875.webp" width="1868" height="1495" loading="lazy" decoding="async" alt="Óleo: un domador montado y otro jinete sujetando al caballo, en campo abierto al atardecer"></span><figcaption><em>La doma</em>, de Juan Manuel Blanes, hacia 1875. Museo Nacional de Artes Visuales</figcaption></figure>
       <div class="padron-num">I</div>
       <div class="padron-tit">
         <h2 id="p1">de los Campos y Soma</h2>
@@ -2078,7 +2152,7 @@ document.addEventListener('DOMContentLoaded', function(){
           vuelta en Trinidad lo eligieron juez de paz por voto popular, y en julio de <span class="anio">1830</span> le tocó tomarles juramento a los vecinos cuando se juró la primera Constitución.</p>
 
         <figure class="lamina plena">
-          <img src="img/juramento-treinta-y-tres-blanes.webp" width="1920" height="1025" loading="lazy" decoding="async" alt="Óleo: un grupo de hombres armados alza los brazos alrededor de una bandera tricolor en la playa">
+          <span class="marco"><img src="img/juramento-treinta-y-tres-blanes.webp" width="1920" height="1025" loading="lazy" decoding="async" alt="Óleo: un grupo de hombres armados alza los brazos alrededor de una bandera tricolor en la playa"></span>
           <figcaption>El juramento de los Treinta y Tres, como lo pintó Juan Manuel Blanes entre 1875 y 1878. Museo Nacional de Artes Visuales</figcaption>
         </figure>
 
@@ -2620,7 +2694,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN II ================= -->
   <section class="padron" aria-labelledby="p2">
     <div class="padron-cartela">
-      <figure class="ap-foto"><img src="img/arroyo-fraile-muerto-2014.webp" width="1920" height="1440" loading="lazy" decoding="async" alt="El arroyo Fraile Muerto al atardecer, con los árboles reflejados en el agua"><figcaption>El arroyo Fraile Muerto en 2014. Foto de Julianaestavillo, Wikimedia Commons, CC BY-SA 3.0</figcaption></figure>
+      <figure class="ap-foto"><span class="marco"><img src="img/arroyo-fraile-muerto-2014.webp" width="1920" height="1440" loading="lazy" decoding="async" alt="El arroyo Fraile Muerto al atardecer, con los árboles reflejados en el agua"></span><figcaption>El arroyo Fraile Muerto en 2014. Foto de Julianaestavillo, Wikimedia Commons, CC BY-SA 3.0</figcaption></figure>
       <div class="padron-num">II</div>
       <div class="padron-tit">
         <h2 id="p2">Acosta y Britos</h2>
@@ -2834,7 +2908,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </p>
 
         <figure class="lamina plena">
-          <img src="img/estacion-central-1900.webp" width="2000" height="1409" loading="lazy" decoding="async" alt="Interior de la estación: trenes en los andenes bajo un gran techo de hierro y vidrio">
+          <span class="marco"><img src="img/estacion-central-1900.webp" width="2000" height="1409" loading="lazy" decoding="async" alt="Interior de la estación: trenes en los andenes bajo un gran techo de hierro y vidrio"></span>
           <figcaption>La Estación Central de Montevideo hacia 1900. Centro de Fotografía de Montevideo, 03428FMHGE</figcaption>
         </figure>
 
@@ -2893,7 +2967,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN III ================= -->
   <section class="padron" aria-labelledby="p3">
     <div class="padron-cartela">
-      <figure class="ap-foto"><img src="img/montevideo-azoteas-1865.webp" width="1529" height="855" loading="lazy" decoding="async" alt="Azoteas de Montevideo, con el puerto lleno de barcos y el Cerro al fondo"><figcaption>Montevideo desde las azoteas, con el puerto y el Cerro, en 1865. Autor desconocido</figcaption></figure>
+      <figure class="ap-foto"><span class="marco"><img src="img/montevideo-azoteas-1865.webp" width="1529" height="855" loading="lazy" decoding="async" alt="Azoteas de Montevideo, con el puerto lleno de barcos y el Cerro al fondo"></span><figcaption>Montevideo desde las azoteas, con el puerto y el Cerro, en 1865. Autor desconocido</figcaption></figure>
       <div class="padron-num">III</div>
       <div class="padron-tit">
         <h2 id="p3">Nin y Sacarello</h2>
@@ -3083,7 +3157,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </p>
 
         <figure class="lamina plena">
-          <img src="img/toma-paysandu-1865.webp" width="1881" height="1268" loading="lazy" decoding="async" alt="Grabado: soldados avanzan entre el humo hacia la iglesia de Paysandú, de dos torres">
+          <span class="marco"><img src="img/toma-paysandu-1865.webp" width="1881" height="1268" loading="lazy" decoding="async" alt="Grabado: soldados avanzan entre el humo hacia la iglesia de Paysandú, de dos torres"></span>
           <figcaption>La toma de Paysandú, en un grabado francés de marzo de 1865</figcaption>
         </figure>
 
@@ -3606,7 +3680,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN IV ================= -->
   <section class="padron" aria-labelledby="p4">
     <div class="padron-cartela">
-      <figure class="ap-foto"><img src="img/cerro-arequita-1907.webp" width="2000" height="1070" loading="lazy" decoding="async" alt="El cerro Arequita, de cima chata y paredes de piedra, visto desde el campo"><figcaption>El cerro Arequita, al norte de Minas, en 1907. <em>Panorama Nacional</em></figcaption></figure>
+      <figure class="ap-foto"><span class="marco"><img src="img/cerro-arequita-1907.webp" width="2000" height="1070" loading="lazy" decoding="async" alt="El cerro Arequita, de cima chata y paredes de piedra, visto desde el campo"></span><figcaption>El cerro Arequita, al norte de Minas, en 1907. <em>Panorama Nacional</em></figcaption></figure>
       <div class="padron-num">IV</div>
       <div class="padron-tit">
         <h2 id="p4">Márquez y Fernández</h2>
@@ -3688,7 +3762,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </p>
 
         <figure class="lamina plena">
-          <img src="img/plaza-minas-1907.webp" width="2000" height="1034" loading="lazy" decoding="async" alt="La plaza de Minas, con árboles jóvenes y las sierras al fondo">
+          <span class="marco"><img src="img/plaza-minas-1907.webp" width="2000" height="1034" loading="lazy" decoding="async" alt="La plaza de Minas, con árboles jóvenes y las sierras al fondo"></span>
           <figcaption>La plaza principal de Minas en 1907. <em>Panorama Nacional</em></figcaption>
         </figure>
 
@@ -3973,7 +4047,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= CONFLUENCIA ================= -->
   <section class="linea-final" aria-labelledby="p5">
     <div class="padron-cartela">
-      <figure class="ap-foto"><img src="img/villa-colon-1922.webp" width="2000" height="1767" loading="lazy" decoding="async" alt="Un camino entre dos filas de eucaliptos altos en Villa Colón"><figcaption>Villa Colón en 1922. Centro de Fotografía de Montevideo, 03276FMHGE</figcaption></figure>
+      <figure class="ap-foto"><span class="marco"><img src="img/villa-colon-1922.webp" width="2000" height="1767" loading="lazy" decoding="async" alt="Un camino entre dos filas de eucaliptos altos en Villa Colón"></span><figcaption>Villa Colón en 1922. Centro de Fotografía de Montevideo, 03276FMHGE</figcaption></figure>
       <div class="padron-num">V</div>
       <div class="padron-tit"><h2 id="p5">Donde las cuatro se juntan</h2></div>
     </div>
@@ -4205,7 +4279,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <h2 id="pc">El padrón completo</h2>
       <form class="pc-busqueda" id="buscar-personas" role="search" aria-label="Buscar personas" hidden>
         <label for="bus-persona">Buscar una persona</label>
-        <input id="bus-persona" type="search" placeholder="Nombre, variante de apellido o casilla" autocomplete="off"
+        <input id="bus-persona" type="search" placeholder="Nombre, apellido o casilla" autocomplete="off"
           aria-controls="bus-resultados">
         <p class="bus-estado" id="bus-estado" role="status"></p>
         <ul class="bus-lista" id="bus-resultados" aria-label="Resultados de búsqueda" hidden></ul>
@@ -5813,6 +5887,25 @@ document.addEventListener('DOMContentLoaded', function(){
           tramo.lastChild.remove(); abrir('cols').append(n);
         }
       }
+      /* Lámina más alta que su texto: se junta con la lámina vecina, las dos a la misma altura y debajo del texto. */
+      function sobra(p){ return p && p.matches('.par') && !p.querySelector('.hermanos') && p.lastChild.offsetHeight - p.firstChild.offsetHeight; }
+      function forma(f){ var i = f.querySelector('img'); return i.getAttribute('width') / i.getAttribute('height'); }
+      [].slice.call(caja.querySelectorAll('.par')).forEach(function(p){
+        if (!p.isConnected || !(sobra(p) > innerHeight * .12)) return;
+        var v = [p.previousSibling, p.nextSibling].filter(function(o){
+          if (!o || !o.matches('.par') || o.querySelector('.hermanos')) return false;
+          var r = forma(o) / forma(p); return r > .45 && r < 2.2;
+        })[0];
+        if (!v){ p.lastChild.style.width = Math.max(62, Math.min(100, p.firstChild.offsetHeight / p.lastChild.offsetHeight * 100)) + '%'; return; }
+        var a = v === p.previousSibling ? v : p, b = a === v ? p : v;
+        var txt = el('div', 'tramo cols'), duo = el('div', 'tramo duo'), previo = a.previousSibling;
+        txt.append.apply(txt, [].concat([].slice.call(a.firstChild.childNodes), [].slice.call(b.firstChild.childNodes)));
+        duo.style.setProperty('--a', forma(a).toFixed(3) + 'fr'); duo.style.setProperty('--b', forma(b).toFixed(3) + 'fr');
+        duo.append(a.lastChild.firstChild, b.lastChild.firstChild);
+        a.before(txt, duo); a.remove(); b.remove();
+        if (!txt.childElementCount) txt.remove();
+        else if (previo && previo.matches('.cols') && previo.offsetHeight + txt.offsetHeight < tope){ previo.append.apply(previo, txt.childNodes); txt.remove(); }
+      });
       /* Un resto de pocas líneas se suma al tramo anterior. */
       var u = caja.lastChild, p = u && u.previousSibling;
       if (p && p.matches('.cols') && u.matches('.cols') && u.offsetHeight < innerHeight * .16){ p.append.apply(p, u.childNodes); u.remove(); }
@@ -5880,33 +5973,222 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 
 <script>
-/* Visor ampliable al hacer clic en cualquier lamina o retrato. */
+/* Visor: la imagen sale de su lugar y ocupa la pantalla. Flechas, deslizar, acercar y arrastrar. */
 (function(){
-  var imgs = document.querySelectorAll('.lamina img, .retrato img, .or-foto img');
-  if (!imgs.length || typeof HTMLDialogElement === 'undefined') return;
-  var dlg = document.createElement('dialog');
-  dlg.className = 'visor';
-  dlg.setAttribute('aria-label', 'Imagen ampliada');
-  dlg.innerHTML = '<button type="button" class="visor-cerrar" aria-label="Cerrar">Cerrar</button><figure><img alt=""><figcaption></figcaption></figure>';
+  if (typeof HTMLDialogElement === 'undefined') return;
+  var SEL = '.lamina img, .retrato img, .or-foto img', imgs = document.querySelectorAll(SEL);
+  if (!imgs.length) return;
+  var quieto = matchMedia('(prefers-reduced-motion:reduce)'), dlg = document.createElement('dialog');
+  function ico(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  function boton(clase, rotulo, d){ return '<button type="button" class="vi-b ' + clase + '" aria-label="' + rotulo + '">' + ico(d) + '</button>'; }
+  dlg.className = 'visor'; dlg.setAttribute('aria-label', 'Imagen ampliada');
+  dlg.innerHTML = '<div class="vi-cab"><p class="vi-cuenta" aria-live="polite"></p>' +
+    boton('vi-zoom', 'Acercar', '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/><path class="mas" d="M10.5 7.5v6"/>') +
+    boton('visor-cerrar', 'Cerrar', '<path d="M5 5l14 14M19 5 5 19"/>') + '</div>' +
+    boton('vi-ant', 'Imagen anterior', '<path d="M15 4 7 12l8 8"/>') + '<div class="vi-foto"><img alt="" draggable="false"></div>' +
+    boton('vi-sig', 'Imagen siguiente', '<path d="m9 4 8 8-8 8"/>') + '<p class="vi-pie"></p>';
   document.body.appendChild(dlg);
-  var vImg = dlg.querySelector('img'), vCap = dlg.querySelector('figcaption'), vBtn = dlg.querySelector('.visor-cerrar');
-  function cerrar(){ if (dlg.open) dlg.close(); }
-  vBtn.addEventListener('click', cerrar);
-  vImg.addEventListener('click', cerrar);
-  dlg.addEventListener('click', function(e){ if (e.target === dlg) cerrar(); });
-  imgs.forEach(function(im){
-    im.setAttribute('tabindex', '0');
-    im.setAttribute('title', 'Ampliar imagen');
-    function abrir(){
-      vImg.src = im.currentSrc || im.src;
-      vImg.alt = im.alt || '';
-      var fig = im.closest('figure'), fc = fig && fig.querySelector('figcaption');
-      vCap.textContent = fc ? fc.textContent.trim() : (im.alt || '');
-      dlg.showModal();
-    }
-    im.addEventListener('click', abrir);
-    im.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+  function q(s){ return dlg.querySelector(s); }
+  var foto = q('.vi-foto'), im = q('img'), pie = q('.vi-pie'), cuenta = q('.vi-cuenta'), bZoom = q('.vi-zoom');
+  var lista = [], n = 0, z = 1, x = 0, y = 0, W = 0, H = 0, cerrando = false;
+  function animar(el, k, ms){ return quieto.matches ? null : el.animate(k, {duration: ms, easing: 'cubic-bezier(.2,.8,.2,1)'}); }
+  function medir(){
+    var o = lista[n]; if (!o) return;
+    var w = im.naturalWidth || Number(o.getAttribute('width')) || 4, h = im.naturalHeight || Number(o.getAttribute('height')) || 3;
+    var e = Math.min(foto.clientWidth / w, foto.clientHeight / h, 1.6);
+    W = w * e; H = h * e; im.style.width = W + 'px'; im.style.height = H + 'px';
+  }
+  function poner(suave){
+    var mx = Math.max(0, (W * z - foto.clientWidth) / 2), my = Math.max(0, (H * z - foto.clientHeight) / 2);
+    if (z > 1){ x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); } else { x = 0; y = 0; }
+    var antes = getComputedStyle(im).transform;
+    im.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')';
+    if (suave) animar(im, [{transform: antes}, {transform: im.style.transform}], 260);
+    foto.classList.toggle('cerca', z > 1);
+    bZoom.setAttribute('aria-pressed', z > 1); bZoom.setAttribute('aria-label', z > 1 ? 'Alejar' : 'Acercar');
+  }
+  /* Acerca dejando quieto el punto (px,py) de la pantalla. */
+  function acercar(nz, px, py, suave){
+    var r = foto.getBoundingClientRect(), cx = px - r.left - r.width / 2, cy = py - r.top - r.height / 2;
+    nz = Math.max(1, Math.min(6, nz)); x = cx - (cx - x) * nz / z; y = cy - (cy - y) * nz / z; z = nz; poner(suave);
+  }
+  function alternar(px, py){
+    var r = foto.getBoundingClientRect();
+    acercar(z > 1 ? 1 : Math.max(2.4, im.naturalWidth / W || 0), px == null ? r.left + r.width / 2 : px, py == null ? r.top + r.height / 2 : py, true);
+  }
+  function mostrar(i, sentido){
+    n = (i + lista.length) % lista.length; z = 1;
+    var o = lista[n], fig = o.closest('figure'), fc = fig && fig.querySelector('figcaption');
+    im.src = o.currentSrc || o.src; im.alt = o.alt || '';
+    if (fc) pie.innerHTML = fc.innerHTML; else pie.textContent = o.alt || '';
+    pie.querySelectorAll('[id]').forEach(function(e){ e.removeAttribute('id'); });
+    cuenta.textContent = (n + 1) + ' de ' + lista.length;
+    medir(); poner();
+    if (sentido) animar(im, [{opacity: 0, transform: 'translateX(' + sentido * 60 + 'px)'}, {opacity: 1, transform: 'none'}], 280);
+    [n + 1, n - 1].forEach(function(k){ var v = lista[(k + lista.length) % lista.length]; if (v) new Image().src = v.currentSrc || v.src; });
+  }
+  im.addEventListener('load', function(){ medir(); poner(); });
+  addEventListener('resize', function(){ if (dlg.open){ medir(); poner(); } });
+  function caja(o){ return (o.closest('.marco') || o).getBoundingClientRect(); }
+  /* Transformación que lleva la imagen grande al lugar de la chica. */
+  function hacia(o){
+    var a = caja(o), b = im.getBoundingClientRect();
+    if (!a.width || !b.width || a.bottom < 0 || a.top > innerHeight) return null;
+    return 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / b.width + ')';
+  }
+  function abrir(o){
+    lista = [].filter.call(document.querySelectorAll(SEL), function(e){ return e.getClientRects().length; });
+    dlg.showModal(); mostrar(lista.indexOf(o));
+    var t = hacia(o);
+    animar(dlg, [{backgroundColor: 'rgba(6,18,31,0)'}, {backgroundColor: 'rgba(6,18,31,1)'}], 260);
+    dlg.animate && !quieto.matches && [q('.vi-cab'), pie].forEach(function(e){ animar(e, [{opacity: 0}, {opacity: 1}], 320); });
+    if (t) animar(im, [{transform: t}, {transform: 'none'}], 380);
+  }
+  function cerrar(){
+    if (!dlg.open || cerrando) return;
+    var o = lista[n]; z = 1; poner();
+    var r = caja(o);
+    if (r.bottom < 0 || r.top > innerHeight) o.scrollIntoView({block: 'center', behavior: 'instant'});
+    var t = hacia(o), a = t && animar(im, [{transform: 'none'}, {transform: t}], 260);
+    animar(dlg, [{backgroundColor: 'rgba(6,18,31,1)'}, {backgroundColor: 'rgba(6,18,31,0)'}], 260);
+    function fin(){ cerrando = false; dlg.close(); o.focus({preventScroll: true}); }
+    if (a){ cerrando = true; a.onfinish = a.oncancel = fin; } else fin();
+  }
+  q('.visor-cerrar').addEventListener('click', cerrar);
+  bZoom.addEventListener('click', function(){ alternar(); });
+  q('.vi-ant').addEventListener('click', function(){ mostrar(n - 1, -1); });
+  q('.vi-sig').addEventListener('click', function(){ mostrar(n + 1, 1); });
+  dlg.addEventListener('cancel', function(e){ if (e.cancelable){ e.preventDefault(); cerrar(); } });
+  dlg.addEventListener('keydown', function(e){
+    var f = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key];
+    if (f && z > 1){ x -= f[0] * 90; y -= f[1] * 90; poner(true); }
+    else if (f && f[0]) mostrar(n + f[0], f[0]);
+    else if (e.key === '+') acercar(z * 1.5, innerWidth / 2, innerHeight / 2, true);
+    else if (e.key === '-') acercar(z / 1.5, innerWidth / 2, innerHeight / 2, true);
+    else return;
+    e.preventDefault();
   });
+  foto.addEventListener('wheel', function(e){ e.preventDefault(); acercar(z * Math.exp(-e.deltaY * .0016), e.clientX, e.clientY); }, {passive: false});
+  /* Dedos y mouse: tocar acerca, arrastrar mueve, deslizar pasa de imagen, bajar cierra, pellizcar acerca. */
+  var P = {}, ini = null;
+  function dedos(){ return Object.keys(P).map(function(k){ return P[k]; }); }
+  function empezar(){
+    var d = dedos();
+    ini = d.length ? {x: d[0].x, y: d[0].y, ox: x, oy: y, z: z, varios: d.length > 1 || (ini && ini.varios), d: d[1] && Math.hypot(d[0].x - d[1].x, d[0].y - d[1].y)} : null;
+  }
+  foto.addEventListener('pointerdown', function(e){ if (e.button) return; foto.setPointerCapture(e.pointerId); P[e.pointerId] = {x: e.clientX, y: e.clientY, img: e.target === im}; if (dedos().length === 1) ini = null; empezar(); });
+  foto.addEventListener('pointermove', function(e){
+    if (!P[e.pointerId] || !ini) return;
+    P[e.pointerId].x = e.clientX; P[e.pointerId].y = e.clientY;
+    var d = dedos();
+    if (d.length > 1){ acercar(ini.z * Math.hypot(d[0].x - d[1].x, d[0].y - d[1].y) / ini.d, (d[0].x + d[1].x) / 2, (d[0].y + d[1].y) / 2); return; }
+    if (ini.varios) return;
+    var dx = e.clientX - ini.x, dy = e.clientY - ini.y;
+    if (z > 1){ x = ini.ox + dx; y = ini.oy + dy; poner(); }
+    else im.style.transform = Math.abs(dx) > Math.abs(dy) ? 'translateX(' + dx + 'px)' : 'translateY(' + Math.max(0, dy) + 'px) scale(' + (1 - Math.max(0, dy) / 2400) + ')';
+  });
+  function soltar(e){
+    var p = P[e.pointerId]; if (!p) return;
+    delete P[e.pointerId];
+    if (dedos().length || !ini || ini.varios || e.type === 'pointercancel'){ if (z <= 1) poner(true); if (dedos().length) empezar(); return; }
+    var dx = e.clientX - ini.x, dy = e.clientY - ini.y;
+    if (Math.hypot(dx, dy) < 8){ if (p.img) alternar(e.clientX, e.clientY); else cerrar(); }
+    else if (z > 1) return;
+    else if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) mostrar(n + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    else if (dy > 90) cerrar();
+    else poner(true);
+  }
+  foto.addEventListener('pointerup', soltar); foto.addEventListener('pointercancel', soltar);
+  imgs.forEach(function(o){
+    o.tabIndex = 0; o.setAttribute('role', 'button'); o.setAttribute('aria-haspopup', 'dialog');
+    o.setAttribute('aria-label', 'Ampliar imagen: ' + (o.alt || ''));
+    o.addEventListener('click', function(){ abrir(o); });
+    o.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abrir(o); } });
+    var f = o.closest('.lamina');
+    if (f && !f.querySelector('.lup')){ var l = document.createElement('span'); l.className = 'lup'; l.innerHTML = ico('<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>'); l.setAttribute('aria-hidden', 'true'); f.append(l); }
+  });
+})();
+</script>
+<script>
+/* Hojas del teléfono: se cierran arrastrándolas hacia abajo. Y el párrafo de entrada se entinta palabra por palabra. */
+(function(){
+  function arrastrable(hoja, activa, cerrar, cuerpo){
+    if (!hoja) return;
+    var y0 = null, d = 0;
+    hoja.addEventListener('touchstart', function(e){
+      var c = cuerpo && e.target.closest(cuerpo) || hoja;
+      y0 = activa() && e.touches.length === 1 && c.scrollTop <= 0 && !e.target.closest('input') ? e.touches[0].clientY : null; d = 0;
+    }, {passive: true});
+    hoja.addEventListener('touchmove', function(e){
+      if (y0 === null) return;
+      d = e.touches[0].clientY - y0;
+      if (d <= 0){ if (d < -6) y0 = null; hoja.style.transform = ''; return; }
+      e.preventDefault(); hoja.style.transform = 'translateY(' + d + 'px)';
+    }, {passive: false});
+    function fin(){
+      if (y0 === null) return;
+      y0 = null;
+      if (d > 90) cerrar();
+      hoja.style.transform = '';
+    }
+    hoja.addEventListener('touchend', fin); hoja.addEventListener('touchcancel', function(){ d = 0; fin(); });
+  }
+  var chico = matchMedia('(max-width:40rem)'), ind = document.getElementById('panel-ind'), em = document.querySelector('.emerge');
+  arrastrable(ind, function(){ return chico.matches; }, function(){ ind.close(); }, '.pi-cuerpo');
+  arrastrable(em, function(){ return em.classList.contains('hojita'); }, function(){ em.hidePopover(); });
+
+  if (!window.CSS || !CSS.supports('animation-timeline:view()') || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  document.querySelectorAll('.relato p.entrada').forEach(function(p){
+    var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodos = [], pal = [];
+    while (w.nextNode()) if (!w.currentNode.parentElement.closest('.anio')) nodos.push(w.currentNode);
+    nodos.forEach(function(t){
+      var f = document.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(function(s){
+        if (!s.trim()){ f.append(s); return; }
+        var e = document.createElement('span'); e.className = 'pal'; e.textContent = s; pal.push(e); f.append(e);
+      });
+      t.replaceWith(f);
+    });
+    pal.forEach(function(e, i){ e.style.setProperty('--i', (i / pal.length).toFixed(3)); });
+  });
+})();
+</script>
+<script>
+/* Padrón completo: de la sexta generación en adelante, la lista se abre a pedido, al buscar en la página o al llegar por un enlace. */
+(function(){
+  var listas = [].filter.call(document.querySelectorAll('.pc-banda > .pc-lista'), function(l){ return l.children.length > 20; });
+  function abrir(l){ if (!l.hidden) return; l.hidden = false; var b = l.parentNode.querySelector('.pc-mas'); b.setAttribute('aria-expanded', 'true'); b.textContent = 'Cerrar'; }
+  function cerrar(l){ l.setAttribute('hidden', 'until-found'); var b = l.parentNode.querySelector('.pc-mas'); b.setAttribute('aria-expanded', 'false'); b.textContent = 'Ver las ' + l.children.length + ' casillas'; }
+  listas.forEach(function(l){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pc-mas'; l.after(b); cerrar(l);
+    b.addEventListener('click', function(){
+      if (l.hidden){ abrir(l); return; }
+      cerrar(l); if (l.parentNode.getBoundingClientRect().top < 0) l.parentNode.scrollIntoView({block: 'start', behavior: 'instant'});
+    });
+    l.addEventListener('beforematch', function(){ abrir(l); });
+  });
+  function revelar(id){ var e = id && document.getElementById(id), l = e && e.closest('.pc-lista[hidden]'); if (l) abrir(l); return l && e; }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) revelar(a.getAttribute('href').slice(1));
+  }, true);
+  var previas = [];
+  addEventListener('beforeprint', function(){ previas = listas.filter(function(l){ return l.hidden; }); previas.forEach(abrir); });
+  addEventListener('afterprint', function(){ previas.forEach(cerrar); });
+  addEventListener('hashchange', function(){ var e = revelar(location.hash.slice(1)); if (e) e.scrollIntoView(); });
+  var de = revelar(location.hash.slice(1)); if (de) de.scrollIntoView({behavior: 'instant'});
+})();
+</script>
+<script>
+/* El índice lateral toma los colores del fondo que tiene detrás. */
+(function(){
+  var ind = document.querySelector('.indice'); if (!ind || !window.IntersectionObserver) return;
+  var papel = new Set(), azul = new Set();
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ var s = e.target.matches('.padron-cartela') ? azul : papel; s[e.isIntersecting ? 'add' : 'delete'](e.target); });
+    ind.classList.toggle('claro', papel.size > 0 && !azul.size);
+  }, {rootMargin: '-50% 0px -50% 0px'});
+  document.querySelectorAll('.padron-cuerpo, .linea-final, .padron-cartela').forEach(function(e){ io.observe(e); });
 })();
 </script>
 <script>
