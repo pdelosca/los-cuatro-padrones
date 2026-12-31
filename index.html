@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function(){
     --terreno:#0b2036; --panel:#0f2b45;
     --tinta:#eef4f9; --tinta-2:#a9c2d6; --tinta-3:#8aa8c0;
     --laton:#e0b158; --agua:#7fd4e8;
-    --linea:#2a4b6b; --linea-fuerte:#3d6688;
+    --linea:#2a4b6b; --linea-fuerte:#3d6688; --papel:var(--panel);
     --didona:"Bodoni Moda",Didot,"Bodoni MT","Times New Roman",serif;
     --grot:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
     --rotulo:"Archivo Narrow","Archivo",Arial Narrow,Arial,sans-serif;
@@ -1381,13 +1381,340 @@ document.addEventListener('DOMContentLoaded', function(){
   @media print{ .numeros{break-before:page; margin-top:0; padding:5mm 5mm 0} .nu-cuadros > div{break-inside:avoid} .nu-barras i,.nu-barras i::before{print-color-adjust:exact; -webkit-print-color-adjust:exact} }
   .velo{position:fixed; inset:0; z-index:5; background:var(--terreno); opacity:0; pointer-events:none}
   @media print{ .velo{display:none} }
+
+  /* ---------- ORIENTACIÓN (30/12/2026): por dónde empezar, dónde vas y cómo volver ---------- */
+  .oculto-visual{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+  .atajos{position:fixed; z-index:9; top:.6rem; left:.6rem; display:flex; gap:.5rem; transform:translateY(-5rem)}
+  .atajos:focus-within{transform:none}
+  .cartela-ir{display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; margin:1.8rem 0 0; max-width:none}
+  .btn-ir,.atajos :is(a,button),.volver-lugar{
+    display:inline-flex; align-items:center; justify-content:center; min-height:2.9rem; padding:.45rem 1.25rem; box-sizing:border-box;
+    border:1px solid var(--laton); background:var(--panel); color:var(--laton); cursor:pointer;
+    font-family:var(--rotulo); font-size:1.05rem; line-height:1.25; letter-spacing:.01em; text-decoration:none; text-align:center;
+    transition:background-color .16s ease, color .16s ease;
+  }
+  .btn-ir.principal{background:var(--laton); color:var(--terreno); font-weight:700}
+  .btn-ir:hover,.atajos :is(a,button):hover,.volver-lugar:hover{background:var(--laton); color:var(--terreno)}
+  .btn-ir.principal:hover{background:var(--tinta); border-color:var(--tinta)}
+  :is(.btn-ir,.volver-lugar,.atajos a,.atajos button,.tl-filtros button,.tl-play,.pc-btn,.calc-par summary,.calc-par button,.calc-par input,.visor-cerrar):focus-visible{outline:2px solid var(--laton); outline-offset:3px}
+  .btn-ir.principal:focus-visible{outline-color:var(--tinta)}
+  .btn-ir[hidden],.volver-lugar[hidden]{display:none}
+  .btn-ir small{display:block; font-size:.86rem; font-weight:400}
+
+  /* Al entrar por una historia, el párrafo llega con su título y con aire arriba. */
+  p[id^="esc-"]{scroll-margin-top:16vh}
+  @media screen{
+    p[id^="esc-"][data-tit]:target::before{
+      content:attr(data-tit); display:block; margin:0 0 .7rem; padding-top:.5rem;
+      font-family:var(--didona); font-weight:500; font-size:1.75rem; line-height:1.15; color:var(--laton); text-wrap:balance;
+    }
+  }
+  .mojon{scroll-margin-top:2.5rem}
+
+  /* Controles: 44 px de alto como mínimo. */
+  .tl-filtros button,.tl-play,.pc-btn,.calc-par-ej button,.calc-par input,dialog.visor .visor-cerrar{min-height:2.75rem; min-width:2.75rem}
+  .tl-filtros button,.tl-play,.pc-btn,.calc-par-ej button{font-size:.85rem; letter-spacing:.04em; padding:.3rem .8rem}
+  .calc-par{padding-block:0}
+  .calc-par summary{padding:.75rem 0; min-height:2.75rem; box-sizing:border-box}
+  .calc-par-cuerpo{margin:0 0 .9rem}
+  .tl-control input{height:2.75rem}
+  .abanico .anillo{opacity:.85}
+  @media (pointer:coarse){
+    a.ast::after{inset:auto; left:50%; top:50%; width:2.75rem; height:2.75rem; transform:translate(-50%,-50%)}
+    .tl-txt a.nombre,.pc-nom a{position:relative}
+    .tl-txt a.nombre::after,.pc-nom a::after{content:""; position:absolute; inset:-.65rem -.3rem}
+  }
+  .or-foto{align-self:flex-start}
+  .abanico.cerca .r2{font-size:25px} .abanico.cerca .r3{font-size:22px} .abanico.cerca .r4{font-size:17px}
+  .abanico.cerca :is(.r5,.r6){visibility:hidden}
+
+  /* Botón del índice */
+  .ind-abrir{
+    display:flex; align-items:center; justify-content:center; gap:.5rem; min-width:2.75rem; height:2.75rem; padding:0 .7rem;
+    border:0; background:none; color:var(--tinta); font-family:var(--rotulo); font-size:.86rem; text-align:left; cursor:pointer;
+  }
+  .ind-abrir:hover{color:var(--laton)}
+  .ind-abrir:focus-visible{outline:2px solid var(--laton); outline-offset:-4px}
+  .ind-abrir .ind-ico{flex:none}
+  .ind-txt{display:none}
+  .ind-pct{color:var(--laton); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .ind-pct:empty{display:none}
+  @media (max-width:40rem){
+    .js-panel .indice :is(a[data-sec],.ind-sep){display:none}
+    .js-panel .indice{justify-content:stretch; padding-inline:.4rem}
+    .js-panel .indice::before{content:""; position:absolute; left:0; top:-1px; width:100%; height:2px; background:var(--laton); transform:scaleX(var(--p,0)); transform-origin:0 50%}
+    .js-panel .ind-abrir{flex:1 1 auto; min-width:0; height:3.4rem; justify-content:flex-start; gap:.8rem; padding:0 .6rem}
+    .js-panel .ind-txt{display:block; flex:1 1 auto; min-width:0; line-height:1.25}
+    .ind-txt :is(b,span){display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+    .ind-txt b{font-weight:500; font-size:.88rem; color:var(--tinta-2)}
+    .ind-txt span{font-size:1.02rem; color:var(--tinta)}
+    .ind-pct{font-size:.95rem}
+    .js-panel .indice #ind-buscar{flex:0 0 3.2rem; max-width:none; height:3.4rem; border-left:1px solid var(--linea-fuerte)}
+  }
+  @media (min-width:90rem){
+    .ind-abrir{flex-direction:column; align-items:flex-start; gap:.25rem; height:auto; min-height:2.75rem; padding:.4rem .8rem .5rem 0}
+  }
+  @media screen and (min-width:118.75rem){
+    .ind-abrir{flex-direction:row; align-items:center; justify-content:flex-start; gap:.5rem; height:2.75rem; padding:0 .8rem 0 0}
+    .ind-txt{display:block} .ind-txt b{font-weight:500} .ind-txt span{display:none}
+  }
+
+  /* Panel del índice: hoja desde abajo en el teléfono, lámina a la izquierda en el resto. */
+  .panel-ind{
+    position:fixed; inset:0 auto 0 0; margin:0; width:min(30rem,100vw); max-width:none; height:100dvh; max-height:none; box-sizing:border-box;
+    padding:0; border:0; border-right:1px solid var(--linea-fuerte); background:var(--panel); color:var(--tinta);
+    font-family:var(--grot); font-size:1rem; line-height:1.5; box-shadow:0 0 3rem rgba(4,14,26,.7);
+  }
+  .panel-ind[open]{display:flex; flex-direction:column}
+  .panel-ind::backdrop{background:rgba(4,14,26,.6)}
+  .pi-cab{flex:none; padding:1rem 1.4rem .9rem; border-bottom:1px solid var(--linea-fuerte)}
+  .pi-fila{display:flex; align-items:center; justify-content:space-between; gap:1rem}
+  .pi-cab h2{margin:0; font-family:var(--didona); font-weight:500; font-size:1.7rem; line-height:1.2}
+  .pi-cerrar{flex:none; width:2.75rem; height:2.75rem; margin-right:-.7rem; display:grid; place-items:center; border:0; background:none; color:var(--tinta-2); cursor:pointer}
+  .pi-cerrar:hover{color:var(--laton)}
+  .pi-cerrar svg{width:1.1rem; height:1.1rem; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round}
+  .pi-cab label{display:block; margin:.5rem 0 .4rem; font-size:.95rem; color:var(--tinta-2)}
+  .pi-cab input{box-sizing:border-box; width:100%; min-height:2.9rem; padding:.55rem .75rem; border:1px solid var(--tinta-3); background:var(--terreno); color:var(--tinta); font:inherit}
+  .pi-cab input::placeholder{color:var(--tinta-3); opacity:1}
+  .panel-ind :is(input,a,button):focus-visible{outline:2px solid var(--laton); outline-offset:-2px}
+  .pi-estado{margin:.5rem 0 0; font-size:.92rem; color:var(--tinta-2)}
+  .pi-estado:empty{display:none}
+  .pi-cuerpo{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:.5rem 1.4rem calc(1.5rem + env(safe-area-inset-bottom)); scrollbar-color:var(--linea-fuerte) var(--panel)}
+  .pi-cuerpo ol,.pi-cuerpo ul{list-style:none; margin:0; padding:0}
+  .pi-cap{display:grid; grid-template-columns:2.4rem minmax(0,1fr) auto; align-items:baseline; min-height:2.75rem; box-sizing:border-box; padding:.55rem 0;
+    color:var(--tinta); text-decoration:none; font-family:var(--didona); font-size:1.2rem; line-height:1.3; border-top:1px solid var(--linea)}
+  li:first-child > .pi-cap{border-top:0}
+  .pi-cap b{font-weight:500; color:var(--laton)}
+  .pi-cap i{font-family:var(--rotulo); font-style:normal; font-size:.95rem; color:var(--laton); font-variant-numeric:tabular-nums}
+  .pi-tramo{display:flex; align-items:center; min-height:2.75rem; box-sizing:border-box; margin-left:2.4rem; padding:.35rem .6rem; border-left:1px solid var(--linea-fuerte); color:var(--tinta-2); text-decoration:none; line-height:1.35}
+  :is(.pi-cap,.pi-tramo):hover{color:var(--laton)}
+  .pi-tramo[aria-current]{color:var(--laton); border-left:3px solid var(--laton); padding-left:calc(.6rem - 2px); background:rgba(224,177,88,.09)}
+  .pi-cap[aria-current]{color:var(--laton)}
+  .pi-persona{display:flex; align-items:center; justify-content:space-between; gap:.8rem; width:100%; min-height:2.75rem; padding:.5rem 0; border:0; border-top:1px solid var(--linea); background:none; color:var(--tinta); font:inherit; text-align:left; cursor:pointer}
+  .pi-persona:hover{color:var(--laton)}
+  .pi-persona span:last-child{flex:none; font-family:var(--rotulo); font-size:.92rem; color:var(--laton)}
+  .pi-ficha{padding:0 0 .8rem; color:var(--tinta-2); font-size:.95rem}
+  .pi-ficha p{margin:0 0 .3rem}
+  .pi-ficha a{display:inline-flex; align-items:center; min-height:2.75rem; margin-right:1.4rem; font-family:var(--rotulo); font-size:1rem}
+  .volver-lugar{position:fixed; z-index:6; left:50%; bottom:calc(4.4rem + env(safe-area-inset-bottom)); transform:translateX(-50%); white-space:nowrap; box-shadow:0 .6rem 1.6rem rgba(4,14,26,.6)}
+  @media (min-width:90rem){ .volver-lugar{bottom:1.6rem} }
+  @media (max-width:40rem){
+    .panel-ind{inset:auto 0 0 0; width:100%; height:88dvh; border-right:0; border-top:1px solid var(--linea-fuerte)}
+    .pi-cab{padding-inline:1.1rem} .pi-cuerpo{padding-inline:1.1rem}
+  }
+  @media screen and (max-width:40rem){
+    /* En el teléfono, las historias van antes que la tira de datos. */
+    .hoja{display:flex; flex-direction:column}
+    .hoja > *{order:4; min-width:0}
+    .cartela{display:contents}
+    .cartela-alto,.cartela-pie{border:1px solid var(--linea-fuerte); background:var(--panel)}
+    .cartela-alto{order:1; margin-top:1rem; padding:1.8rem 1.2rem 1.7rem}
+    .hoja > .puertas{order:2}
+    .cartela-pie{order:3}
+    .campo:first-child{grid-column:1/-1; border-right:0!important}
+    .campo:nth-child(even):not(:last-child){border-right:1px solid var(--linea-fuerte)}
+    .campo:nth-child(odd):not(:last-child){border-right:0}
+    .cartela-ir{flex-direction:column; align-items:stretch; margin-top:1.4rem}
+  }
+  @media screen and (min-width:112.5rem){
+    .cartela-ir{grid-column:2; justify-content:flex-start; margin:0}
+    .cartela-alto{grid-template-rows:1fr auto; row-gap:1.6rem}
+    .cartela-alto h1{grid-row:1 / span 2}
+    .cartela-alto .bajada{align-self:end}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .panel-ind[open]{animation:panel-entra .24s cubic-bezier(.16,1,.3,1)}
+    @keyframes panel-entra{from{opacity:0; transform:translateX(-1.5rem)}}
+    @media (max-width:40rem){ .panel-ind[open]{animation-name:panel-sube} }
+    @keyframes panel-sube{from{transform:translateY(12%); opacity:0}}
+  }
+  /* En papel, sin multicolumna: con «columns:1» Chrome perdía casillas y achicaba el libro a dos tercios.
+     El zoom conserva esa misma letra de 8,5 pt. */
+  @media print{ html{zoom:.667} .pc-lista{columns:auto} }
+  @media print{ .atajos,.cartela-ir,.volver-lugar,.panel-ind{display:none!important} }
+  /* ---------- El plano de Colonia se lee de cerca (30/12/2026) ---------- */
+  .acercar-doc{margin:2rem 0}
+  .acercar-doc-marco,.acercar-doc-lienzo{display:block}
+  .acercar-doc-lienzo{position:relative}
+  .acercar-doc-lienzo svg,.acercar-doc-pasos{display:none}
+  @media screen{
+    .acercar-doc.viva{clear:both; position:relative; z-index:1}
+    .acercar-doc.viva::after{content:""; display:block; height:90vh}
+    .acercar-doc.viva .lamina{position:sticky; top:max(1rem, 50vh - 1.75rem - var(--alto, 28rem) / 2); max-width:none; margin:0; padding:.7rem; box-sizing:border-box}
+    .acercar-doc.viva figcaption{display:none}
+    .acercar-doc.viva .acercar-doc-marco{overflow:hidden; aspect-ratio:1800/1358}
+    .acercar-doc.viva .acercar-doc-lienzo{transform-origin:0 0}
+    .acercar-doc.viva .acercar-doc-lienzo img{width:100%}
+    .acercar-doc.viva .acercar-doc-lienzo svg{display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+    .acercar-doc-lienzo path{fill:none; stroke:#c8871a; stroke-width:5; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1}
+    .acercar-doc[data-paso="2"] .acercar-doc-lienzo path{stroke-dashoffset:0}
+    .acercar-doc.viva .acercar-doc-pasos{display:block; margin:.7rem 0 0; font-family:var(--rotulo)}
+    .acercar-doc-pasos button{display:block; width:100%; min-height:2.75rem; padding:.5rem .3rem .5rem .9rem; border:0; border-left:2px solid var(--linea-fuerte);
+      background:none; color:var(--tinta-3); font:inherit; font-size:1rem; line-height:1.35; text-align:left; cursor:pointer}
+    .acercar-doc-pasos button:hover{color:var(--tinta-2)}
+    .acercar-doc-pasos [aria-current]{color:var(--tinta); border-color:var(--laton)}
+    .relato .acercar-doc-pasos p{margin:.6rem 0 0; padding-left:1rem; font-size:.85rem; line-height:1.4; color:var(--tinta-2)}
+  }
+  @media screen and (min-width:60rem){
+    .acercar-doc.viva::after{height:120vh}
+    .acercar-doc.viva .lamina{top:max(1rem, 50vh - var(--alto, 40rem) / 2); display:grid; grid-template-columns:minmax(15rem,1fr) minmax(0, calc((100vh - 7rem) * 1.325)); gap:2rem; align-items:center; padding:.7rem .7rem .7rem 1.6rem}
+    .acercar-doc.viva .acercar-doc-marco{order:2}
+    .acercar-doc.viva .acercar-doc-pasos{margin:0}
+    .acercar-doc-pasos button{padding:1rem .3rem 1rem 1.2rem; font-family:var(--didona); font-size:1.4rem; line-height:1.3}
+    .relato .acercar-doc-pasos p{margin-top:1.2rem; padding-left:1.3rem}
+  }
+  @media screen and (min-width:112.5rem){ .acercar-doc{margin:0} .acercar-doc-pasos button{font-size:1.6rem} }
+  @media screen and (prefers-reduced-motion:no-preference){
+    .acercar-doc-lienzo{transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+    .acercar-doc[data-paso="2"] .acercar-doc-lienzo path{transition:stroke-dashoffset .8s cubic-bezier(.45,0,.2,1) 1s}
+    .acercar-doc-pasos button{transition:color .3s, border-color .3s}
+  }
+  /* ================= REDISEÑO 30/12/2026 =================
+     Azul para orientarse (portada, aperturas, mapa, árbol) y papel para leer. */
+  .casa,.ap-foto{margin:0}
+  @media print{ .casa,.puertas img{display:none!important} .ap-foto{grid-column:1/-1} .ap-foto img{display:block; width:100%; height:95mm; object-fit:cover} .ap-foto figcaption{padding:.4rem .8rem; font-family:var(--rotulo); font-size:.8rem; color:var(--tinta-2)} .lamina.plena{max-width:none} }
+  @media screen{
+    .plano{background-image:none; overflow-x:clip; padding-top:0}
+    .plano::before{display:none}
+
+    /* ---- la portada es la planta de una casa ---- */
+    .cartela{margin:0; border:0; background:none}
+    .cartela .cartela-alto{border:0; background:none; margin:0; padding:2rem 0 2.5rem; text-align:left}
+    .cartela-alto h1{font-size:clamp(3.4rem,17vw,6rem); line-height:.94; letter-spacing:-.02em; margin:0 0 1.4rem}
+    .cartela-alto .bajada{margin:0; max-width:36rem; font-size:1.125rem; line-height:1.6}
+    .cartela-ir{justify-content:flex-start}
+    .casa{position:relative; aspect-ratio:4/5; margin-top:2.4rem; container-type:inline-size}
+    .casa a{position:absolute; display:flex; color:var(--tinta); text-decoration:none; overflow:hidden}
+    .casa .cuarto{width:50%; height:50%; flex-direction:column}
+    .cuarto:nth-of-type(2),.cuarto:nth-of-type(4){left:50%}
+    .cuarto:nth-of-type(3),.cuarto:nth-of-type(4){top:50%; flex-direction:column-reverse}
+    .cuarto img{flex:1 1 0; min-height:0; width:100%; object-fit:cover; display:block}
+    .cuarto > span{display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 .7rem; align-items:center; padding:max(.8rem,3.2cqw) max(.7rem,3cqw); background:var(--terreno); transition:background-color .2s, color .2s}
+    .cuarto b{grid-row:1/span 2; font-family:var(--didona); font-weight:500; font-size:max(1.7rem,9cqw); line-height:.9; color:var(--laton)}
+    .cuarto strong{font-family:var(--didona); font-weight:500; font-size:max(1.02rem,3.5cqw); line-height:1.15}
+    .cuarto small{font-family:var(--rotulo); font-size:max(.85rem,2.1cqw); line-height:1.3; color:var(--tinta-2)}
+    .casa .patio{left:37%; top:37%; width:26%; height:26%; z-index:1; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:var(--terreno); font-family:var(--rotulo); font-size:max(.85rem,2.2cqw); line-height:1.2; padding:0 max(2px,2.4cqw); text-wrap:balance}
+    .patio b{font-family:var(--didona); font-weight:500; font-size:max(1.7rem,7cqw); line-height:1; color:var(--laton)}
+    .casa svg{position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; overflow:visible; fill:none}
+    .casa path{vector-effect:non-scaling-stroke; stroke:#cfe0ee} .casa .muro{stroke-width:max(5px,1.4cqw)} .casa .tabique{stroke-width:max(4px,.9cqw)} .casa .hoja-puerta{stroke-width:1.5px}
+    .casa a:is(:hover,:focus-visible) > span,.casa .patio:is(:hover,:focus-visible){background:var(--laton)}
+    .casa a:is(:hover,:focus-visible),.casa a:is(:hover,:focus-visible) :is(b,small){color:var(--terreno)}
+    .casa a:focus-visible{outline:3px solid var(--laton); outline-offset:-3px; z-index:3}
+    .cartela .cartela-pie{border:0; background:none; border-top:1px solid var(--linea-fuerte); gap:0 2rem}
+    .cartela-pie .campo{border:0!important; padding:1.2rem 0}
+
+    .js-mov h1.entintar{animation-duration:.7s,.35s; animation-delay:0s,.45s}
+    .js-mov h1.entintar em{animation-duration:.35s; animation-delay:.6s}
+
+    /* ---- mapa, orígenes y línea de tiempo ---- */
+    .mapa .dep.padron{fill:rgba(224,177,88,.3)}
+    .mapa .padron-num-mapa text{opacity:1}
+    .mapa-ayuda{font-size:1rem; color:var(--tinta-2)}
+    .leyenda-mapa h2{font-size:clamp(1.9rem,3.2vw,3.2rem); letter-spacing:-.01em; line-height:1.08}
+    .pie-ir{margin:0 0 2rem}
+
+    /* ---- historias con su imagen ---- */
+    .puertas{border:0; margin:3rem 0 0; padding:0}
+    .puertas h2{font-family:var(--didona); font-weight:500; font-size:clamp(1.9rem,4vw,3.2rem); letter-spacing:-.01em; text-transform:none; color:var(--tinta); margin:0 0 1.4rem}
+    .puertas-grid{gap:2rem 1.6rem}
+    .puertas-grid a{border:0; padding:0; height:100%}
+    .puertas-grid a:not(:has(img)){border-top:1px solid var(--linea-fuerte); padding-top:1rem}
+    .puertas-grid img{display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; margin-bottom:.9rem}
+    .puertas-grid .pu-ano{font-size:.95rem; letter-spacing:.01em; text-transform:none}
+    .puertas-grid strong{font-family:var(--didona); font-weight:500; font-size:1.45rem; line-height:1.15}
+    .puertas-grid span.pu-sub{font-size:1rem; line-height:1.5; color:var(--tinta-2)}
+    .puertas-grid a:is(:hover,:focus-visible){background:none}
+    .puertas-grid a:is(:hover,:focus-visible) strong{color:var(--laton)}
+    .puertas-grid a:focus-visible{outline:2px solid var(--laton); outline-offset:6px}
+
+    /* ---- apertura de capítulo ---- */
+    .padron,.linea-final{margin-top:0; background:none}
+    .origenes-mapa + .padron{margin-top:6rem}
+    .padron-cartela{position:relative; border:0; background:var(--terreno); display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 1.2rem; align-items:start; padding-bottom:2.2rem}
+    .padron-cartela::before{content:""; position:absolute; z-index:-1; inset:0 -50vw; background:var(--terreno)}
+    .ap-foto{grid-column:1/-1; margin:0 calc(50% - 50vw) 1.4rem}
+    .ap-foto img{display:block; width:100%; height:75vw; object-fit:cover}
+    .ap-foto figcaption{padding:.6rem 1.15rem 0; font-family:var(--rotulo); font-size:1rem; line-height:1.35; color:var(--tinta-2)}
+    .padron-cartela .padron-num{border:0; padding:0; font-size:5rem; line-height:.9}
+    .padron-cartela .padron-tit{padding:0}
+    .padron-cartela .padron-tit h2{font-size:clamp(2.3rem,10vw,4rem); line-height:1; letter-spacing:-.02em; margin:0 0 .7rem; scroll-margin-top:calc(75vw + 5rem); text-wrap:balance}
+    .padron-tit .sitio-linea{font-size:1.05rem; letter-spacing:0; line-height:1.4}
+
+    /* ---- papel ---- */
+    .padron-cuerpo,.linea-final{
+      --terreno:#f5f1e8; --panel:#fcfaf4; --papel:#fcfaf4; --tinta:#14283a; --tinta-2:#3a5062; --tinta-3:#526575;
+      --laton:#80500a; --agua:#0b5876; --linea:#ddd5c3; --linea-fuerte:#b9ad95;
+      position:relative; color:var(--tinta); background:var(--terreno); border:0; --medida:60ch}
+    .padron-cuerpo::before,.linea-final::before{content:""; position:absolute; z-index:-1; inset:0 -50vw; background:var(--terreno)}
+    .linea-final > .padron-cartela{
+      --terreno:#0b2036; --panel:#0f2b45; --tinta:#eef4f9; --tinta-2:#a9c2d6; --tinta-3:#8aa8c0; --laton:#e0b158; --linea-fuerte:#3d6688; color:var(--tinta); margin-bottom:3rem}
+    .padron-cuerpo{padding:1.5rem 0 3rem} .linea-final{padding-bottom:4rem}
+    .linea-final + *{margin-top:6rem}
+    .relato{padding-inline:0; font-size:1.16rem}
+    .relato p.entrada{border:0; padding:0; font-family:var(--didona); font-size:clamp(1.4rem,2.3vw,1.95rem); line-height:1.42; max-width:56rem; margin-bottom:2.6rem; text-wrap:pretty}
+    :is(.padron-cuerpo,.linea-final) :is(.lamina,.retrato){border:0; background:none; padding:0; box-shadow:none}
+    :is(.padron-cuerpo,.linea-final) :is(.lamina,.retrato) figcaption{margin:0; padding:.65rem 0 0; border:0; font-size:.95rem}
+    :is(.padron-cuerpo,.linea-final) :is(.lamina,.retrato) img:hover{box-shadow:none}
+    .padron-cuerpo .acta{border:0; border-block:1px solid var(--linea-fuerte); background:none; padding:1.4rem 0}
+    .padron-cuerpo .hermanos{background:var(--panel)}
+    .padron-cuerpo a.mv-card:is(:hover,:focus-visible,.eco){background:var(--panel)}
+    .relato > .lamina.plena{clear:both; float:none; position:relative; z-index:2; width:auto; max-width:none; margin:3.2rem calc(50% - 50vw); background:var(--terreno)}
+    .plena img{width:100%; height:auto; max-height:88vh; object-fit:cover}
+    .padron-cuerpo .plena figcaption{padding:.7rem max(1rem, (100vw - var(--hoja)) / 2 + 1.5rem) 0}
+  }
+  @media screen and (max-width:112.49rem){
+    .mojon{display:block; margin:3.6rem 0 1.4rem; font-family:var(--didona); font-weight:500; font-size:clamp(1.6rem,2.6vw,2.2rem); line-height:1.15; letter-spacing:-.01em; color:var(--tinta); text-wrap:balance; max-width:var(--medida)}
+    .mojon svg,.mojon::after{display:none}
+  }
+  @media screen and (min-width:75rem){ .or-intro{max-width:none; columns:2; column-gap:3rem} }
+  @media screen and (max-width:40rem){ .tl-txt{width:fit-content; padding-right:.5rem; background:var(--terreno)} .js-tl .tl-fila:not(.vive) .tl-txt{opacity:1; color:var(--tinta-2)} }
+  @media screen and (max-width:40rem){ .hoja > .puertas{margin-top:1.5rem} .indice{box-shadow:none} .padron-cuerpo .plena figcaption{padding-inline:1rem} }
+  @media screen and (min-width:60rem){
+    .cartela .cartela-alto{display:grid; grid-template-columns:minmax(0,1fr) min(54%, 100svh - 5rem); grid-template-rows:1fr auto 1fr; gap:0 4rem; min-height:100svh; align-items:center; padding:2.5rem 0; box-sizing:border-box}
+    .cartela-alto h1{grid-area:1/1; align-self:end; font-size:clamp(3.6rem,6.9vw,11rem); margin:0 0 2.2rem}
+    .cartela-alto .bajada{grid-area:2/1; font-size:1.2rem}
+    .cartela-ir{grid-area:3/1; align-self:start; margin:2rem 0 0}
+    .casa{aspect-ratio:1; grid-area:1/2/4/3; margin:0; align-self:center}
+    .puertas-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .padron-cartela{--h:min(90svh,66rem); --tb:22rem; display:block; height:var(--h); padding:0}
+    .ap-foto{position:absolute; left:calc(50% - 8vw); right:calc(50% - 50vw); top:0; height:calc(100% - 2.8rem); margin:0}
+    .ap-foto img{height:100%}
+    .ap-foto figcaption{padding:.7rem 1.5rem 0 0}
+    .linea-final .ap-foto img{object-position:50% 40%}
+    .padron-cartela .padron-num{position:absolute; left:0; top:3rem; font-size:17vw; line-height:.8; letter-spacing:-.03em}
+    .padron-cartela .padron-tit{position:absolute; left:0; bottom:0; width:calc(50% - 8vw); height:var(--tb); box-sizing:border-box; padding:2.4rem 2.5rem 0 0}
+    .padron-cartela .padron-tit h2{font-size:clamp(2.4rem,4.6vw,6.6rem); line-height:1.04; margin-bottom:1rem; scroll-margin-top:calc(var(--h) - var(--tb) + 2.4rem)}
+    .padron-cuerpo{padding:4.5rem 0 5rem}
+  }
+  @media screen and (min-width:90rem){
+    .indice{background:var(--terreno); border:1px solid var(--linea-fuerte); padding:.4rem 0 .4rem .7rem}
+    .indice::before{display:none}
+    .indice a[aria-current]::after{right:3px}
+  }
+  @media screen and (min-width:112.5rem){
+    .cartela-alto .bajada{font-size:1.35rem; max-width:40rem}
+    .padron-cartela{--tb:27rem}
+    .linea-final > .padron-cartela{grid-column:1/-1; grid-row:1}
+    .relato p.entrada{margin:0 0 0 calc(var(--riel) + var(--calle)); max-width:62rem}
+    .tramo .lamina.plena{margin:0} .tramo .plena figcaption{padding-inline:0}
+    .tramo{font-size:1.14rem}
+    .escena:first-of-type{border-top:0}
+  }
+  /* ---------- trazos finos de la Bodoni ----------
+     El tamaño óptico automático afina demasiado los trazos en cuerpos de lectura. */
+  body{font-variation-settings:"opsz" 6}
+  h2,.mojon{font-variation-settings:"opsz" 18}
+  h1,.padron-num{font-variation-settings:normal}
+  .relato p.entrada{font-weight:500; font-variation-settings:"opsz" 9}
+  .relato a.nombre{font-weight:500}
 </style>
 
+<div class="atajos"><a href="#p1">Saltar al capítulo I</a><button type="button" id="atajo-indice" hidden>Abrir el índice</button></div>
 <main class="plano">
 <div class="hoja">
 
   <!-- ================= CARTELA ================= -->
-  <header class="cartela">
+  <header class="cartela" id="portada">
     <div class="cartela-alto">
       <h1>Los cuatro<br><em>padrones</em></h1>
       <p class="bajada">
@@ -1395,6 +1722,19 @@ document.addEventListener('DOMContentLoaded', function(){
         dos siglos, hasta que en Montevideo terminaron en la misma casa. La línea se sigue en papel hasta Sestao, en Vizcaya, en 1703 y hasta unas tierras entre el
         Sarandí y el Marincho, cuando esto todavía no era un país.
       </p>
+      <p class="cartela-ir">
+        <a class="btn-ir" id="seguir" href="#p1" hidden><span>Seguir donde quedaste<small></small></span></a>
+        <a class="btn-ir principal" id="empezar" href="#mapa">Empezar a leer</a>
+        <a class="btn-ir" href="#t-puertas">Elegir una historia</a>
+      </p>
+    <nav class="casa" aria-label="Los capítulos">
+        <a class="cuarto" href="#p1"><span><b>I</b><strong>de los Campos y Soma</strong><small>Trinidad · Flores</small></span><img src="img/la-doma-blanes-1875-chica.webp" width="1868" height="1495" decoding="async" alt=""></a>
+        <a class="cuarto" href="#p2"><span><b>II</b><strong>Acosta y Britos</strong><small>Fraile Muerto y Tacuarí · Cerro Largo</small></span><img src="img/arroyo-fraile-muerto-2014-chica.webp" width="1920" height="1440" decoding="async" alt=""></a>
+        <a class="cuarto" href="#p3"><span><b>III</b><strong>Nin y Sacarello</strong><small>Montevideo</small></span><img src="img/montevideo-azoteas-1865-chica.webp" width="1529" height="855" decoding="async" alt=""></a>
+        <a class="cuarto" href="#p4"><span><b>IV</b><strong>Márquez y Fernández</strong><small>Minas y Campanero · Lavalleja</small></span><img src="img/cerro-arequita-1907-chica.webp" width="2000" height="1070" decoding="async" alt=""></a>
+        <a class="patio" href="#p5"><b>V</b>Donde las cuatro se juntan</a>
+        <svg viewBox="0 0 800 800" preserveAspectRatio="none" aria-hidden="true"><path class="muro" d="M5 5H795V795H5Z"/><path class="tabique" d="M400 5V296M400 504V795M5 400H296M504 400H795M296 296H318M366 296H504V318M504 366V504H482M434 504H296V482M296 434V296"/><path class="hoja-puerta" d="M318 296V248A48 48 0 0 1 366 296M504 318H552A48 48 0 0 1 504 366M482 504V552A48 48 0 0 1 434 504M296 482H248A48 48 0 0 1 296 434"/></svg>
+      </nav>
     </div>
     <dl class="cartela-pie">
       <div class="campo"><dt>Generaciones</dt><dd>Dieciocho, con Facundo y Camila, los hijos de Pablo, y las nueve de más allá del abanico</dd></div>
@@ -1408,14 +1748,14 @@ document.addEventListener('DOMContentLoaded', function(){
   <section class="puertas" aria-labelledby="t-puertas">
     <h2 id="t-puertas">Entrar por una historia</h2>
     <ul class="puertas-grid">
-      <li><a href="#esc-colonia"><span class="pu-ano">1823 · Colonia</span><strong>La explosión de la iglesia</strong><span class="pu-sub">Un rayo vuela el depósito de pólvora y el yerno preside el Cabildo abierto.</span></a></li>
-      <li><a href="#esc-carbajo"><span class="pu-ano">1740–1784 · Montevideo y Malvinas</span><strong>El corsario y el ingeniero</strong><span class="pu-sub">Cinco campañas contra argelinos, Malvinas y el solar del Palacio Gómez.</span></a></li>
-      <li><a href="#esc-minuan"><span class="pu-ano">1730–1732 · Montevideo</span><strong>La guerra y la paz minuana</strong><span class="pu-sub">Un antepasado desata el conflicto y otro negocia la paz con el cacique Tacú.</span></a></li>
-      <li><a href="#esc-vielma"><span class="pu-ano">1753–1775 · Canelones</span><strong>El testamento trucho</strong><span class="pu-sub">Quince días en la Ciudadela y un falso heredero rechazado nueve años después.</span></a></li>
-      <li><a href="#esc-penarol"><span class="pu-ano">1765–1790 · Miguelete</span><strong>Por qué Peñarol se llama Peñarol</strong><span class="pu-sub">Un pífano piamontés, inquilino de otro antepasado, bautiza un barrio entero.</span></a></li>
-      <li><a href="#esc-santo"><span class="pu-ano">1589 · Asunción y Buenos Aires</span><strong>La hermana de un santo</strong><span class="pu-sub">Mariana González de Santa Cruz y nueve mujeres seguidas hasta el siglo XIX.</span></a></li>
-      <li><a href="#esc-pintado"><span class="pu-ano">1751–1768 · Montevideo</span><strong>El acta raspada y el sargento</strong><span class="pu-sub">«Algo mal visto por cumplir con puntualidad» y cinco hijos naturales.</span></a></li>
-      <li><a href="#esc-fitito"><span class="pu-ano">Siglo XX · Montevideo</span><strong>El Fitito sin frenos por Garibaldi</strong><span class="pu-sub">Lala, la pierna en la azotea, el Hospital Maciel y una cuadra contra la pared.</span></a></li>
+      <li><a href="#esc-colonia"><img src="img/plano-colonia-1762-tarjeta.webp" width="720" height="543" loading="lazy" decoding="async" alt=""><span class="pu-ano">1823 · Colonia</span><strong>La explosión de la iglesia</strong><span class="pu-sub">Un rayo vuela el depósito de pólvora y el yerno preside el Cabildo abierto.</span></a></li>
+      <li><a href="#esc-carbajo"><img src="img/fortaleza-santa-teresa-1907-tarjeta.webp" width="720" height="417" loading="lazy" decoding="async" alt=""><span class="pu-ano">1740–1784 · Montevideo y Malvinas</span><strong>El corsario y el ingeniero</strong><span class="pu-sub">Cinco campañas contra argelinos, Malvinas y el solar del Palacio Gómez.</span></a></li>
+      <li><a href="#esc-minuan"><img src="img/rada-montevideo-dhastrel-1840-tarjeta.webp" width="720" height="424" loading="lazy" decoding="async" alt=""><span class="pu-ano">1730–1732 · Montevideo</span><strong>La guerra y la paz minuana</strong><span class="pu-sub">Un antepasado desata el conflicto y otro negocia la paz con el cacique Tacú.</span></a></li>
+      <li><a href="#esc-vielma"><img src="img/plaza-guadalupe-besnes-1839-tarjeta.webp" width="720" height="502" loading="lazy" decoding="async" alt=""><span class="pu-ano">1753–1775 · Canelones</span><strong>El testamento trucho</strong><span class="pu-sub">Quince días en la Ciudadela y un falso heredero rechazado nueve años después.</span></a></li>
+      <li><a href="#esc-penarol"><img src="img/talleres-penarol-2011-tarjeta.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><span class="pu-ano">1765–1790 · Miguelete</span><strong>Por qué Peñarol se llama Peñarol</strong><span class="pu-sub">Un pífano piamontés, inquilino de otro antepasado, bautiza un barrio entero.</span></a></li>
+      <li><a href="#esc-santo"><img src="img/martires-caaro-1919-tarjeta.webp" width="484" height="720" loading="lazy" decoding="async" alt=""><span class="pu-ano">1589 · Asunción y Buenos Aires</span><strong>La hermana de un santo</strong><span class="pu-sub">Mariana González de Santa Cruz y nueve mujeres seguidas hasta el siglo XIX.</span></a></li>
+      <li><a href="#esc-pintado"><img src="img/puerta-ciudadela-tarjeta.webp" width="720" height="720" loading="lazy" decoding="async" alt=""><span class="pu-ano">1751–1768 · Montevideo</span><strong>El acta raspada y el sargento</strong><span class="pu-sub">«Algo mal visto por cumplir con puntualidad» y cinco hijos naturales.</span></a></li>
+      <li><a href="#esc-fitito"><img src="img/fiat-600-uruguay-2009-tarjeta.webp" width="720" height="564" loading="lazy" decoding="async" alt=""><span class="pu-ano">Siglo XX · Montevideo</span><strong>El Fitito sin frenos por Garibaldi</strong><span class="pu-sub">Lala, la pierna en la azotea, el Hospital Maciel y una cuadra contra la pared.</span></a></li>
     </ul>
   </section>
 
@@ -1639,6 +1979,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN I ================= -->
   <section class="padron" aria-labelledby="p1">
     <div class="padron-cartela">
+      <figure class="ap-foto"><img src="img/la-doma-blanes-1875.webp" width="1868" height="1495" loading="lazy" decoding="async" alt="Óleo: un domador montado y otro jinete sujetando al caballo, en campo abierto al atardecer"><figcaption><em>La doma</em>, de Juan Manuel Blanes, hacia 1875. Museo Nacional de Artes Visuales</figcaption></figure>
       <div class="padron-num">I</div>
       <div class="padron-tit">
         <h2 id="p1">de los Campos y Soma</h2>
@@ -1653,10 +1994,10 @@ document.addEventListener('DOMContentLoaded', function(){
           posesiones ratificadas por tres gobiernos distintos. Y todo empieza lejos del campo, en una aldea de Vizcaya.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-1" data-tramo="p1">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Octava generación · Las Carreras de Ciérvana
-        </div>
+          Octava generación&nbsp;· Las Carreras de Ciérvana
+        </h3>
 
         <p>
           Se llamaba Las Carreras y quedaba en el valle de Ciérvana, cerca de la
@@ -1665,6 +2006,11 @@ document.addEventListener('DOMContentLoaded', function(){
           <span class="anio">1753</span>. En el mismo pueblo los de los Campos ya se casaban con los Chavarría: un Manuel
           de Chavarría y una Trinidad de los Campos bautizaban hijos por esos mismos años.
         </p>
+        <figure class="lamina">
+          <img src="img/costa-portugalete-perez-castro.webp" width="1302" height="892" loading="lazy" decoding="async" alt="Litografía de la costa de Portugalete: un arco de roca, el mar y un barco inclinado">
+          <figcaption>La costa de Portugalete, en una litografía del siglo XIX de Pedro Pérez de Castro</figcaption>
+        </figure>
+
         <p>
           Pucheta es el nombre de un barrio de ahí al lado, y también el de las mujeres de la familia. <a class="nombre" href="#pc-256" id="h-256" data-f="256">Vizente de los Campos</a>, el padre de José, se casó con <a class="nombre" href="#pc-257" id="h-257" data-f="257">Juliana de Pucheta</a>, y era hijo de <a class="nombre" href="#pc-512" id="h-512" data-f="512">otro Vicente</a> y de <a class="nombre" href="#pc-513" id="h-513" data-f="513">María de Pucheta</a>. Un hermano suyo, Juan, se casó con otra Pucheta Avellaneda, casi seguro hermana de Juliana. El abuelo Vicente es probablemente el que bautizaron en Las Carreras el 13 de junio de <span class="anio">1654</span>, hijo de <a class="nombre" href="#pc-1024" id="h-1024" data-f="1024">Juan de los Campos</a> y <a class="nombre" href="#pc-1025" id="h-1025" data-f="1025">Francisca de Revilla</a>. El apellido ya estaba en los libros de esa parroquia en <span class="anio">1581</span>, cuando una Damiana Campos bautizó a un hijo. De dónde venía antes no se sabe. Era tierra de hierro: los montes de Triano, que se explotaban desde la época romana, empiezan ahí mismo.
         </p>
@@ -1693,10 +2039,10 @@ document.addEventListener('DOMContentLoaded', function(){
           El padre de Clara, en cambio, no venía de Vizcaya. Cuando se casó en la Matriz de Montevideo, el 14 de septiembre de <span class="anio">1769</span>, el cura lo anotó como Juan Crisóstomo Echeverría, viudo de una María Antonia Ojeda que había muerto en Buenos Aires e hijo de Juan Echevarría y Antonia Gutiérrez, porteños. La novia, Teresa Muñoz, era hija de Cristóbal Muñoz y Catalina Rodríguez, correntinos. En las actas de Las Piedras él es siempre Juan Chavarría, a veces con el "Don" delante. Teresa lo sobrevivió muchos años: murió en Las Piedras en <span class="anio">1840</span>.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-2" data-tramo="p1">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Séptima generación · La tierra
-        </div>
+          Séptima generación&nbsp;· La tierra
+        </h3>
 
         <p>
           Con Miguel y Clara la familia tiene por fin un campo. Los linderos quedaron escritos:
@@ -1709,10 +2055,10 @@ document.addEventListener('DOMContentLoaded', function(){
           Portugal. Miguel tenía cincuenta y seis años la primera vez.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-3" data-tramo="p1">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Sexta generación · Dos hermanos
-        </div>
+          Sexta generación&nbsp;· Dos hermanos
+        </h3>
 
         <p>
           De los hijos de Miguel y Clara, dos aparecen en los papeles: <a class="nombre" href="#pc-32" id="h-c6" data-f="c6">Pedro</a> y <a class="nombre" href="#pc-32" data-f="32">Felipe Pascual</a>. Pedro fue alcalde
@@ -1730,6 +2076,11 @@ document.addEventListener('DOMContentLoaded', function(){
           el ejército de Juan Antonio Lavalleja, poco después de que los Treinta y Tres desembarcaran
           en la playa de la Agraciada para levantar la Banda Oriental contra el Brasil. De
           vuelta en Trinidad lo eligieron juez de paz por voto popular, y en julio de <span class="anio">1830</span> le tocó tomarles juramento a los vecinos cuando se juró la primera Constitución.</p>
+
+        <figure class="lamina plena">
+          <img src="img/juramento-treinta-y-tres-blanes.webp" width="1920" height="1025" loading="lazy" decoding="async" alt="Óleo: un grupo de hombres armados alza los brazos alrededor de una bandera tricolor en la playa">
+          <figcaption>El juramento de los Treinta y Tres, como lo pintó Juan Manuel Blanes entre 1875 y 1878. Museo Nacional de Artes Visuales</figcaption>
+        </figure>
 
         <p>
           En Montevideo se juró el domingo 18, y <em>El Universal</em> celebraba que el buen tiempo dejara seguir las fiestas. En Trinidad ese día hubo mal tiempo y no se pudo. Se hizo enseguida, en la misma semana, y el 22 los vecinos firmaron un acta que lo cuenta: habían adornado la plaza y las puertas de la iglesia; hubo misa con descargas de fusilería, y después, en una mesa puesta bajo unos arcos en el centro de la plaza, se leyó la Constitución en voz alta y la juraron todos. Siguieron un banquete, dos noches de baile y luminarias, y juegos de sortija. "¡Tal es el efecto de las virtudes republicanas!", dice el acta. La firman diecinueve vecinos, y el primero es el juez.
@@ -1848,7 +2199,7 @@ document.addEventListener('DOMContentLoaded', function(){
           nueve hijos.
         </p>
 
-        <p id="esc-minuan">
+        <p id="esc-minuan" data-tit="La guerra y la paz minuana">
           Los abuelos de Gertrudis se conocen por Apolant. <a class="nombre" href="#pc-268" data-f="268">Domingo Martínez</a>, portugués, era soldado en la Colonia del Sacramento y desertó. En <span class="anio">1729</span> se casó en Montevideo con <a class="nombre" href="#pc-269" data-f="269">Feliciana de la Sierra</a>, recién llegada de Tenerife con sus padres. En septiembre de <span class="anio">1730</span> mató a un minuán que, con otros dos, le había robado un caballo. Los minuanes atacaron las estancias, y Apolant lo señala como causante indirecto de esa guerra. El gobernador Zabala escribió que merecía "el mayor castigo", pero Martínez ya había vuelto a refugiarse en la Colonia. Los otros abuelos, <a class="nombre" href="#pc-270" data-f="270">Antonio Cuello</a> y <a class="nombre" href="#pc-271" data-f="271">María del Rosario Castellano</a>, se casaron ese mismo <span class="anio">1729</span> y también se fueron. Ella volvió viuda, después de <span class="anio">1762</span>, y murió en Montevideo en <span class="anio">1780</span>.
         </p>
 
@@ -1868,10 +2219,10 @@ document.addEventListener('DOMContentLoaded', function(){
           publicó una biografía de homenaje.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-4" data-tramo="p1">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Quinta generación · Los nueve
-        </div>
+          Quinta generación&nbsp;· Los nueve
+        </h3>
 
         <p>
           Los hijos de Felipe Pascual y Margarita que aparecen con nombre en las actas son nueve: siete
@@ -2078,10 +2429,10 @@ document.addEventListener('DOMContentLoaded', function(){
           esa pensión se cuenta al final.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-5" data-tramo="p1">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Cuarta generación · Delmiro, Luisa y los Soma
-        </div>
+          Cuarta generación&nbsp;· Delmiro, Luisa y los Soma
+        </h3>
 
         <p>
           El que volvió al campo fue un nieto de Felipe Pascual. <a class="nombre" href="#pc-8" id="h-8" data-f="8">Delmiro Conrado
@@ -2150,10 +2501,10 @@ document.addEventListener('DOMContentLoaded', function(){
           Clara Chavarría.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-6" data-tramo="p1">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Tercera generación · El abuelo paterno
-        </div>
+          Tercera generación&nbsp;· El abuelo paterno
+        </h3>
 
         <p>
           <a class="nombre" href="#pc-4" id="h-4" data-f="4">Eloy de los Campos Somma</a> nació el <span class="anio">9 de enero
@@ -2269,6 +2620,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN II ================= -->
   <section class="padron" aria-labelledby="p2">
     <div class="padron-cartela">
+      <figure class="ap-foto"><img src="img/arroyo-fraile-muerto-2014.webp" width="1920" height="1440" loading="lazy" decoding="async" alt="El arroyo Fraile Muerto al atardecer, con los árboles reflejados en el agua"><figcaption>El arroyo Fraile Muerto en 2014. Foto de Julianaestavillo, Wikimedia Commons, CC BY-SA 3.0</figcaption></figure>
       <div class="padron-num">II</div>
       <div class="padron-tit">
         <h2 id="p2">Acosta y Britos</h2>
@@ -2284,10 +2636,10 @@ document.addEventListener('DOMContentLoaded', function(){
           pareja brasilera porque un hombre se acordaba de los nombres.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-7" data-tramo="p2">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Sexta y quinta generación · A los dos lados del Tacuarí
-        </div>
+          Sexta y quinta generación&nbsp;· A los dos lados del Tacuarí
+        </h3>
 
         <p>
           <a class="nombre" href="#pc-44" id="h-44" data-f="44">Félix Brito</a> era paraguayo y vivía en Treinta y Tres, jornalero,
@@ -2305,6 +2657,11 @@ document.addEventListener('DOMContentLoaded', function(){
           Un hijo de Félix, <a class="nombre" href="#pc-22" id="h-22" data-f="22">Tomás Britos</a>, se casó el 28 de agosto de <span class="anio">1896</span>, en El Campamento, en la décima sección de Cerro Largo, con una hija de Antonio y Antonia, <a class="nombre" href="#pc-23" id="h-23" data-f="23">Rufina Duarte</a>. Ella había nacido en esa misma sección el 6 de noviembre de <span class="anio">1877</span>. Los dos firmaron el acta. En <span class="anio">1914</span>, cuando a Tomás y Rufina les nació un hijo que también se llamó Antonio, el acta todavía encontró vivos a dos de los abuelos: Félix, paraguayo, viudo, de sesenta y siete años, que vivía en Tacuarembó, y Antonia González, de setenta. Antonio Duarte ya había muerto. Casi seguro es el carpintero de ese nombre, casado con una Antonia González brasilera, que murió el 16 de julio de <span class="anio">1913</span> en la Cuchilla de las Flores, cerca de Melo. Los vecinos que fueron a anotarlo sabían poco de él: lo dieron por oriental, de setenta y seis años, e hijo de un Jerónimo Duarte. Otro hijo de Antonio y Antonia, Manuel, criador de veinte años, murió en Guazunambí en agosto de <span class="anio">1885</span>, fulminado por un rayo.
         </p>
 
+        <figure class="lamina">
+          <img src="img/villa-artigas-cerro-largo-1907.webp" width="2000" height="1111" loading="lazy" decoding="async" alt="Una calle ancha de tierra con árboles y casas bajas">
+          <figcaption>La villa de Artigas, hoy Río Branco, en la frontera de Cerro Largo con Brasil, en 1907. <em>Panorama Nacional</em></figcaption>
+        </figure>
+
         <p>
           Antonio y Antonia habían venido del sur del Brasil: su hija Joaquina, al casarse en <span class="anio">1894</span>, dijo haber nacido en <span class="anio">1864</span> en San Juan Bautista de Camacuán, que es Camaquã, en Río Grande; otro hijo, Bernabé, jornalero, muerto en Melo en enero de <span class="anio">1923</span>, figura también "nacido en Camacuá", y la defunción de Paulina en Melo en <span class="anio">1917</span> anota a su padre como "Antonio J. Duarte, brasilero". En esa parroquia de Camaquã, a fines de septiembre de <span class="anio">1857</span>, se había casado un Antonio José Duarte con una Antonia Gonçalves Magalhães, los dos de ahí<a class="ast" id="ra-camaqua" href="#nota-camaqua" aria-label="Nota: Antonio Duarte y Antonia González en Camaquã">*</a>. Él era hijo de Jerónimo José Duarte y Pedra Maria; ella, de Manoel Gonçalves Magalhães y Joaquina Rodrigues Tavares, y a la hija bautizada el 1 de enero de <span class="anio">1865</span> (nacida en abril de <span class="anio">1864</span>) le tocó el nombre de esa abuela. En la misma página del libro se casa una hermana de Antonio, Joaquina Maria. Al año siguiente bautizaron a un hijo, Ezequiel, con los abuelos Duarte de padrinos, y el vicario anotó de dónde venía cada uno: los Duarte, de España; Manoel, de Triunfo, río Yacuí arriba; Joaquina, de Camaquã.
         </p>
@@ -2316,6 +2673,11 @@ document.addEventListener('DOMContentLoaded', function(){
         <p>
           Los abuelos de Antonia eran gente del sur del Brasil: por Manoel, Luiz Gonçalves de Magalhães y Genoveva Maria de Jesus, de Triunfo; por Joaquina, Antônio José Tavares, de Santa Catarina, y Dâmasa Angela da Fonseca, de Patrulha. Una generación más atrás reaparecen las islas. En <span class="anio">1803</span>, al bautizar a otro hijo, Antônio José y Dâmasa dieron por padres a otro Antônio José Tavares y a Maria Francisca Rosa, los dos de Pico, en las Azores; a Ângelo da Fonseca, de la ciudad de Río de Janeiro, y a Rosa Maria da Encarnação, también de Pico.
         </p>
+
+        <figure class="lamina">
+          <img src="img/iglesia-triunfo-2022.webp" width="1920" height="1440" loading="lazy" decoding="async" alt="La iglesia de Triunfo, blanca y celeste, con dos torres">
+          <figcaption>La iglesia matriz de Triunfo, en Río Grande del Sur, en 2022. Foto de Silfeb, Wikimedia Commons, CC BY-SA 4.0</figcaption>
+        </figure>
 
         <p>
           Los padres de Luiz eran Bartolomeu Gonçalves de Magalhães y Francisca Teresa de Jesus. Él había nacido en Chaves, en el norte de Portugal, hijo de Bartolomeu Gonçalves, de Lisboa, y de Maria Magalhães. En <span class="anio">1745</span> ya tenían hijos en la zona del río Caí, donde él levantó una estancia, y murió en Triunfo en mayo de <span class="anio">1769</span>, con los diez hijos solteros. Ella era de Mogi das Cruzes, en São Paulo, hija de otro lisboeta, Luiz Paranhos Martins, y de Maria das Neves<a class="ast" id="ra-magalhaes" href="#nota-magalhaes" aria-label="Nota: los Magalhães de Triunfo">*</a>.
@@ -2336,10 +2698,10 @@ document.addEventListener('DOMContentLoaded', function(){
           nombres, las edades y las nacionalidades de los cuatro abuelos de la criatura. De esa memoria sale buena parte de lo que este árbol sabe del Paraguay y del Brasil. Percilia es la primera que se conoce de por lo menos once hijos que Tomás y Rufina tuvieron en veintiséis años, mientras la familia se movía entre Tacuarí, Arbolito y Fraile Muerto.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-8" data-tramo="p2">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Quinta generación · Los Acosta, de un lado a otro
-        </div>
+          Quinta generación&nbsp;· Los Acosta, de un lado a otro
+        </h3>
 
         <p>
           Percilia se juntaría más adelante con <a class="nombre" href="#pc-10" data-f="10">Lidoro Acosta</a>, y de esa
@@ -2358,16 +2720,26 @@ document.addEventListener('DOMContentLoaded', function(){
           <a class="nombre" href="#pc-42" id="h-42" data-f="42">Simón Jiménez</a> y de <a class="nombre" href="#pc-43" id="h-43" data-f="43">Josefa Beurje</a>.
         </p>
 
+        <figure class="lamina">
+          <img src="img/carretas-acampando-1904.webp" width="1830" height="1422" loading="lazy" decoding="async" alt="Carretas de techo curvo y bueyes detenidos en el campo">
+          <figcaption>Carretas de bueyes acampando, en 1904. Foto de Jesús Cubela, Museo Histórico Cabildo</figcaption>
+        </figure>
+
         <p>
           En <span class="anio">1894</span> estaban otra vez en Florida, en el paraje Pescado, donde
           Petrona dio a luz a Mauricio, que vivió siete días. Justiniano, que en <span class="anio">1885</span> se anotaba de
           agricultor, ahora se anotaba de criador, y Leonarda, su madre, ya había muerto. En <span class="anio">1897</span> tuvieron otra hija en Durazno, y más tarde siguieron a Lidoro hacia Cerro Largo: las actas de sus nietos los muestran viviendo en Fraile Muerto en <span class="anio">1914</span> y en Melo en <span class="anio">1916</span>, él como jornalero y ella en las labores de la casa. Justiniano murió en Melo el 15 de febrero de <span class="anio">1929</span>, en la calle Oribe, a los ochenta años, todavía casado y de una hemorragia cerebral. En menos de medio siglo la familia dejó rastro escrito en cinco departamentos.
         </p>
 
-        <div class="mojon">
+        <figure class="lamina">
+          <img src="img/iglesia-pilar-melo-2013.webp" width="1920" height="1771" loading="lazy" decoding="async" alt="Frente amarillo de la iglesia de Melo">
+          <figcaption>La iglesia de Nuestra Señora del Pilar, en Melo, en 2013. Foto de Alejandro Gil Álvarez, Wikimedia Commons, CC BY-SA 3.0</figcaption>
+        </figure>
+
+        <h3 class="mojon" id="tramo-9" data-tramo="p2">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Cuarta generación · Lidoro y Percilia
-        </div>
+          Cuarta generación&nbsp;· Lidoro y Percilia
+        </h3>
 
         <p>
           <a class="nombre" href="#pc-10" id="h-10" data-f="10">Lidoro Acosta</a> nació el 28 de febrero de <span
@@ -2382,6 +2754,11 @@ document.addEventListener('DOMContentLoaded', function(){
         <figure class="acta">
           <blockquote>Manifestaron los comparecientes no saber firmar, por lo que lo hicieron a su ruego Don Joaquín del Santo.</blockquote>
           <figcaption>Acta de matrimonio n.º 115, Fraile Muerto, 1911</figcaption>
+        </figure>
+
+        <figure class="lamina">
+          <img src="img/puente-fraile-muerto-2014.webp" width="1920" height="1280" loading="lazy" decoding="async" alt="El puente de Fraile Muerto visto desde arriba">
+          <figcaption>El puente de Fraile Muerto en 2014. Foto de Julianaestavillo, Wikimedia Commons, CC BY-SA 3.0</figcaption>
         </figure>
 
         <p>
@@ -2423,10 +2800,10 @@ document.addEventListener('DOMContentLoaded', function(){
           Lidoro murió en Fraile Muerto el 1 de agosto de <span class="anio">1944</span>, a los cincuenta y nueve años, de una broncopulmonía. Para entonces sus padres ya habían muerto, y donde iban los abuelos el acta anota que "abuelos paternos y maternos se ignoran". Cincuenta y nueve años antes, en la muerte de su hermanito, el escribiente había alcanzado a anotar a los cuatro. Son las mismas dos palabras, "se ignoran", que en <span class="anio">1908</span> un escribiente había puesto en el acta de Sandalio de los Campos, en el lugar de los abuelos maternos. El acta lo da, además, "casado con Margarita Menchaca": para la ley, Lidoro murió casado con la muchacha de 1911. La muerte la declaró Delfín Santana, el hombre con quien Percilia iba a casarse por ley ocho años después.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-10" data-tramo="p2">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Tercera generación · La abuela paterna
-        </div>
+          Tercera generación&nbsp;· La abuela paterna
+        </h3>
 
         <p>
           <a class="nombre" href="#pc-5" id="h-5" data-f="5">Reina Verderina Acosta Britos</a> nació el <span class="anio">6 de
@@ -2455,6 +2832,11 @@ document.addEventListener('DOMContentLoaded', function(){
           Por el pueblo pasaba el ferrocarril de Montevideo a Melo. A los veinticuatro Reina se fue
           del campo a Montevideo y se casó con Eloy. Fue ama de casa y se dedicó a sus dos hijos, Walter y Mario, el padre de Pablo. En el barrio era la que daba las inyecciones.
         </p>
+
+        <figure class="lamina plena">
+          <img src="img/estacion-central-1900.webp" width="2000" height="1409" loading="lazy" decoding="async" alt="Interior de la estación: trenes en los andenes bajo un gran techo de hierro y vidrio">
+          <figcaption>La Estación Central de Montevideo hacia 1900. Centro de Fotografía de Montevideo, 03428FMHGE</figcaption>
+        </figure>
 
         <div class="hermanos">
           <h3>Reina y sus hermanos</h3>
@@ -2511,6 +2893,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN III ================= -->
   <section class="padron" aria-labelledby="p3">
     <div class="padron-cartela">
+      <figure class="ap-foto"><img src="img/montevideo-azoteas-1865.webp" width="1529" height="855" loading="lazy" decoding="async" alt="Azoteas de Montevideo, con el puerto lleno de barcos y el Cerro al fondo"><figcaption>Montevideo desde las azoteas, con el puerto y el Cerro, en 1865. Autor desconocido</figcaption></figure>
       <div class="padron-num">III</div>
       <div class="padron-tit">
         <h2 id="p3">Nin y Sacarello</h2>
@@ -2526,10 +2909,10 @@ document.addEventListener('DOMContentLoaded', function(){
           misma casa de la Aguada, y en dos generaciones la familia pasa de tomar al dictado los discursos del Senado a operar en un quirófano.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-11" data-tramo="p3">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Séptima generación · Los catalanes del Vendrell
-        </div>
+          Séptima generación&nbsp;· Los catalanes del Vendrell
+        </h3>
 
         <p>
           El apellido Nin es catalán, y esta rama viene de El Vendrell, en el Baix Penedès, provincia
@@ -2552,7 +2935,7 @@ document.addEventListener('DOMContentLoaded', function(){
           Congreso Cisplatino. Era el mismo congreso para el que ese año, en San José, Pedro de los Campos, el hermano de Felipe Pascual, había ayudado a elegir representante.
         </p>
 
-        <p id="esc-colonia">
+        <p id="esc-colonia" data-tit="La explosión de la iglesia">
           José Alagón murió dos años después, en una desgracia que los vecinos venían avisando. Las tropas portuguesas guardaban la pólvora en la única iglesia de Colonia, y el pueblo había pedido que la sacaran de ahí. El 14 de diciembre de <span class="anio">1823</span> por la mañana, en plena tormenta, un rayo cayó en el depósito y voló el templo. Los electores que habían ido a votar diputado se salvaron por ocho minutos, según escribió dos días después uno de los que estaban, Julián de Gregorio Espinosa, a Fructuoso Rivera. La partida de entierro de ese mismo día, firmada por fray Joaquín José de Landa en el libro parroquial de Colonia, da la prueba completa: enterraron juntos a seis víctimas de la ruina de la Iglesia Matriz, y el primero de la lista es "Don José Alagón, natural de esta Ciudad, casado con Doña Francisca Crosa".
         </p>
 
@@ -2566,13 +2949,25 @@ document.addEventListener('DOMContentLoaded', function(){
           mudándose a la capital. Antes de irse, en agosto de <span class="anio">1831</span>, Esteban Nin firmó en la Junta Económico-Administrativa de Colonia junto a Pedro Calatayud, de otra rama de este mismo libro, una nota para enviar una alumna al Colegio Oriental de Niñas. Ya en Montevideo integró la Asamblea de Notables durante la Defensa, hasta que en <span class="anio">1848</span> lo separaron por faltar sin aviso a cuatro sesiones seguidas, según registró <em>Comercio del Plata</em>.
         </p>
 
+        <figure class="lamina">
+          <img src="img/fortaleza-santa-teresa-1907.webp" width="2000" height="1157" loading="lazy" decoding="async" alt="Muralla de piedra de la fortaleza de Santa Teresa, con una garita en la esquina y plantas entre las piedras">
+          <figcaption>La fortaleza de Santa Teresa en 1907. <em>Panorama Nacional</em></figcaption>
+        </figure>
+
         <p>
           Los bautismos de dos hermanos de Juana, uno en Las Piedras en <span class="anio">1795</span> y otro en Colonia en <span class="anio">1804</span>, nombran a sus cuatro abuelos, y los dos abuelos varones habían sido soldados del rey. El paterno era <a class="nombre" href="#pc-388" data-f="388">Fulgencio Alagón</a>, un valenciano llegado al Río de la Plata en <span class="anio">1736</span>. Peleó contra los portugueses, hizo las dos campañas de Misiones y el sitio de Colonia de <span class="anio">1763</span>, y murió en Colonia en <span class="anio">1780</span>, capitán de dragones retirado; su mujer, <a class="nombre" href="#pc-389" data-f="389">Isabel Casero</a>, era porteña, de una familia que ya estaba en Buenos Aires antes de <span class="anio">1649</span>. Según Apolant, una prima hermana de ella fue la abuela materna de Manuel Belgrano. En abril de <span class="anio">1763</span> mandaba la fortaleza de Santa Teresa cuando llegaron las familias isleñas que Cevallos sacaba de Río Grande, y le escribió al general que ninguna quería volver atrás. Esas familias fundaron San Carlos, el pueblo donde medio siglo después bautizarían a sus hijos los Silveira del padrón IV. Doce años más tarde, en abril de <span class="anio">1775</span>, uno de sus hijos, Antonio Alagón, murió atacado por dos jaguares en el Potrerillo de Santa Teresa; el comandante del fuerte le escribió el parte oficial al gobernador Vértiz.
         </p>
 
-        <p id="esc-penarol">
+        <p id="esc-penarol" data-tit="Por qué Peñarol se llama Peñarol">
           El materno era <a class="nombre" href="#pc-390" data-f="390">Juan Bautista Crosa</a>, hijo de un abogado de Pinerolo, en el Piamonte. Llegó en <span class="anio">1765</span> como pífano del regimiento de Mallorca, con su mujer, Francisca Pérez Bracamán, y en <span class="anio">1775</span> compró una chacra sobre el Miguelete. Tres años antes, en el Padrón Aldecoa de <span class="anio">1772</span>, ya licenciado como pulpero, vivía en una casa que pertenecía a otro antepasado de este mismo libro, el ingeniero Francisco Rodríguez Cardoso; en <span class="anio">1774</span> tramitó en Pinerolo una limpieza de sangre en italiano donde consta que había salido de su ciudad en <span class="anio">1751</span>. En Montevideo lo llamaban por su ciudad, Piñerol, y el apodo terminó en Peñarol: fue el apellido de sus hijos y es el nombre del barrio. Murió allí en <span class="anio">1790</span>, y Apolant todavía vio su lápida entre las ruinas de la capilla de Nuestra Señora de las Angustias. Lo que Apolant no supo es que tuvo una hija Francisca: la dejan escrita los bautismos de sus nietos Alagón.
         </p>
+
+        <figure class="lamina">
+          <img src="img/talleres-penarol-2011.webp" width="1920" height="1440" loading="lazy" decoding="async" alt="Galpones de ladrillo de los talleres ferroviarios de Peñarol">
+          <figcaption>Los talleres del ferrocarril en el barrio Peñarol, en 2011. Foto de Martin Guarino, Wikimedia Commons, CC BY-SA 3.0</figcaption>
+        </figure>
+
+        
 
         <p>
           Esteban es el antepasado directo, pero del que más se contó en la familia fue un hermano.
@@ -2600,10 +2995,10 @@ document.addEventListener('DOMContentLoaded', function(){
           Paraguay de López, y su nombre figura entre los muertos en las cárceles del Mariscal.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-12" data-tramo="p3">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Sexta generación · El contador de la Aduana
-        </div>
+          Sexta generación&nbsp;· El contador de la Aduana
+        </h3>
 
         <p>
           De acá en adelante vienen <strong>tres Federico Nin seguidos</strong>, padre, hijo y
@@ -2650,10 +3045,10 @@ document.addEventListener('DOMContentLoaded', function(){
          Otro hijo de Esteban y Juana, casi seguro, fue Esteban Nin y Alagón, tío de Alberto: el 25 de mayo de <span class="anio">1866</span> se recibió de bachiller en ciencias y letras en la Universidad, y dos años después se presentó al concurso para la cátedra de inglés.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-13" data-tramo="p3">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Séptima generación · Un coronel en Paysandú
-        </div>
+          Séptima generación&nbsp;· Un coronel en Paysandú
+        </h3>
 
         <p>
           Los Aberastury vienen del otro lado del río.
@@ -2687,6 +3082,11 @@ document.addEventListener('DOMContentLoaded', function(){
           Los paraguayos no llegaron a tiempo.
         </p>
 
+        <figure class="lamina plena">
+          <img src="img/toma-paysandu-1865.webp" width="1881" height="1268" loading="lazy" decoding="async" alt="Grabado: soldados avanzan entre el humo hacia la iglesia de Paysandú, de dos torres">
+          <figcaption>La toma de Paysandú, en un grabado francés de marzo de 1865</figcaption>
+        </figure>
+
         <figure class="lamina">
           <img src="img/iglesia-paysandu-1865.webp" width="1800" height="1226" loading="lazy" decoding="async" alt="Fotografía de una iglesia en ruinas, con la cúpula en pie y un frente derrumbado">
           <figcaption>La iglesia de Paysandú después del sitio. Fotografía de 1865, autor desconocido</figcaption>
@@ -2701,10 +3101,15 @@ document.addEventListener('DOMContentLoaded', function(){
           class="anio">1878</span>, en la misma Paysandú<a class="ast" id="ra-11" href="#nota-3-3" aria-label="Nota: Juana González, Paysandú, agosto de 1878">*</a>.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-14" data-tramo="p3">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Séptima generación · Los genoveses de la goleta
-        </div>
+          Séptima generación&nbsp;· Los genoveses de la goleta
+        </h3>
+
+        <figure class="lamina">
+          <img src="img/puerto-genova-noack.webp" width="1568" height="1125" loading="lazy" decoding="async" alt="El puerto de Génova con barcos a vela y rocas en primer plano">
+          <figcaption>El puerto de Génova a fines del siglo XIX. Foto de Alfred Noack</figcaption>
+        </figure>
 
         <p>
           Los Sacarello llegaban por esos mismos años y de más lejos. En Montevideo había una
@@ -2735,10 +3140,10 @@ document.addEventListener('DOMContentLoaded', function(){
           Bartolomé, el hijo de Juan Bautista.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-15" data-tramo="p3">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Sexta generación · Bartolo y Eugenia
-        </div>
+          Sexta generación&nbsp;· Bartolo y Eugenia
+        </h3>
 
         <figure class="retrato" data-de="52">
           <img decoding="async" loading="lazy" src="img/bartolome-sacarello.webp" width="350" height="350" alt="Retrato de Bartolomé Sacarello: hombre calvo, de barba canosa y saco oscuro">
@@ -2849,10 +3254,10 @@ document.addEventListener('DOMContentLoaded', function(){
           años antes, en el mismo cuerpo, dos hermanas de los Campos habían pedido lo mismo por los servicios de su padre. Así aparecen en los papeles públicos varias mujeres de esta familia: Isabel Falcón, Margarita y Gertrudis de los Campos, Aurelia y María Sacarelo. Todas le pedían al Estado, en nombre de un hombre muerto, con qué vivir.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-16" data-tramo="p3">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Séptima y sexta generación · Los Castellanos
-        </div>
+          Séptima y sexta generación&nbsp;· Los Castellanos
+        </h3>
 
         <p>
           Julia Castellanos se iba a casar con Juan Elías, el hijo de Bartolo, y traía un origen
@@ -2873,6 +3278,11 @@ document.addEventListener('DOMContentLoaded', function(){
           Constituyente de <span class="anio">1824</span>-28. Sus diferencias con Rosas lo llevaron
           al exilio en Montevideo, donde integró el Superior Tribunal de Justicia y murió en <span class="anio">1839</span>.
         </p>
+
+        <figure class="lamina">
+          <img src="img/salta-besnes-1851.webp" width="1920" height="1351" loading="lazy" decoding="async" alt="Acuarela de la ciudad de Salta, con los cerros detrás">
+          <figcaption>Salta en 1851. Acuarela de Juan Manuel Besnes e Irigoyen</figcaption>
+        </figure>
 
         <figure class="lamina">
           <img src="img/entrada-orientales-1815-hequet.webp" width="1800" height="1127" loading="lazy" decoding="async" alt="Pintura de jinetes con lanzas que llegan al portón de la muralla de Montevideo, con gente que mira desde el muro y una mujer con un chico de la mano">
@@ -2922,10 +3332,10 @@ document.addEventListener('DOMContentLoaded', function(){
           abanico cerrado en las manos. Dónde está hoy el cuadro no consta.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-17" data-tramo="p3">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Quinta generación · Juan Elías y Julia
-        </div>
+          Quinta generación&nbsp;· Juan Elías y Julia
+        </h3>
 
         <p>
           <a class="nombre" href="#pc-26" id="h-26" data-f="26">Juan Elías Sacarello Aberastury</a> era hijo de Bartolo y Eugenia,
@@ -2953,10 +3363,10 @@ document.addEventListener('DOMContentLoaded', function(){
           en la comisión de beneficencia "Para Nuestros Pobres", la misma en que estaba Julia Castellanos de Sacarello, la madre de Eloísa. Julia Castellanos murió en Montevideo el 30 de mayo de <span class="anio">1943</span>.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-18" data-tramo="p3">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Quinta generación · El secretario del Senado
-        </div>
+          Quinta generación&nbsp;· El secretario del Senado
+        </h3>
 
         <p>
           Los Nin habían quedado en el contador de la Aduana. Su hijo, <a class="nombre" href="#pc-24" id="h-24" data-f="24">Federico Nin Aguilar</a>, nació el 24 de octubre
@@ -2983,16 +3393,19 @@ document.addEventListener('DOMContentLoaded', function(){
           sitiadores.
         </p>
 
-        <p id="esc-carbajo">
+        <p id="esc-carbajo" data-tit="El corsario y el ingeniero">
           El padre de Josefa, <a class="nombre" href="#pc-410" data-f="410">Juan Antonio Carbajo</a>, había entrado a la Marina a los dieciséis años, hizo cinco campañas en corso contra argelinos y llegó al Río de la Plata en <span class="anio">1762</span> en la fragata <em>La Victoria</em>. Combatió en Colonia, sirvió en Santa Teresa y estuvo destinado en las Islas Malvinas hasta <span class="anio">1773</span>. En <span class="anio">1784</span> se retiró a Montevideo por "asma incurable" y vivió en una casa de dos plantas, calle por medio con la de José Manuel Pérez Castellano, que les había donado su suegro. Ese suegro, Francisco Rodríguez Cardoso, llegado en <span class="anio">1740</span> como delineador pago de su tío Diego, ocupó el solar de la actual esquina de 25 de Mayo y Juan Carlos Gómez, donde hoy está el Palacio Gómez, y en <span class="anio">1757</span> aconsejó el traslado definitivo de Maldonado. En <span class="anio">1771</span> sus superiores lo sacaron de las fortificaciones por considerarlo "limitadísimo de talentos", pero tenía diez mil vacunos en su estancia del arroyo de la Virgen; murió de golpe en Buenos Aires en <span class="anio">1774</span> dejando una testamentaría de cuatrocientas ochenta y seis fojas y una hija natural a la que el virrey Vértiz ordenó pagar mil quinientos pesos sin réplica. Lo cuenta Apolant.
         </p>
 
+        <div class="acercar-doc">
         <figure class="lamina">
-          <img src="img/plano-colonia-1762.webp" width="1800" height="1358" loading="lazy" decoding="async" alt="Plano manuscrito de la costa de Colonia: la ciudad amurallada sobre la península, las islas, los bancos de arena y las profundidades anotadas en brazas">
+          <span class="acercar-doc-marco"><span class="acercar-doc-lienzo"><img src="img/plano-colonia-1762.webp" width="1800" height="1358" loading="lazy" decoding="async" alt="Plano manuscrito de la costa de Colonia: la ciudad amurallada sobre la península, las islas, los bancos de arena y las profundidades anotadas en brazas"><svg viewBox="0 0 1800 1358" aria-hidden="true"><path pathLength="1" d="M 354 138 C 430 135 520 140 600 136"/></svg></span></span>
+          <div class="acercar-doc-pasos"><button type="button" aria-current="step">Colonia del Sacramento y sus islas en 1762, el año en que Carbajo estuvo en el sitio.</button><button type="button">La ciudad amurallada sobre la península</button><button type="button">La leyenda nombra a la fragata <em>Vitoria</em>, casi seguro la misma en que él había llegado.</button><p>Plano manuscrito, Biblioteca Nacional de Francia</p></div>
           <figcaption>Colonia del Sacramento y sus islas en 1762, el año en que Carbajo estuvo en el sitio. La leyenda nombra a la fragata <em>Vitoria</em>, casi seguro la misma en que él había llegado. Plano manuscrito, Biblioteca Nacional de Francia</figcaption>
         </figure>
+        </div>
 
-        <p id="esc-santo">
+        <p id="esc-santo" data-tit="La hermana de un santo">
           La mujer del ingeniero, <a class="nombre" href="#pc-823" data-f="823">Juana María de Rivas</a>, era porteña, y por ella se llega más lejos que por cualquier otro lado: hasta la hermana de un santo. Roque González de Santa Cruz era jesuita. Nació en Asunción, fundó reducciones entre los guaraníes y lo mataron en Caaró, hoy Brasil, en noviembre de <span class="anio">1628</span>. Lo canonizaron en <span class="anio">1988</span>, en su propia ciudad. El padre, <a class="nombre" href="#pc-105470" data-f="105470">Bartolomé González de Villaverde</a>, de León, había venido con las expediciones de Mendoza y de Cabeza de Vaca; es el antepasado más lejano de este libro, dieciséis generaciones antes que Pablo. De Roque no viene nadie. Los Nin vienen de <a class="nombre" href="#pc-52735" data-f="52735">Mariana</a>, su hermana<a class="ast" id="ra-31" href="#nota-3-15" aria-label="Nota: Mariana, la hermana del santo">*</a>. Estudios posteriores, como los de Rafael Carbonell de Masy, confirman ese parentesco y señalan además que la madre de ambos, María de Santa Cruz, habría tenido ascendencia indígena; Mariana otorgó testamento en Buenos Aires en <span class="anio">1623</span> y dejó la estancia del Cabezuelo.
         </p>
 
@@ -3009,11 +3422,16 @@ document.addEventListener('DOMContentLoaded', function(){
           Juana María se casó con el ingeniero en <span class="anio">1745</span>. Tuvieron a <a class="nombre" href="#pc-411" data-f="411">Francisca Xaviera Cardoso</a>, y ella a Josefa Carbajo, la mujer de Esteban Liñán. Con Josefa son nueve mujeres seguidas. El primer varón es su hijo Ramón, el abuelo materno de María Elena.
         </p>
 
+        <figure class="lamina">
+          <img src="img/exodo-hequet-1896.webp" width="1621" height="1047" loading="lazy" decoding="async" alt="Óleo: una columna larga de jinetes avanza por el campo; al costado, una familia a caballo">
+          <figcaption>El Éxodo de 1811, como lo pintó Diógenes Hequet en 1896. Museo Histórico Nacional</figcaption>
+        </figure>
+
         <p>
           Ramón se casó en <span class="anio">1838</span> con María Gregoria Calatayud, Mariquita, que venía del otro bando. Sus abuelos, Pedro Calatayud y Simona Illescas, porteños, habían salido en diciembre de <span class="anio">1811</span> con la gente de Artigas: el padrón del Éxodo los anota con cinco carruajes y diecisiete personas. En mayo de <span class="anio">1813</span>, con Montevideo otra vez sitiado, bautizaron a una hija en las Tres Cruces, en el campamento frente a la ciudad. El cura anotó que el abuelo paterno, Miguel Francisco Calatayud, había nacido en Atzeneta, en el reino de Valencia, y que la madrina, por poder, era Teresa Cruz, la que después se casaría con su hijo Esteban. Así, con cinco meses de diferencia, un bisabuelo de María Elena murió defendiendo la ciudad y un tatarabuelo bautizaba a una hija en el campamento de enfrente. Lo cuentan Apolant y los libros parroquiales. El censo de propiedades de Colonia de <span class="anio">1825</span> anota además a un Pedro Calatayud de veinticinco años, soltero, con estancia al lado de la de su padre, otro Pedro. Si es el del Éxodo, el hijo sería un hermano menor de Esteban.
         </p>
 
-        <p id="esc-vielma">
+        <p id="esc-vielma" data-tit="El testamento trucho">
           Por el lado de Teresa Cruz la familia deja dos pleitos de época que rescató Apolant. Su abuelo, <a class="nombre" href="#pc-828" data-f="828">Juan de la Cruz</a>, había llegado con veinte años en <span class="anio">1751</span> como tripulante del navío que trajo al primer gobernador de Montevideo, José Joaquín de Viana, y se casó con la nieta de <a class="nombre" href="#pc-3319" data-f="3319">Agustina Vielma</a>. Cuando Agustina murió sin testamento en su estancia del arroyo de la Virgen en <span class="anio">1766</span>, nueve años después un arrimado llamado Matías Álvarez apareció ante la justicia con un testamento falso que lo nombraba coheredero; el juzgado se lo rechazó. Era el mismo Matías Álvarez que en julio de <span class="anio">1753</span> había pasado quince días preso en la Ciudadela junto al yerno de Agustina, <a class="nombre" href="#pc-1658" data-f="1658">Gaspar Rodríguez</a>, por no avisar a las autoridades cuando un peón apuñaló a otro en una partida de juego en su casa de Canelones.
         </p>
 
@@ -3030,10 +3448,10 @@ document.addEventListener('DOMContentLoaded', function(){
           Margarita, la madre de María Elena, vivió hasta muy vieja: en agosto de <span class="anio">1920</span>, viuda y de setenta y nueve años, con casa en la calle Andes, figura entre los pasajeros que salían para Gualeguaychú.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-19" data-tramo="p3">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Cuarta generación · El taquígrafo
-        </div>
+          Cuarta generación&nbsp;· El taquígrafo
+        </h3>
 
         <p>
           Su hijo se llamaba <a class="nombre" href="#pc-12" id="h-12" data-f="12">Federico Raúl Nin Pérez</a>, aunque los
@@ -3056,10 +3474,10 @@ document.addEventListener('DOMContentLoaded', function(){
           Palmira y Salto, cuyas marcas registraba. Murió en Montevideo el 19 de diciembre de <span class="anio">1956</span>.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-20" data-tramo="p3">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Tercera generación · El abuelo materno
-        </div>
+          Tercera generación&nbsp;· El abuelo materno
+        </h3>
 
         <p>
           El del medio de esos tres hijos es el abuelo materno de Pablo.
@@ -3188,6 +3606,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ================= PADRÓN IV ================= -->
   <section class="padron" aria-labelledby="p4">
     <div class="padron-cartela">
+      <figure class="ap-foto"><img src="img/cerro-arequita-1907.webp" width="2000" height="1070" loading="lazy" decoding="async" alt="El cerro Arequita, de cima chata y paredes de piedra, visto desde el campo"><figcaption>El cerro Arequita, al norte de Minas, en 1907. <em>Panorama Nacional</em></figcaption></figure>
       <div class="padron-num">IV</div>
       <div class="padron-tit">
         <h2 id="p4">Márquez y Fernández</h2>
@@ -3203,10 +3622,10 @@ document.addEventListener('DOMContentLoaded', function(){
           Minas.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-21" data-tramo="p4">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Séptima generación · Tres bodas en la década de 1820
-        </div>
+          Séptima generación&nbsp;· Tres bodas en la década de 1820
+        </h3>
 
         <p>
           Tres parejas se casaron en Minas y en Maldonado mientras el resto del territorio cambiaba de
@@ -3247,10 +3666,10 @@ document.addEventListener('DOMContentLoaded', function(){
           El hijo de la tercera pareja, Melchor Del Puerto, se casaría con Liberata Gómez, hija de la segunda. La madre de Liberata, Ignacia Muñiz, era hija de Teodoro Muñiz y Laureana Dutra; años después, un papel oficial nombra a Francisco Gómez "por los herederos de su finado suegro D. Teodoro Muñiz". Las dos familias ya venían enlazadas: en las dos casas se juntaban un Silveira y un Dutra, en una por el padre y en la otra por la madre. Los Dutra de Laureana también eran isleños: casi seguro sus padres son los Tomé Dutra y María Ignacia de Jesús que bautizaron a una hija en Río Grande en <span class="anio">1759</span> y a un hijo en <span class="anio">1761</span>. Él era de la isla de Pico; ella, según el primer bautismo, de Rosais, en la isla de São Jorge, que está enfrente.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-22" data-tramo="p4">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Sexta generación · Minas y Marmarajá
-        </div>
+          Sexta generación&nbsp;· Minas y Marmarajá
+        </h3>
 
         <p>
           <a class="nombre" href="#pc-56" id="h-56" data-f="56">Nicomedes Márquez</a>, el primero de cuatro Nicomedes seguidos, hijo de <a class="nombre" href="#pc-112" id="h-112" data-f="112">Ambrosio
@@ -3268,6 +3687,11 @@ document.addEventListener('DOMContentLoaded', function(){
           y Temístocles Bustamante, casi seguro parientes. Cuatro días después, según <em>El Combate</em>, encabezó allí mismo un tradicional asado con cuero junto a veteranos de la Guerra del Paraguay.
         </p>
 
+        <figure class="lamina plena">
+          <img src="img/plaza-minas-1907.webp" width="2000" height="1034" loading="lazy" decoding="async" alt="La plaza de Minas, con árboles jóvenes y las sierras al fondo">
+          <figcaption>La plaza principal de Minas en 1907. <em>Panorama Nacional</em></figcaption>
+        </figure>
+
         <p>
           Melchor tuvo once hijos con <a class="nombre" href="#pc-59" id="h-59" data-f="59">Liberata Gómez Muñiz</a>, la hija de la segunda pareja, nacida el 20 de julio de <span class="anio">1835</span> en San Carlos. Casi seguro es la "esposa de don Melchor del Puerto" que enterraron en Minas el 17 de diciembre de <span class="anio">1881</span>, según <em>La Unión</em>, que no dio su nombre. Una de las hijas, <a class="nombre" href="#pc-29" id="h-29" data-f="29">Fermina Ignacia Del Puerto Gómez</a>, nació el 7 de julio de <span
           class="anio">1862</span> y fue bautizada recién nueve meses después, en San Carlos Borromeo,
@@ -3282,10 +3706,10 @@ document.addEventListener('DOMContentLoaded', function(){
           primos.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-23" data-tramo="p4">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Quinta generación · Los huérfanos
-        </div>
+          Quinta generación&nbsp;· Los huérfanos
+        </h3>
 
         <p>
           Los dos linajes se juntaron cuando <a class="nombre" href="#pc-28" id="h-28" data-f="28">Nicomedes Márquez Olmedo</a>
@@ -3326,10 +3750,10 @@ document.addEventListener('DOMContentLoaded', function(){
           Melchor Isabelino se quedó en Campanero y fue hacendado, como el padre. En <span class="anio">1925</span> se casó en Minas con Adelina Luisa Barrios Acosta, cuatro años menor, hija de Romualdo Barrios y Martiniana Acosta, y al año siguiente tuvieron una hija. Murió en Minas, en la calle Colón, la mañana del 19 de diciembre de <span class="anio">1957</span>, a los sesenta años, de una hemorragia cerebral. Dejó dos hijos. Había sobrevivido seis años a su melliza.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-24" data-tramo="p4">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Cuarta generación · Chichí y los Cabal
-        </div>
+          Cuarta generación&nbsp;· Chichí y los Cabal
+        </h3>
 
         <p>
           Otro de los hijos de Nicomedes y Fermina, <a class="nombre" href="#pc-14" id="h-14" data-f="14">Nicomedes Bernardino Márquez</a>, nació el 20 de
@@ -3350,7 +3774,12 @@ document.addEventListener('DOMContentLoaded', function(){
           Carlos murió en el Hospital Italiano de Montevideo el 4 de septiembre de <span class="anio">1924</span>, y el permiso para enterrarlo lo dio la parroquia de Villa Colón, el mismo barrio de los Nin y de los de los Campos. Su viuda, Elena, quedó en Minas, donde murió el 15 de febrero de <span class="anio">1942</span>.
         </p>
 
-        <p id="esc-pintado">
+        <figure class="lamina">
+          <img src="img/puerta-ciudadela.webp" width="1522" height="1523" loading="lazy" decoding="async" alt="La puerta de piedra de la Ciudadela, entre edificios y palmeras">
+          <figcaption>La puerta de la Ciudadela, en Montevideo. Foto de Jbuxedas, Wikimedia Commons, CC BY 4.0</figcaption>
+        </figure>
+
+        <p id="esc-pintado" data-tit="El acta raspada y el sargento">
           Por el lado de los Fernández también se llega a los primeros pobladores de Montevideo, según Apolant. <a class="nombre" href="#pc-1934" data-f="1934">Silvestre Pérez Bravo</a>, del Sauzal, en Tenerife, llegó en <span class="anio">1726</span> con cincuenta y un años, su segunda mujer y los hijos de los dos matrimonios. Vinieron en el <em>Nuestra Señora de la Encina</em>, tan cargado que en el puerto las mujeres y los niños pasaron la noche en el entrepuente "sin poderse revolver" y los hombres en cubierta. Bajaron a cinco familias, zarparon con casi cien personas y tardaron ochenta y nueve días. Le tocaron media cuadra en la ciudad y una chacra en el Miguelete, y nunca tuvo un cargo. <a class="nombre" href="#pc-1930" data-f="1930">Juan Bautista de Saa</a> vino en <span class="anio">1729</span> con la segunda tanda de canarios y le pasó al revés: fue ocho veces cabildante, y no sabía firmar. Todavía vivía en <span class="anio">1776</span>, con cerca de ochenta y ocho años. Una nieta de Silvestre, <a class="nombre" href="#pc-483" data-f="483">Juana Rosa Valenzuela</a>, y un nieto de Juan Bautista, <a class="nombre" href="#pc-482" data-f="482">Luis de la Cruz Pintado</a>, son los padres de <a class="nombre" href="#pc-241" data-f="241">Anastasia</a>, la abuela de Teodoro. El padre de Luis, <a class="nombre" href="#pc-964" data-f="964">Francisco Pintado</a>, era un sargento manchego a quien el gobernador Viana recomendó para el ascenso en <span class="anio">1751</span> con una frase llamativa: estaba "algo mal visto por haber cumplido con la mayor puntualidad". Con María de Saa, abandonada por su marido portugués, tuvo cinco hijos naturales; en el expediente de bodas de una de las hijas, en <span class="anio">1768</span>, alguien raspó el papel donde decía "hija natural" para escribir "hija legítima".
         </p>
 
@@ -3398,10 +3827,10 @@ document.addEventListener('DOMContentLoaded', function(){
           los Tosar Fernández.
         </p>
 
-        <div class="mojon">
+        <h3 class="mojon" id="tramo-25" data-tramo="p4">
           <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-          Tercera generación · La abuela materna
-        </div>
+          Tercera generación&nbsp;· La abuela materna
+        </h3>
 
         <div class="hermanos">
           <h3>María Ercilia y sus hermanos</h3>
@@ -3477,7 +3906,12 @@ document.addEventListener('DOMContentLoaded', function(){
           hervir para quedarse con los huesos y estudiar anatomía. Sacó tan buenas notas que en tercero la nombraron ayudante de clase, y en cuarto entró a practicar en el Hospital Maciel, el mismo hospital que había impulsado Mateo Vidal en <span class="anio">1778</span> y donde en <span class="anio">1951</span> había muerto su tía, la Hermana María Ercilia.
         </p>
 
-        <p id="esc-fitito">
+        <figure class="lamina">
+          <img src="img/fiat-600-uruguay-2009.webp" width="1920" height="1505" loading="lazy" decoding="async" alt="Un Fiat 600 rojo estacionado, visto de atrás">
+          <figcaption>Un Fiat 600 en Uruguay, en 2009. Foto de Dvortygirl, recortada por Mr.choppers, Wikimedia Commons, CC BY-SA 2.0</figcaption>
+        </figure>
+
+        <p id="esc-fitito" data-tit="El Fitito sin frenos por Garibaldi">
           Trabajaba en el hospital por la mañana y tenía consulta por la tarde. A mediados de los
           años setenta, un día de invierno con lluvia, sin empleada y con tres hijos
           con fiebre en casa, Ercilia volvía del hospital en su Fitito por la calle Garibaldi. Al cruzar
@@ -3538,7 +3972,11 @@ document.addEventListener('DOMContentLoaded', function(){
 
   <!-- ================= CONFLUENCIA ================= -->
   <section class="linea-final" aria-labelledby="p5">
-    <h2 id="p5">Donde las cuatro se juntan</h2>
+    <div class="padron-cartela">
+      <figure class="ap-foto"><img src="img/villa-colon-1922.webp" width="2000" height="1767" loading="lazy" decoding="async" alt="Un camino entre dos filas de eucaliptos altos en Villa Colón"><figcaption>Villa Colón en 1922. Centro de Fotografía de Montevideo, 03276FMHGE</figcaption></figure>
+      <div class="padron-num">V</div>
+      <div class="padron-tit"><h2 id="p5">Donde las cuatro se juntan</h2></div>
+    </div>
     <figure class="primos">
       <div class="pr-cuadro">
         <div class="pr-origen"><span><a class="nombre" href="#pc-542" data-f="542">Juan Alonso Castellano</a> y <a class="nombre" href="#pc-543" data-f="543">María de la Concepción de Mena</a></span><small>De Tenerife a Montevideo, 1729</small></div>
@@ -3565,6 +4003,11 @@ document.addEventListener('DOMContentLoaded', function(){
       class="anio">1848</span>, donde vivió la familia del secretario del Senado y, más tarde, la
       familia de Delmiro. Ningún papel dice que se cruzaran.
     </p>
+
+        <figure class="lamina">
+          <img src="img/villa-colon-vista-1922.webp" width="2000" height="1397" loading="lazy" decoding="async" alt="Vista de Villa Colón desde lo alto, con casas bajas, quintas y árboles">
+          <figcaption>Villa Colón desde lo alto, en 1922. Centro de Fotografía de Montevideo, 03278FMHGE</figcaption>
+        </figure>
     <p>
       El 26 de enero de <span class="anio">1946</span> un mecánico de Trinidad y una muchacha de Fraile Muerto se casaron en Montevideo. Eloy tenía veintiséis años y Reina veinticuatro. Seis años después, del otro lado de la ciudad, un cirujano nieto del secretario del Senado se casó con una médica que había sido alumna suya, hija de un hacendado de las sierras. Tuvieron ocho hijos. Una generación después se
       encontraron Mario, hijo de la primera pareja, y Erci, hija de la segunda. Ahí las cuatro ramas
@@ -3574,10 +4017,10 @@ document.addEventListener('DOMContentLoaded', function(){
       Mario y Erci son, además, primos séptimos. <a class="nombre" href="#pc-542" data-f="542">Juan Alonso Castellano</a> y <a class="nombre" href="#pc-543" data-f="543">María de la Concepción de Mena</a> llegaron de Tenerife a poblar Montevideo en <span class="anio">1729</span>, con su hija <a class="nombre" href="#pc-271" data-f="271">María del Rosario</a>. A <a class="nombre" href="#pc-447" data-f="447">María Felipa</a> la tuvieron acá, hacia <span class="anio">1732</span>. De la mayor viene Mario, por los de los Campos; de la menor viene Erci, por los Nin. Dos siglos y pico después, las dos puntas de esa familia volvieron a juntarse en un casamiento.
     </p>
 
-    <div class="mojon">
+    <h3 class="mojon" id="tramo-26" data-tramo="p5">
       <svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0 L10 4 L10 14 L0 14 L0 4 Z" fill="none" stroke="#8aa8c0" stroke-width="1.2"/></svg>
-      1913 · Una firma
-    </div>
+      1913&nbsp;· Una firma
+    </h3>
     <p>
       Pero dos de esas ramas ya se habían tocado una vez, mucho antes. En el siglo XIX los de los Campos eran una familia con nombre. Los hijos del exlegislador Felipe
       Pascual fueron militares y hombres de cargo público, como Sandalio en la comisión que
@@ -4264,7 +4707,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <text class="anillo" x="523.0" y="63.0">7</text>
       <text class="anillo" x="523.0" y="22.0">8</text>
     </svg>
-      <p class="zoom-ayuda"><span class="raton">Ctrl y rueda para acercar · arrastrar para mover · doble clic para ampliar</span><span class="tactil">Tocá + para acercar; ya ampliado, arrastrá o pellizcá para moverte</span></p>
+      <p class="zoom-ayuda"><span class="raton">Ctrl y rueda para acercar · arrastrar para mover · doble clic para ampliar</span><span class="tactil">Tocá − para ver el círculo entero o + para acercar; ya ampliado, arrastrá o pellizcá para moverte</span></p>
     </div>
       <section class="camino" id="camino" aria-labelledby="cam-tit" hidden></section>
       <ul class="leyenda-abanico">
@@ -4770,6 +5213,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
   <!-- ================= PIE ================= -->
   <footer class="pie">
+    <p class="pie-ir"><a class="btn-ir" href="#portada">Volver a la portada</a></p>
     <p>
       Registro Civil del Uruguay · registros parroquiales · Diario Oficial · escrituras de
       propiedad · reseña biográfica de Felipe Pascual de los Campos · diario <em>La Verdad</em>
@@ -4787,6 +5231,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </main>
 
 <nav class="indice" aria-label="Índice del libro">
+  <button type="button" class="ind-abrir" id="ind-abrir" aria-haspopup="dialog" hidden><svg class="ind-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></svg><span class="oculto-visual">Abrir el índice.</span><span class="ind-txt"><b>Índice</b><span></span></span><span class="ind-pct"></span></button>
   <a href="#mapa" data-sec="mapa" aria-label="Mapa: cuatro lugares, un país chico"><svg class="ind-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 2.9 9.4 8 8 13.1 6.6 8Z"/></svg><span class="ind-nom">Mapa</span></a>
   <span class="ind-sep" aria-hidden="true"></span>
   <a href="#p1" data-sec="p1" aria-label="Padrón I, de los Campos y Soma"><span class="ind-sig">I</span><span class="ind-nom">de los Campos y Soma</span></a>
@@ -4800,6 +5245,16 @@ document.addEventListener('DOMContentLoaded', function(){
     <svg class="ind-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3"/><path d="m10 10 3.5 3.5"/></svg>
   </a>
 </nav>
+<button type="button" class="volver-lugar" id="volver-lugar" hidden>Volver a donde estabas</button>
+<dialog class="panel-ind" id="panel-ind" aria-labelledby="pi-tit">
+  <div class="pi-cab">
+    <div class="pi-fila"><h2 id="pi-tit">Índice</h2><button type="button" class="pi-cerrar" aria-label="Cerrar el índice"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+    <label for="pi-q">Buscar una persona</label>
+    <input type="search" id="pi-q" placeholder="Nombre, apellido o casilla" autocomplete="off" aria-controls="pi-res">
+    <p class="pi-estado" id="pi-estado" role="status"></p>
+  </div>
+  <div class="pi-cuerpo"><ol class="pi-lista"></ol><ul id="pi-res" aria-label="Resultados de búsqueda" hidden></ul></div>
+</dialog>
 <div class="emerge" id="emerge" popover role="dialog" aria-labelledby="em-tit">
   <button class="em-cerrar" type="button" popovertarget="emerge" popovertargetaction="hide" aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
   <div class="em-cuerpo"></div>
@@ -4810,10 +5265,17 @@ document.addEventListener('DOMContentLoaded', function(){
   var box = document.getElementById('abanico-zoom'); if (!box) return;
   var svg = box.querySelector('svg.abanico');
   var FULL = 1040, MIN = 170, vb = [0, 0, FULL, FULL];
+  /* En el teléfono arranca en las primeras generaciones; con «−» se ve el círculo entero. */
+  var chica = matchMedia('screen and (max-width:40rem)');
+  function inicio(){ return chica.matches ? [230, 230, 580, 580] : [0, 0, FULL, FULL]; }
+  function quieto(){ return vb.join() === inicio().join() || vb[2] >= FULL - 1; }
+  window.abanicoEntero = function(){ vb = [0, 0, FULL, FULL]; pintar(); };
   function pintar(){
     svg.setAttribute('viewBox', vb.map(function(n){ return Math.round(n * 10) / 10; }).join(' '));
-    svg.classList.toggle('zoom', vb[2] < FULL - 1);
-    svg.classList.toggle('detalle', vb[2] < 640);
+    var q = quieto();
+    svg.classList.toggle('zoom', !q);
+    svg.classList.toggle('cerca', q && vb[2] < FULL - 1);
+    svg.classList.toggle('detalle', !q && vb[2] < 640);
   }
   function ajustar(){
     vb[2] = Math.max(MIN, Math.min(FULL, vb[2])); vb[3] = vb[2];
@@ -4832,17 +5294,21 @@ document.addEventListener('DOMContentLoaded', function(){
   /* Con el abanico ampliado, las flechas lo desplazan. */
   box.addEventListener('keydown', function(e){
     var d = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[e.key];
-    if (!d || vb[2] >= FULL - 1) return;
+    if (!d || quieto()) return;
     e.preventDefault();
     vb[0] += d[0] * vb[2] * .15; vb[1] += d[1] * vb[3] * .15;
     ajustar(); pintar();
   });
   /* En papel va siempre entero. */
-  addEventListener('beforeprint', function(){ vb = [0, 0, FULL, FULL]; pintar(); });
+  addEventListener('beforeprint', abanicoEntero);
+  function reponer(){ vb = inicio(); pintar(); }
+  addEventListener('afterprint', reponer);
+  chica.addEventListener('change', reponer);
+  reponer();
   box.querySelectorAll('button[data-z]').forEach(function(b){
     b.addEventListener('click', function(){
       var z = b.getAttribute('data-z');
-      if (z === 'reset'){ vb = [0, 0, FULL, FULL]; pintar(); return; }
+      if (z === 'reset'){ reponer(); return; }
       acercar(z === 'in' ? 1.6 : 1 / 1.6, vb[0] + vb[2] / 2, vb[1] + vb[3] / 2);
     });
   });
@@ -4865,7 +5331,7 @@ document.addEventListener('DOMContentLoaded', function(){
   svg.addEventListener('pointermove', function(e){
     if (!punteros[e.pointerId]) return;
     var ids = Object.keys(punteros), r = svg.getBoundingClientRect();
-    if (ids.length === 1 && vb[2] < FULL - 1){
+    if (ids.length === 1 && !quieto()){
       var p = punteros[e.pointerId];
       vb[0] -= (e.clientX - p[0]) / r.width * vb[2];
       vb[1] -= (e.clientY - p[1]) / r.height * vb[3];
@@ -4898,11 +5364,12 @@ document.addEventListener('DOMContentLoaded', function(){
     var el = document.getElementById(a.getAttribute('data-sec'));
     return [a, el ? (el.closest('section') || el) : null];
   }).filter(function(t){ return t[1]; });
-  var pedido = false, marcado;
+  var pedido = false, marcado, fuera = document.querySelector('.tiempo');
   function mirar(){
     pedido = false;
     var linea = innerHeight * 0.35, activo = null;
     tramos.forEach(function(t){ if (t[1].getBoundingClientRect().top <= linea) activo = t[0]; });
+    if (fuera && fuera.getBoundingClientRect().top <= linea && activo && activo.dataset.sec === 'p5') activo = null;
     if (activo !== marcado) tramos.forEach(function(t){
       if (t[0] === activo) t[0].setAttribute('aria-current', 'location');
       else t[0].removeAttribute('aria-current');
@@ -4976,9 +5443,14 @@ document.addEventListener('DOMContentLoaded', function(){
   var resultados = document.getElementById("bus-resultados");
   var estado = document.getElementById("bus-estado");
 
-  function buscar(){
-    var texto = normalizar(consulta.value);
-    var casilla = /^(?:(?:casilla|n[.°º]+)\s*|#\s*)?0*(\d+)$/i.exec(consulta.value.trim());
+  /* Primera mención de cada uno en los capítulos: ahí lleva «Leer su historia». */
+  document.querySelectorAll('.relato p a.nombre[data-f], .linea-final p a.nombre[data-f]').forEach(function(a){
+    if (!document.getElementById('h-' + a.dataset.f)) a.id = 'h-' + a.dataset.f;
+  });
+
+  window.buscarPersonas = function(valor){
+    var texto = normalizar(valor);
+    var casilla = /^(?:(?:casilla|n[.°º]+)\s*|#\s*)?0*(\d+)$/i.exec(valor.trim());
     var encontradas = [];
     if (casilla){
       encontradas = indicePersonas.filter(function(p){ return p.persona.n === Number(casilla[1]); });
@@ -4993,6 +5465,12 @@ document.addEventListener('DOMContentLoaded', function(){
           a.persona.nom.localeCompare(b.persona.nom, 'es-UY');
       });
     }
+    return encontradas;
+  };
+
+  function buscar(){
+    var texto = normalizar(consulta.value), casilla = /^\D*\d+$/.test(consulta.value.trim());
+    var encontradas = buscarPersonas(consulta.value);
     var lista = document.createDocumentFragment();
     encontradas.forEach(function(p){
       var item = el('li');
@@ -5038,7 +5516,7 @@ document.addEventListener('DOMContentLoaded', function(){
     a.addEventListener('click', function(){ yendo = true; caja.hidePopover(); });
     return a;
   }
-  function ficha(f){
+  function ficha(f, desde){
     var cab = el('div', 'ef-cab');
     if (f.n){
       var sello = el('span', 'ef-sello');
@@ -5056,6 +5534,8 @@ document.addEventListener('DOMContentLoaded', function(){
     if (f.dat) cuerpo.appendChild(el('p', 'ef-dat', f.dat));
     cuerpo.appendChild(el('p', 'ef-meta', f.meta));
     if (f.n > 1) cuerpo.appendChild(botonCamino(f.n));
+    var clave = desde.getAttribute('data-f');
+    if (!desde.closest('.relato, .linea-final') && document.getElementById('h-' + clave)) cuerpo.appendChild(ir('#h-' + clave, 'Leer su historia'));
     cuerpo.appendChild(ir(f.ir, f.irl));
   }
 
@@ -5076,7 +5556,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   function camino(n){
     var svg = document.querySelector('svg.abanico'), pasos = [], lista = el('ol', 'cam-pasos');
-    document.querySelector('.zoom-ctl [data-z="reset"]').click();
+    abanicoEntero();
     apagar();
     for (var k = n; k >= 1; k = Math.floor(k / 2)) pasos.push(k);
     pasos.forEach(function(k, i){
@@ -5107,6 +5587,7 @@ document.addEventListener('DOMContentLoaded', function(){
     panel.hidden = false;
     panel.parentNode.classList.add('con-camino');
     tit.focus({preventScroll: true});
+    window.recordarLugar && recordarLugar(document.getElementById('abanico-zoom'));
     window.saltoLargo && saltoLargo(document.getElementById('abanico-zoom'));
     document.getElementById('abanico-zoom').scrollIntoView({block: 'start'});
   }
@@ -5145,7 +5626,7 @@ document.addEventListener('DOMContentLoaded', function(){
     cuerpo.textContent = '';
     var ok = false;
     if (a.classList.contains('ast')) ok = nota(a.getAttribute('href').slice(1));
-    else { var f = FICHAS[a.getAttribute('data-f')]; if (f){ ficha(f); ok = true; } }
+    else { var f = FICHAS[a.getAttribute('data-f')]; if (f){ ficha(f, a); ok = true; } }
     if (!ok) return false;
     if (disparador && disparador !== a) disparador.removeAttribute('aria-expanded');
     if (caja.matches(':popover-open')) caja.hidePopover();
@@ -5193,10 +5674,6 @@ document.addEventListener('DOMContentLoaded', function(){
       if (sec) espera = setTimeout(function(){ abrir(sec); }, 280);
     });
   }
-  /* La lupa del índice deja el cursor en el buscador. */
-  var lupa = document.getElementById('ind-buscar'), campo = document.getElementById('bus-persona');
-  if (lupa && campo) lupa.addEventListener('click', function(){ setTimeout(function(){ campo.focus({preventScroll: true}); }, 50); });
-
   /* Margen vivo: en pantallas anchas, al costado del capítulo, quién es cada uno
      de los nombrados en el párrafo que se está leyendo. */
   (function(){
@@ -5208,7 +5685,7 @@ document.addEventListener('DOMContentLoaded', function(){
       cajon.append(el('p', 'mv-tit'), el('div', 'mv-lista')); pista.append(cajon);
       var c = {rel: rel, cajon: cajon, previo: '',
         partes: [].filter.call(rel.children, function(e){ return e.matches('p, .mojon'); }),
-        lado: [].filter.call(rel.children, function(e){ return e.matches('.retrato, .hermanos, .lamina, .galeria, .notas-fuente'); })};
+        lado: [].filter.call(rel.children, function(e){ return e.matches('.retrato, .hermanos, .lamina, .galeria, .acercar-doc, .notas-fuente'); })};
       rel.append(pista);
       return c;
     });
@@ -5290,7 +5767,7 @@ document.addEventListener('DOMContentLoaded', function(){
       caja.querySelector('.esc-regla i').style.transform = 'translateX(' + Math.max(0, Math.min(100, (v - DESDE) / (HASTA - DESDE) * 100)) + '%)';
     }
     function riel(mojon, nodos){
-      var caja = el('div', 'esc-riel'), partes = mojon.textContent.trim().split(' · '), vistos = [];
+      var caja = el('div', 'esc-riel'), partes = mojon.textContent.trim().split(/\s·\s/), vistos = [];
       caja.append(el('h3', null, partes.slice(1).join(' · ') || partes[0]));
       if (partes[1]) caja.append(el('p', null, partes[0]));
       if (nodos.some(function(n){ return anios(n).length; })){
@@ -5318,7 +5795,7 @@ document.addEventListener('DOMContentLoaded', function(){
       function abrir(clase){ tramo = el('div', 'tramo ' + clase); caja.append(tramo); return tramo; }
       for (i = 0; i < nodos.length; i++){
         n = nodos[i];
-        if (n.matches('.galeria')){ abrir('ancho').append(n); tramo = null; continue; }
+        if (n.matches('.galeria, .acercar-doc, .plena')){ abrir('ancho').append(n); tramo = null; continue; }
         if (n.matches('.lamina, .hermanos')){
           var par = abrir('par'), fig = el('div', 'tramo-fig'), txt = el('div');
           fig.append(n); par.append(txt, fig);
@@ -5339,11 +5816,11 @@ document.addEventListener('DOMContentLoaded', function(){
       /* Un resto de pocas líneas se suma al tramo anterior. */
       var u = caja.lastChild, p = u && u.previousSibling;
       if (p && p.matches('.cols') && u.matches('.cols') && u.offsetHeight < innerHeight * .16){ p.append.apply(p, u.childNodes); u.remove(); }
-      /* Ningún párrafo salta de una columna a la otra, salvo que el tramo quede muy desparejo. */
+      /* Ningún párrafo salta de una columna a la otra, salvo que eso deje un hueco al pie. */
       caja.querySelectorAll('.cols').forEach(function(t){
         var alto = t.offsetHeight;
         t.classList.add('entero');
-        if (t.offsetHeight > alto * 1.35) t.classList.remove('entero');
+        if ((t.offsetHeight - alto) * 2 > innerHeight * .14) t.classList.remove('entero');
       });
     }
     function armar(c){
@@ -5356,7 +5833,7 @@ document.addEventListener('DOMContentLoaded', function(){
       });
       grupos.forEach(function(g){
         var caja = el('section', 'escena'), cuerpo = el('div', 'esc-cuerpo'), r = riel(g.mojon, g.nodos);
-        g.mojon.replaceWith(caja); caja.append(r, cuerpo);
+        g.mojon.replaceWith(caja); caja.id = g.mojon.id; caja.dataset.tramo = g.mojon.dataset.tramo; caja.dataset.nom = g.mojon.textContent; caja.append(r, cuerpo);
         componer(cuerpo, g.nodos);
         var e = {caja: caja, gente: r.querySelectorAll('a.nombre'), tramos: [].slice.call(cuerpo.children), epoca: EPOCAS[g.mojon.textContent.trim().split(' ')[0]] || 1880};
         e.tramos.some(function(t){ fechar(e, t); return r.querySelector('.or-cifra i'); });
@@ -5821,9 +6298,222 @@ document.addEventListener('DOMContentLoaded', function(){
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     clic = performance.now();
-    preparar(document.getElementById(a.getAttribute('href').slice(1)));
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && Math.abs(el.getBoundingClientRect().top) >= innerHeight * 2) [90, 350].forEach(function(ms){ setTimeout(function(){
+      if (!e.defaultPrevented && location.hash === '#' + el.id && Math.abs(el.getBoundingClientRect().top) >= innerHeight) el.scrollIntoView({behavior: 'instant'});
+    }, ms); });
+    preparar(el);
   }, true);
   /* Atrás y adelante también van directo. */
   addEventListener('popstate', function(){ if (performance.now() - clic > 300) directo(); });
+})();
+</script>
+<script>
+/* Orientación: índice con avance y búsqueda, «Volver a donde estabas» y «Seguir donde quedaste». */
+(function(){
+  var panel = document.getElementById('panel-ind'), abrirInd = document.getElementById('ind-abrir'), nav = document.querySelector('.indice');
+  if (!panel || !abrirInd || typeof panel.showModal !== 'function') return;
+  var CLAVE = 'cuatro-padrones-lugar', lista = panel.querySelector('.pi-lista'), campo = document.getElementById('pi-q');
+  var res = document.getElementById('pi-res'), estado = document.getElementById('pi-estado'), cuerpo = panel.querySelector('.pi-cuerpo');
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function bloque(id){ return document.getElementById(id); }
+
+  /* Los capítulos y sus tramos salen de los títulos del libro. */
+  var caps = [['mapa', '', 't-territorio'], ['t-origenes', ''], ['p1', 'I'], ['p2', 'II'], ['p3', 'III'], ['p4', 'IV'], ['p5', 'V'], ['t-tiempo', ''], ['pc', ''], ['t-num', '']].map(function(c){
+    var h = bloque(c[2] || c[0]), li = el('li'), a = el('a', 'pi-cap');
+    var cap = {id: c[0], sig: c[1], nom: h.textContent.trim(), sec: h.closest('section'), a: a, pct: el('i'), tramos: []};
+    a.href = '#' + c[0]; a.append(el('b', null, c[1]), el('span', null, cap.nom), cap.pct); li.append(a);
+    return cap.li = li, cap;
+  });
+  document.querySelectorAll('[data-tramo]').forEach(function(m){
+    var cap = caps.filter(function(c){ return c.id === m.dataset.tramo; })[0], partes = (m.dataset.nom || m.textContent).trim().split(/\s·\s/);
+    var a = el('a', 'pi-tramo', partes.slice(1).join(' · '));
+    a.href = '#' + m.id; cap.tramos.push({id: m.id, nom: a.textContent, a: a});
+  });
+  caps.forEach(function(c){
+    if (c.tramos.length){ var ol = el('ol'); c.tramos.forEach(function(t){ var li = el('li'); li.append(t.a); ol.append(li); }); c.li.append(ol); }
+    lista.append(c.li);
+  });
+  document.documentElement.classList.add('js-panel');
+  abrirInd.hidden = false; bloque('atajo-indice').hidden = false;
+
+  /* Dónde vas */
+  var txt = abrirInd.querySelector('.ind-txt'), pct = abrirInd.querySelector('.ind-pct'), previo = '', aca = {}, pedido = false, reloj = 0;
+  function mirar(){
+    pedido = false;
+    var linea = innerHeight * .35, cap = null, tramo = null;
+    caps.forEach(function(c){ if (c.sec.getBoundingClientRect().top <= linea) cap = c; });
+    var avance = 0;
+    if (cap){
+      var r = cap.sec.getBoundingClientRect();
+      avance = Math.max(0, Math.min(1, (linea - r.top) / r.height));
+      cap.tramos.forEach(function(t){ var b = bloque(t.id); if (b && b.getBoundingClientRect().top <= linea) tramo = t; });
+    }
+    var n = Math.round(avance * 100), clave = (cap ? cap.id : '') + (tramo ? tramo.id : '') + n;
+    if (clave !== previo){
+      previo = clave;
+      nav.style.setProperty('--p', cap && cap.sig ? avance.toFixed(3) : 0);
+      pct.textContent = cap && cap.sig ? n + ' %' : '';
+      txt.children[0].textContent = !cap ? 'Índice' : innerWidth > 640 ? 'Índice' : cap.sig && tramo ? cap.sig + ' · ' + cap.nom : 'Índice';
+      txt.children[1].textContent = tramo ? tramo.nom : cap ? cap.nom : 'Elegí un capítulo';
+      abrirInd.title = cap ? 'Índice. Vas por ' + (tramo ? tramo.nom : cap.nom) : 'Índice';
+      aca = {cap: cap, tramo: tramo, n: n};
+    }
+    clearTimeout(reloj);
+    if (cap && cap.sig) reloj = setTimeout(guardar, 2500);
+    if (!volver.hidden && llegada != null && Math.abs(scrollY - llegada) > innerHeight * 3) volver.hidden = true;
+  }
+  function pedir(){ if (!pedido){ pedido = true; requestAnimationFrame(mirar); } }
+  addEventListener('scroll', pedir, {passive: true});
+  addEventListener('resize', pedir);
+
+  /* El primer párrafo a la vista sirve de señalador: aguanta cambios de tamaño de ventana. */
+  function senal(sel){
+    for (var y = 60; y < innerHeight; y += 45) for (var x = .3; x < .8; x += .2){
+      var e = document.elementFromPoint(innerWidth * x, y);
+      e = e && e.closest(sel);
+      if (e && !e.closest('.esc-riel, .mv')) return e;
+    }
+  }
+  function irA(e, alto){
+    if (window.saltoLargo) saltoLargo(e, true);
+    scrollTo({top: scrollY + e.getBoundingClientRect().top - alto});
+    e.tabIndex = -1; e.focus({preventScroll: true});
+  }
+
+  /* Seguir donde quedaste: se guarda solo en este navegador. */
+  function guardar(){
+    if (panel.open || !aca.cap || !aca.cap.sig) return;
+    var p = senal('.relato p, .linea-final p'); if (!p) return;
+    try { localStorage.setItem(CLAVE, JSON.stringify({p: p.textContent.trim().slice(0, 60), cap: aca.cap.id, tramo: aca.tramo ? aca.tramo.id : ''})); } catch (x) {}
+  }
+  var seguir = bloque('seguir'), guardado = null;
+  try { guardado = JSON.parse(localStorage.getItem(CLAVE)); } catch (x) {}
+  var capG = guardado && caps.filter(function(c){ return c.id === guardado.cap; })[0];
+  if (capG){
+    var trG = capG.tramos.filter(function(t){ return t.id === guardado.tramo; })[0];
+    seguir.querySelector('small').textContent = trG ? trG.nom : capG.nom;
+    seguir.href = '#' + (trG ? trG.id : capG.id);
+    seguir.hidden = false; seguir.classList.add('principal');
+    bloque('empezar').classList.remove('principal');
+    seguir.addEventListener('click', function(ev){
+      var p = [].filter.call(document.querySelectorAll('.relato p, .linea-final p'), function(e){ return guardado.p && e.textContent.trim().indexOf(guardado.p) === 0; })[0];
+      if (!p) return;
+      ev.preventDefault(); irA(p, innerHeight * .2);
+    });
+  }
+
+  /* Volver a donde estabas, después de cualquier salto largo. */
+  var volver = bloque('volver-lugar'), lugar = null, llegada = null;
+  window.recordarLugar = function(destino){
+    if (!destino || scrollY < innerHeight || Math.abs(destino.getBoundingClientRect().top) < innerHeight * 2) return;
+    var e = senal('main p, main li, main figure, main h2'); if (!e) return;
+    lugar = {e: e, alto: e.getBoundingClientRect().top}; llegada = null; volver.hidden = false;
+    setTimeout(function(){ llegada = scrollY; }, 900);
+  };
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    recordarLugar(bloque(a.getAttribute('href').slice(1)));
+  });
+  volver.addEventListener('click', function(){
+    volver.hidden = true;
+    if (lugar) irA(lugar.e, lugar.alto);
+  });
+
+  /* Abrir y cerrar */
+  function abrir(buscando){
+    panel.querySelectorAll('[aria-current]').forEach(function(a){ a.removeAttribute('aria-current'); });
+    caps.forEach(function(c){ c.pct.textContent = ''; });
+    var marca = null;
+    if (aca.cap){
+      marca = aca.tramo ? aca.tramo.a : aca.cap.a;
+      marca.setAttribute('aria-current', 'location');
+      if (aca.cap.sig) aca.cap.pct.textContent = aca.n + ' %';
+    }
+    campo.value = ''; buscar();
+    panel.showModal();
+    if (marca) cuerpo.scrollTop += marca.getBoundingClientRect().top - cuerpo.getBoundingClientRect().top - cuerpo.clientHeight * .35;
+    else cuerpo.scrollTop = 0;
+    if (buscando) campo.focus(); else (marca || caps[0].a).focus({preventScroll: true});
+  }
+  abrirInd.addEventListener('click', function(){ abrir(false); });
+  bloque('atajo-indice').addEventListener('click', function(){ abrir(false); });
+  bloque('ind-buscar').addEventListener('click', function(e){ e.preventDefault(); abrir(true); });
+  panel.querySelector('.pi-cerrar').addEventListener('click', function(){ panel.close(); });
+  panel.addEventListener('click', function(e){
+    if (e.target === panel || e.target.closest('a[href^="#"]')) panel.close();
+  });
+
+  /* Buscar sin moverse de lugar */
+  function buscar(){
+    var q = campo.value.trim(), hay = q && window.buscarPersonas ? buscarPersonas(q) : [];
+    lista.hidden = !!q; res.hidden = !q; res.textContent = '';
+    estado.textContent = !q ? '' : hay.length === 1 ? '1 coincidencia' : hay.length ? hay.length + ' coincidencias' : 'No encontré coincidencias.';
+    hay.forEach(function(x){
+      var li = el('li'), b = el('button', 'pi-persona'), f = x.persona;
+      b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+      b.append(el('span', null, f.nom), el('span', null, f.n ? 'Casilla ' + f.n : ''));
+      b.addEventListener('click', function(){
+        var abierta = b.getAttribute('aria-expanded') === 'true';
+        b.setAttribute('aria-expanded', !abierta);
+        if (abierta){ b.nextSibling.remove(); return; }
+        var d = el('div', 'pi-ficha');
+        [f.rol, f.dat, f.meta].forEach(function(t){ if (t) d.append(el('p', null, t)); });
+        if (bloque('h-' + x.clave)){ var h = el('a', null, 'Leer su historia'); h.href = '#h-' + x.clave; d.append(h); }
+        var p = el('a', null, f.irl); p.href = f.ir; d.append(p);
+        li.append(d);
+      });
+      li.append(b); res.append(li);
+    });
+    if (q) cuerpo.scrollTop = 0;
+  }
+  campo.addEventListener('input', buscar);
+  mirar();
+})();
+</script>
+<script>
+/* El plano de Colonia en tres acercamientos, según lo que se baja. En papel sale la lámina de siempre. */
+(function(){
+  var g = document.querySelector('.acercar-doc'); if (!g) return;
+  var fig = g.querySelector('figure'), marco = g.querySelector('.acercar-doc-marco'), lienzo = g.querySelector('.acercar-doc-lienzo'), pasos = g.querySelectorAll('.acercar-doc-pasos button');
+  var ANCHO = 1800, ALTO = 1358, aca = -1, pedido = false;
+  /* Centro y ancho de cada encuadre, en píxeles de la imagen. En marcos chicos, la leyenda muestra solo la columna de la fragata. */
+  function encuadre(i, w){
+    if (!i) return [900, 679, ANCHO];
+    var c = i === 1 ? [1475, 265, 480] : w > 600 ? [320, 150, 645] : [475, 140, 350];
+    c[2] = Math.max(c[2], w / 1.75); return c;
+  }
+  function poner(i){
+    var c = encuadre(i, marco.clientWidth), an = c[2], al = an * ALTO / ANCHO, s = ANCHO / an;
+    var x = Math.max(0, Math.min(ANCHO - an, c[0] - an / 2)), y = Math.max(0, Math.min(ALTO - al, c[1] - al / 2));
+    lienzo.style.transform = 'translate(' + (-x / ANCHO * s * 100) + '%,' + (-y / ALTO * s * 100) + '%) scale(' + s + ')';
+    if (i === aca) return;
+    aca = i; g.dataset.paso = i;
+    pasos.forEach(function(b, k){ if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  }
+  function recorrido(){ return g.offsetHeight - fig.offsetHeight; }
+  function mirar(){
+    pedido = false;
+    if (!g.classList.contains('viva')) return;
+    var r = g.getBoundingClientRect(); if (r.top > innerHeight * 1.5 || r.bottom < -innerHeight * .5) return;
+    var p = (parseFloat(getComputedStyle(fig).top) - r.top) / recorrido();
+    poner(p < .25 ? 0 : p < .62 ? 1 : 2);
+  }
+  /* Si la pantalla es muy baja para ver plano y frases juntos, queda la lámina común. */
+  function medir(){
+    g.classList.add('viva');
+    var alto = fig.offsetHeight; fig.style.setProperty('--alto', alto + 'px');
+    if (alto > innerHeight - 70){ g.classList.remove('viva'); lienzo.style.transform = ''; aca = -1; return; }
+    poner(Math.max(0, aca)); mirar();
+  }
+  pasos.forEach(function(b, i){ b.addEventListener('click', function(){
+    scrollTo({top: scrollY + g.getBoundingClientRect().top - parseFloat(getComputedStyle(fig).top) + recorrido() * [.1, .45, .85][i]});
+  }); });
+  addEventListener('scroll', function(){ if (!pedido){ pedido = true; requestAnimationFrame(mirar); } }, {passive: true});
+  addEventListener('resize', medir);
+  addEventListener('beforeprint', function(){ g.classList.remove('viva'); lienzo.style.transform = ''; });
+  addEventListener('afterprint', medir);
+  medir(); if (document.fonts) document.fonts.ready.then(medir);
 })();
 </script>
