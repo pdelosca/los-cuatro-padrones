@@ -2042,6 +2042,16 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   /* Con el índice abajo, el epígrafe queda por encima de la barra. */
   @media screen and (max-width:89.99rem){ .fijas .ap-foto{height:calc(100% - 7.4rem)} }
+
+  /* ---------- detalles ---------- */
+  /* La línea del año pasa por detrás de los nombres en todas las pantallas. */
+  @media screen{
+    .tl-txt{padding-right:.5rem; background:var(--terreno)}
+    .js-tl .tl-fila:not(.vive) .tl-txt{opacity:1; color:var(--tinta-2)}
+  }
+  .calc-par input{font-size:1rem; border-color:var(--tinta-3)}
+  /* Con el índice abajo, lo que recibe el foco no queda debajo de la barra. */
+  @media screen and (max-width:89.99rem){ html{scroll-padding-bottom:6rem} }
 </style>
 
 <div class="atajos"><a href="#p1">Saltar al capítulo I</a><button type="button" id="atajo-indice" hidden>Abrir el índice</button></div>
@@ -7224,7 +7234,7 @@ document.addEventListener('DOMContentLoaded', function(){
   var txt = abrirInd.querySelector('.ind-txt'), pct = abrirInd.querySelector('.ind-pct'), previo = '', aca = {}, pedido = false, reloj = 0;
   function mirar(){
     pedido = false;
-    var linea = innerHeight * .35, cap = null, tramo = null;
+    var linea = innerHeight * .5, cap = null, tramo = null;
     caps.forEach(function(c){ if (c.sec.getBoundingClientRect().top <= linea) cap = c; });
     var avance = 0;
     if (cap){
