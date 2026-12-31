@@ -2022,18 +2022,25 @@ document.addEventListener('DOMContentLoaded', function(){
     .fijas .cuarto img{transform:scale(calc(1 + .09 * var(--quieta,0)))}
     .fijas .cartela-alto{transform:translateY(calc(var(--sale,0) * -7svh))}
 
-    .fijas .padron-cartela{--h:100svh; height:calc(200svh + var(--pausa)); view-timeline:none}
+    .fijas .padron-cartela{--pausa:100svh; --h:100svh; height:calc(200svh + var(--pausa)); view-timeline:none}
     .fijas .linea-final > .padron-cartela{height:calc(100svh + var(--pausa))}
-    .fijas .ap-fija{display:block; height:100svh}
+    .fijas .ap-fija{display:flex; flex-direction:column; justify-content:center; gap:clamp(1.6rem,4.5svh,3.4rem); height:100svh}
+    .fijas .ap-foto{left:calc(50% - 1vw)} .fijas .ap-foto .marco{height:100%}
+    .fijas .padron-cartela :is(.padron-num,.padron-tit){position:static; width:calc(50% - 4vw); height:auto; padding:0}
+    .fijas .padron-cartela .padron-num{justify-content:flex-start; text-align:left; font-size:min(13vw,26svh)}
+    .fijas .padron-cartela .padron-tit h2{font-size:min(5.5vw,8rem,14svh); line-height:1.02; margin-bottom:1.4rem; color:color-mix(in srgb,var(--tinta) calc(var(--quieta,1) * 100%),var(--tinta-3)); transform-origin:0 50%; transform:scale(calc(.9 + .1 * var(--quieta,1)))}
+    .fijas .padron-tit .sitio-linea{font-size:1.35rem; text-wrap:balance}
     .fijas .padron-cuerpo{margin-top:-100svh; z-index:1}
     .fijas .padron-cuerpo::before{box-shadow:0 -1.6rem 3.2rem rgba(3,10,18,.45)}
     /* La foto se descubre con desplazamientos opuestos del marco y la imagen, que no obligan a repintar. */
     .fijas .padron > .padron-cartela .ap-foto,.fijas .padron-cartela .ap-foto{animation:none}
     .fijas .padron-cartela .ap-foto .marco{animation:none; clip-path:none; will-change:transform; transform:translateX(calc((1 - var(--abre,1)) * 44%))}
     .fijas .padron-cartela .ap-foto .marco img{animation:none; will-change:transform; transform:translate(calc((1 - var(--abre,1)) * -34%),calc(var(--sale,0) * -5%)) scale(calc(1.2 - .1 * var(--abre,1)))}
-    .fijas .padron-num{animation:none; transform:translateY(calc((1 - var(--abre,1)) * 30% - var(--sale,0) * 22%))}
-    .fijas .padron-tit{transform:translateY(calc((1 - var(--abre,1)) * 3.5rem - var(--sale,0) * 4rem))}
+    .fijas .padron-num{animation:none; transform:translateY(calc((1 - var(--abre,1)) * 30%))}
+    .fijas .padron-tit{transform:translateY(calc((1 - var(--abre,1)) * 3.5rem - var(--sale,0) * 6svh))}
   }
+  /* Con el índice abajo, el epígrafe queda por encima de la barra. */
+  @media screen and (max-width:89.99rem){ .fijas .ap-foto{height:calc(100% - 7.4rem)} }
 </style>
 
 <div class="atajos"><a href="#p1">Saltar al capítulo I</a><button type="button" id="atajo-indice" hidden>Abrir el índice</button></div>
@@ -6703,9 +6710,9 @@ document.addEventListener('DOMContentLoaded', function(){
    para que los golpes de la rueda no se noten. */
 (function(){
   var raiz = document.documentElement, cabe = matchMedia('(min-width:60rem) and (min-height:34rem) and (prefers-reduced-motion:no-preference)');
-  var PAUSA = .45, cuadro = 0, antes = 0;
+  var cuadro = 0, antes = 0;
   var fijas = [].map.call(document.querySelectorAll('.cartela-alto, .puertas, .ap-fija'), function(e){
-    return {e: e, caja: e.parentNode, v: null, alto: 0, foto: e.matches('.ap-fija')};
+    return {e: e, caja: e.parentNode, v: null, alto: 0, foto: e.matches('.ap-fija'), pausa: e.matches('.ap-fija') ? 1 : .45};
   });
   function tope(v){ return Math.max(0, Math.min(1, v)); }
   function andar(t){
@@ -6713,8 +6720,9 @@ document.addEventListener('DOMContentLoaded', function(){
     if (!cabe.matches) return;
     var rs = fijas.map(function(f){ return f.caja.getBoundingClientRect(); });
     fijas.forEach(function(f, i){
-      var r = rs[i], s = -r.top - Math.max(0, f.alto - h), q = tope(s / (PAUSA * h));
-      var m = [tope(tope(1 - r.top / h) * .5 + q * .65), q, tope((s - PAUSA * h) / h)];
+      var r = rs[i], s = -r.top - Math.max(0, f.alto - h), q = tope(s / (f.pausa * h));
+      /* En las aperturas la foto termina temprano y enseguida se enciende el nombre; el resto de la pausa es para leerlo. */
+      var m = [tope(tope(1 - r.top / h) * .5 + (f.foto ? s / h > 0 ? s / h * 1.7 : 0 : q * .65)), f.foto ? tope((s / h - .12) / .25) : q, tope((s - f.pausa * h) / h)];
       var lejos = r.top > h || r.bottom < 0;
       if (!f.v || lejos) f.v = f.fuera && f.v && f.v.join() === m.join() ? f.v : m;
       else {
@@ -6743,7 +6751,7 @@ document.addEventListener('DOMContentLoaded', function(){
     });
     /* Con el teclado, si la hoja siguiente ya la tapa, vuelve a mostrarse. */
     f.e.addEventListener('focusin', function(e){
-      if (dueno(f.e) && e.target.matches(':focus-visible') && -f.caja.getBoundingClientRect().top - Math.max(0, f.alto - innerHeight) > PAUSA * innerHeight) comienzo(f);
+      if (dueno(f.e) && e.target.matches(':focus-visible') && -f.caja.getBoundingClientRect().top - Math.max(0, f.alto - innerHeight) > f.pausa * innerHeight) comienzo(f);
     });
   });
   document.addEventListener('click', function(e){
