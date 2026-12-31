@@ -2018,6 +2018,7 @@ document.addEventListener('DOMContentLoaded', function(){
     .fijas :is(.cartela-pie,.territorio)::before{box-shadow:0 -1.6rem 3.2rem rgba(3,10,18,.5)}
     .fijas .cartela-pie{border-top:0; margin-bottom:0}
     .fijas .hoja .puertas{box-sizing:border-box; min-height:100svh; margin:0; padding:2rem 0; display:flex; flex-direction:column; justify-content:center; z-index:0}
+    .fijas .puertas .pu-foto img{height:var(--foto,auto)} .fijas .puertas a[href="#esc-santo"] img{object-position:50% 38%}
     .fijas .puertas .pu-foto img{transform:scale(calc(1.22 - .22 * var(--abre,1)))}
     .fijas .cuarto img{transform:scale(calc(1 + .09 * var(--quieta,0)))}
     .fijas .cartela-alto{transform:translateY(calc(var(--sale,0) * -7svh))}
@@ -6677,6 +6678,20 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   /* Lleva la página al verso n del recorrido. */
   function saltar(n, suave){ scrollBy({top: guia.getBoundingClientRect().top - alto + n * paso, behavior: suave ? 'smooth' : 'instant'}); }
+  /* Con espacio o Av Pág, el mapa pasa de a un lugar. */
+  var destino = 0, pulsado = 0;
+  addEventListener('keydown', function(e){
+    var baja = e.key === ' ' && !e.shiftKey || e.key === 'PageDown', sube = e.key === ' ' && e.shiftKey || e.key === 'PageUp';
+    if (!baja && !sube || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || quieto.matches || document.querySelector('dialog[open]')) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, button, summary, [contenteditable], .mapa')) return;
+    var ahora = performance.now(), r = (alto - guia.getBoundingClientRect().top) / paso, hoja = innerHeight * .9 / paso, n;
+    if (ahora - pulsado < 700) r = destino;
+    if (baja) n = r < -.05 ? 0 : Math.floor(r + .5) + 1; else n = r > FIN + .5 ? FIN : Math.ceil(r - .5) - 1;
+    if (r < -hoja || r > FIN + 1.5 + hoja || n < 0 || n > FIN || sube && r < 0) return;
+    e.preventDefault();
+    if (e.repeat && ahora - pulsado < 600) return;
+    destino = n; pulsado = ahora; saltar(n, true);
+  });
   function de(e){ return e.target.closest('.lug'); }
   function verso(a){ return a && sec.classList.contains('recorre') ? versos.indexOf(a.closest('.verso')) + 1 : 0; }
   function quieta(){ return performance.now() - movido > 180; }
@@ -6720,7 +6735,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if (!cabe.matches) return;
     var rs = fijas.map(function(f){ return f.caja.getBoundingClientRect(); });
     fijas.forEach(function(f, i){
-      var r = rs[i], s = -r.top - Math.max(0, f.alto - h), q = tope(s / (f.pausa * h));
+      var r = rs[i], s = -r.top - Math.max(0, f.alto - h), q = tope(s / ((f.pausa || .01) * h));
       /* En las aperturas la foto termina temprano y enseguida se enciende el nombre; el resto de la pausa es para leerlo. */
       var m = [tope(tope(1 - r.top / h) * .5 + (f.foto ? s / h > 0 ? s / h * 1.7 : 0 : q * .65)), f.foto ? tope((s / h - .12) / .25) : q, tope((s - f.pausa * h) / h)];
       var lejos = r.top > h || r.bottom < 0;
@@ -6739,7 +6754,14 @@ document.addEventListener('DOMContentLoaded', function(){
   function pedir(){ if (!cuadro) cuadro = requestAnimationFrame(andar); }
   function medir(){
     raiz.classList.toggle('fijas', cabe.matches);
-    fijas.forEach(function(f){ f.alto = f.e.offsetHeight; f.e.style.setProperty('--tope', Math.min(0, innerHeight - f.alto) + 'px'); });
+    /* Las fotos de las historias se achican lo justo para que la sección entre entera con su título. */
+    var p = fijas[1].e, foto = p.querySelector('.pu-foto img'); p.style.removeProperty('--foto');
+    if (cabe.matches && p.offsetHeight > innerHeight) p.style.setProperty('--foto', Math.max(96, Math.floor(foto.offsetHeight - (p.offsetHeight - innerHeight) / 2 - 1)) + 'px');
+    /* Lo que ni así entra se lee bajando, sin pausa. */
+    fijas.forEach(function(f){
+      f.alto = f.e.offsetHeight; f.e.style.setProperty('--tope', Math.min(0, innerHeight - f.alto) + 'px');
+      if (!f.foto){ f.pausa = f.alto > innerHeight + 2 ? 0 : .45; f.caja.style.setProperty('--pausa', f.pausa * 100 + 'svh'); }
+    });
     antes = performance.now(); pedir();
   }
   /* Los enlaces llevan al comienzo de la pantalla fija, no a donde haya quedado pegada. */
@@ -6751,7 +6773,8 @@ document.addEventListener('DOMContentLoaded', function(){
     });
     /* Con el teclado, si la hoja siguiente ya la tapa, vuelve a mostrarse. */
     f.e.addEventListener('focusin', function(e){
-      if (dueno(f.e) && e.target.matches(':focus-visible') && -f.caja.getBoundingClientRect().top - Math.max(0, f.alto - innerHeight) > f.pausa * innerHeight) comienzo(f);
+      function ver(){ if (dueno(f.e) && f.e.contains(document.activeElement) && document.activeElement.matches(':focus-visible') && -f.caja.getBoundingClientRect().top - Math.max(0, f.alto - innerHeight) > f.pausa * innerHeight + 2) comienzo(f); }
+      ver(); setTimeout(ver, 120); setTimeout(ver, 400);
     });
   });
   document.addEventListener('click', function(e){
