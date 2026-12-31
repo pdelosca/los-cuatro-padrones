@@ -2015,11 +2015,10 @@ document.addEventListener('DOMContentLoaded', function(){
     .fijas .tramo-fijo{display:block}
     .fijas .tramo-fijo::after{content:""; display:block; height:calc(var(--pausa) + 100svh)}
     .fijas :is(.cartela-alto,.puertas,.ap-fija){position:sticky; top:var(--tope,0px)}
-    .fijas .cartela-pie,.fijas .territorio{margin-top:-100svh}
-    .fijas .historias,.fijas .cartela-pie,.fijas .territorio{position:relative; z-index:1}
-    .fijas :is(.cartela-pie,.puertas,.territorio)::before{content:""; position:absolute; z-index:-1; inset:0 -50vw; background:var(--terreno)}
-    .fijas :is(.cartela-pie,.territorio)::before{box-shadow:0 -1.6rem 3.2rem rgba(3,10,18,.5)}
-    .fijas .cartela-pie{border-top:0; margin-bottom:0}
+    .fijas .historias,.fijas .territorio{margin-top:-100svh}
+    .fijas .historias,.fijas .territorio{position:relative; z-index:1}
+    .fijas :is(.puertas,.territorio)::before{content:""; position:absolute; z-index:-1; inset:0 -50vw; background:var(--terreno)}
+    .fijas :is(.puertas,.territorio)::before{box-shadow:0 -1.6rem 3.2rem rgba(3,10,18,.5)}
     .fijas .hoja .puertas{box-sizing:border-box; min-height:100svh; margin:0; padding:2rem 0; display:flex; flex-direction:column; justify-content:center; z-index:0}
     .fijas .puertas .pu-foto img{height:var(--foto,auto)} .fijas .puertas a[href="#esc-santo"] img{object-position:50% 38%}
     .fijas .puertas .pu-foto img{transform:scale(calc(1.22 - .22 * var(--abre,1)))}
@@ -2096,13 +2095,6 @@ document.addEventListener('DOMContentLoaded', function(){
         <svg viewBox="0 0 800 800" preserveAspectRatio="none" aria-hidden="true"><path class="muro" d="M5 5H795V795H5Z"/><path class="tabique" d="M400 5V296M400 504V795M5 400H296M504 400H795M296 296H318M366 296H504V318M504 366V504H482M434 504H296V482M296 434V296"/><path class="hoja-puerta" d="M318 296V248A48 48 0 0 1 366 296M504 318H552A48 48 0 0 1 504 366M482 504V552A48 48 0 0 1 434 504M296 482H248A48 48 0 0 1 296 434"/></svg>
       </nav>
     </div></div>
-    <dl class="cartela-pie">
-      <div class="campo"><dt>Generaciones</dt><dd>Dieciocho, con Facundo y Camila, los hijos de Pablo, y las nueve de más allá del abanico</dd></div>
-      <div class="campo"><dt>Dato fechado más antiguo</dt><dd>1589</dd></div>
-      <div class="campo"><dt>Departamentos</dt><dd>Once</dd></div>
-      <div class="campo"><dt>Orígenes</dt><dd>Siete</dd></div>
-      <div class="campo"><dt>Levantado sobre</dt><dd>Actas civiles y parroquiales, censos, escrituras y prensa</dd></div>
-    </dl>
   </header>
 
   <div class="tramo-fijo historias"><section class="puertas" aria-labelledby="t-puertas">
