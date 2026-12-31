@@ -22,7 +22,7 @@ sus ríos verdaderos y los cuatro padrones señalados.
 FORM: Plano de mensura. Dirección fijada por el usuario, sin tirada.
 -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Cuatro familias que no se conocían entre sí, repartidas por el país, hasta que en Montevideo terminaron en la misma casa. La línea más larga llega al siglo XVI.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_UY">
@@ -596,7 +596,7 @@ document.addEventListener('DOMContentLoaded', function(){
     font-family:var(--rotulo); font-size:1rem; min-width:2.75rem; height:2.75rem; padding:0 .8rem;
     background:var(--panel); color:var(--tinta); border:1px solid var(--tinta-3); cursor:pointer;
   }
-  .zoom-ctl button:hover{border-color:var(--laton); color:var(--laton)}
+  @media (hover:hover){ .zoom-ctl button:hover{border-color:var(--laton); color:var(--laton)} }
   .zoom-ctl button:focus-visible{outline:2px solid var(--laton); outline-offset:2px}
   .zoom-ayuda{max-width:none; text-align:center; margin:.6rem 0 0; font-family:var(--rotulo); font-size:.8rem; color:var(--tinta-3)}
   .abanico{overflow:hidden; cursor:zoom-in}
@@ -683,7 +683,7 @@ document.addEventListener('DOMContentLoaded', function(){
     min-width:2.75rem; height:2.75rem; padding:0 .55rem;
     color:var(--tinta-2); text-decoration:none;
   }
-  .indice a:hover{color:var(--tinta)}
+  @media (hover:hover){ .indice a:hover{color:var(--tinta)} }
   .indice a:focus-visible{outline:2px solid var(--laton); outline-offset:-4px}
   .indice a[aria-current]{color:var(--laton)}
   .indice a[aria-current]::after{
@@ -776,7 +776,7 @@ document.addEventListener('DOMContentLoaded', function(){
     display:grid; place-items:center; padding:0; border:0; background:none; color:var(--tinta-3); cursor:pointer;
   }
   .emerge.hojita .em-cerrar{top:.5rem}
-  .em-cerrar:hover{color:var(--tinta)}
+  @media (hover:hover){ .em-cerrar:hover{color:var(--tinta)} }
   .em-cerrar:focus-visible{outline:2px solid var(--laton); outline-offset:-4px}
   .em-cerrar svg{width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round}
   .em-cuerpo{padding:1.15rem 1.3rem 1.1rem}
@@ -803,7 +803,7 @@ document.addEventListener('DOMContentLoaded', function(){
     font-family:var(--rotulo); font-size:.92rem; letter-spacing:.02em; color:var(--agua); text-decoration:none;
   }
   .ef-ir svg{width:.8rem; height:.8rem; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
-  .ef-ir:hover{color:var(--laton)}
+  @media (hover:hover){ .ef-ir:hover{color:var(--laton)} }
   .ef-ir:focus-visible{outline:2px solid var(--laton); outline-offset:2px}
 
   @media (prefers-reduced-motion:reduce){
@@ -890,7 +890,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .tl-hechos{display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1rem}
   .tl-hechos button{min-height:2.75rem; padding:0 .8rem; font-family:var(--rotulo); font-size:.92rem; background:var(--panel); color:var(--tinta-2); border:1px solid var(--linea-fuerte); cursor:pointer}
   .tl-hechos b{color:var(--laton); font-weight:700}
-  .tl-hechos button:hover,.tl-hechos button[aria-pressed="true"]{border-color:var(--laton); color:var(--tinta)}
+  .tl-hechos button[aria-pressed="true"]{border-color:var(--laton); color:var(--tinta)} @media (hover:hover){ .tl-hechos button:hover{border-color:var(--laton); color:var(--tinta)} }
   .tl-hechos button:focus-visible,.tl-control input:focus-visible{outline:2px solid var(--laton); outline-offset:2px}
   .tl-control{position:sticky; top:0; z-index:3; background:var(--terreno); padding:.8rem 0 0; border-bottom:1px solid var(--linea-fuerte)}
   .tl-dice{margin:0; max-width:none; min-height:4.8rem; font-size:.98rem; line-height:1.55; color:var(--tinta-2)}
@@ -939,7 +939,7 @@ document.addEventListener('DOMContentLoaded', function(){
     flex:none; min-height:2.75rem; padding:0 .8rem; font-family:var(--rotulo); font-size:.85rem;
     background:var(--panel); color:var(--tinta); border:1px solid var(--tinta-3); cursor:pointer;
   }
-  .cam-quitar:hover{border-color:var(--laton); color:var(--laton)}
+  @media (hover:hover){ .cam-quitar:hover{border-color:var(--laton); color:var(--laton)} }
   .cam-quitar:focus-visible{outline:2px solid var(--laton); outline-offset:2px}
   .cam-sub{margin:.3rem 0 0; font-family:var(--rotulo); font-size:.85rem; color:var(--tinta-3)}
   .cam-pasos{list-style:none; margin:1.2rem 0 0; padding:0 0 0 1.4rem}
@@ -1034,7 +1034,7 @@ document.addEventListener('DOMContentLoaded', function(){
     font-family:var(--rotulo); font-size:.875rem; letter-spacing:.01em;
     padding:.3rem .62rem; cursor:pointer; transition:border-color .15s ease, color .15s ease, background-color .15s ease;
   }
-  .tl-filtros button:hover,.tl-play:hover,.pc-btn:hover{border-color:var(--laton); color:var(--laton)}
+  @media (hover:hover){ .tl-filtros button:hover,.tl-play:hover,.pc-btn:hover{border-color:var(--laton); color:var(--laton)} }
   .tl-filtros button[aria-pressed="true"],.tl-play[aria-pressed="true"],.pc-btn[aria-pressed="true"]{
     background:var(--tinta); color:var(--papel); border-color:var(--tinta);
   }
@@ -1057,7 +1057,7 @@ document.addEventListener('DOMContentLoaded', function(){
     border:1px solid var(--linea); background:transparent; color:var(--tinta-3);
     font-family:var(--rotulo); font-size:.875rem; padding:.22rem .5rem; cursor:pointer;
   }
-  .calc-par-ej button:hover{border-color:var(--laton); color:var(--tinta)}
+  @media (hover:hover){ .calc-par-ej button:hover{border-color:var(--laton); color:var(--tinta)} }
   .calc-par-res{margin:.2rem 0 0; font-size:.9rem; line-height:1.5; color:var(--tinta)}
 
   @media print{ dialog.visor,.puertas,.tl-barra-ctl,.pc-herramientas,.calc-par{display:none!important} }
@@ -1087,7 +1087,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .or-viajero{fill:var(--tinta); stroke:var(--laton); stroke-width:2; pointer-events:none}
   .or-paseo{grid-column:1 / -1; display:flex; align-items:center; gap:1rem; min-height:2.75rem}
   .or-paseo button{min-height:2.75rem; padding:0 1rem; font-family:var(--rotulo); font-size:.95rem; background:var(--panel); color:var(--tinta); border:1px solid var(--laton); cursor:pointer}
-  .or-paseo button:hover{background:rgba(224,177,88,.18)}
+  @media (hover:hover){ .or-paseo button:hover{background:rgba(224,177,88,.18)} }
   .or-paseo button:focus-visible{outline:2px solid var(--laton); outline-offset:2px}
   .or-paseo span{font-family:var(--rotulo); font-size:.95rem; color:var(--tinta-2)}
   .lamina .recorte{width:min(100%,24rem); margin-top:.6rem}
@@ -1382,7 +1382,7 @@ document.addEventListener('DOMContentLoaded', function(){
     display:flex; align-items:center; justify-content:center; gap:.5rem; min-width:2.75rem; height:2.75rem; padding:0 .7rem;
     border:0; background:none; color:var(--tinta); font-family:var(--rotulo); font-size:.86rem; text-align:left; cursor:pointer;
   }
-  .ind-abrir:hover{color:var(--laton)}
+  @media (hover:hover){ .ind-abrir:hover{color:var(--laton)} }
   .ind-abrir:focus-visible{outline:2px solid var(--laton); outline-offset:-4px}
   .ind-abrir .ind-ico{flex:none}
   .ind-txt{display:none}
@@ -1416,7 +1416,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .pi-fila{display:flex; align-items:center; justify-content:space-between; gap:1rem}
   .pi-cab h2{margin:0; font-family:var(--didona); font-weight:500; font-size:1.7rem; line-height:1.2}
   .pi-cerrar{flex:none; width:2.75rem; height:2.75rem; margin-right:-.7rem; display:grid; place-items:center; border:0; background:none; color:var(--tinta-2); cursor:pointer}
-  .pi-cerrar:hover{color:var(--laton)}
+  @media (hover:hover){ .pi-cerrar:hover{color:var(--laton)} }
   .pi-cerrar svg{width:1.1rem; height:1.1rem; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round}
   .pi-cab label{display:block; margin:.5rem 0 .4rem; font-size:.95rem; color:var(--tinta-2)}
   .pi-cab input{box-sizing:border-box; width:100%; min-height:2.9rem; padding:.55rem .75rem; border:1px solid var(--tinta-3); background:var(--terreno); color:var(--tinta); font:inherit}
@@ -1666,7 +1666,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .vi-cab{grid-area:cab; display:flex; align-items:center; gap:.4rem; padding:.7rem .9rem .5rem 1.4rem}
   .vi-cuenta{margin:0 auto 0 0; padding:.2rem .7rem; border-radius:1rem; background:#06121f; font-family:var(--rotulo); font-size:1rem; color:var(--tinta-2); font-variant-numeric:tabular-nums}
   dialog.visor .vi-b{display:grid; place-items:center; width:2.9rem; height:2.9rem; padding:0; border:0; border-radius:50%; background:#1b3046; color:#f2f6fa; cursor:pointer; transition:background-color .15s,color .15s,transform .15s}
-  dialog.visor .vi-b:hover{background:var(--laton); color:var(--terreno)}
+  @media (hover:hover){ dialog.visor .vi-b:hover{background:var(--laton); color:var(--terreno)} }
   dialog.visor .vi-b:active{transform:scale(.93)}
   dialog.visor .vi-b:focus-visible{outline:2px solid var(--laton); outline-offset:3px}
   .vi-b svg{width:1.25rem; height:1.25rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
@@ -1743,8 +1743,8 @@ document.addEventListener('DOMContentLoaded', function(){
       @keyframes numeral{to{transform:translateY(-45%); opacity:.2}}
       .tl-barra{transform-origin:0 50%; animation:avance linear both; animation-timeline:view(); animation-range:entry 0% cover 28%}
       .relato p.entrada{view-timeline:--ent block}
-      .pal{animation:palabra linear both; animation-timeline:--ent; animation-range:cover calc(16% + var(--i) * 26%) cover calc(24% + var(--i) * 26%)}
-      @keyframes palabra{from{color:#5f6b76}}
+      .pal{animation:palabra linear both; animation-timeline:--ent; animation-range:cover calc(12% + var(--i) * 40%) cover calc(17% + var(--i) * 40%)}
+      @keyframes palabra{from{color:#a05e00}}
     }
   }
 
@@ -1753,7 +1753,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .lamina img,.puertas img,.or-foto img{background:var(--linea)}
   .tl-fila{padding:.45rem 0 .75rem}
   .tl-filtros button{border:0; border-bottom:2px solid transparent; border-radius:0; background:none; color:var(--tinta-2)}
-  .tl-filtros button:hover{color:var(--tinta)}
+  @media (hover:hover){ .tl-filtros button:hover{color:var(--tinta)} }
   .tl-filtros button[aria-pressed="true"]{background:none; color:var(--laton); border-bottom-color:var(--laton)}
   .cert-datos > div:is(:first-child,:last-child){grid-column:1/-1}
   .cert-datos > div:nth-child(odd){border-right:0}
@@ -1771,7 +1771,7 @@ document.addEventListener('DOMContentLoaded', function(){
   .pc-mas{grid-column:-2/-1; justify-self:start; min-height:2.75rem; margin:.2rem 1.4rem 1rem; padding:0 1.1rem; border:1px solid var(--linea-fuerte); border-radius:.45rem; background:none; color:var(--laton); font-family:var(--rotulo); font-size:1rem; cursor:pointer}
   .pc-lista[hidden]{padding:0} .pc-lista[hidden] + .pc-mas{margin-top:1.1rem}
   @media screen and (min-width:56rem){ .pc-banda:has(.pc-mas) .pc-rot{grid-row:1/span 2} }
-  .pc-mas:hover{border-color:var(--laton)} .pc-mas:focus-visible{outline:2px solid var(--laton); outline-offset:3px}
+  @media (hover:hover){ .pc-mas:hover{border-color:var(--laton)} } .pc-mas:focus-visible{outline:2px solid var(--laton); outline-offset:3px}
   @media print{ .pc-mas{display:none} .pc-lista[hidden]{display:block!important; content-visibility:visible!important} }
   @media screen{ .pc-cartela .pc-busqueda{margin-bottom:1.4rem} }
 
@@ -2052,6 +2052,17 @@ document.addEventListener('DOMContentLoaded', function(){
   .calc-par input{font-size:1rem; border-color:var(--tinta-3)}
   /* Con el índice abajo, lo que recibe el foco no queda debajo de la barra. */
   @media screen and (max-width:89.99rem){ html{scroll-padding-bottom:6rem} }
+  .bus-lista{overscroll-behavior:contain}
+  @media (min-width:48rem){ .ay-fotos{align-items:stretch} }
+  .mapa .sitio.menor text{paint-order:stroke; stroke:var(--terreno); stroke-width:3px; stroke-linejoin:round}
+  dialog.visor .vi-b{-webkit-tap-highlight-color:transparent}
+  /* Teléfono acostado: nada queda bajo la cámara. */
+  @media screen and (orientation:landscape) and (max-height:30rem){
+    .hoja{border-inline:solid transparent; border-inline-width:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+    :is(.padron-cuerpo .plena,.travesia,.ap-foto) figcaption{padding-inline:calc(1rem + env(safe-area-inset-left,0px)) calc(1rem + env(safe-area-inset-right,0px))}
+  }
+  dialog.visor{padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+  .panel-ind{padding-left:env(safe-area-inset-left,0px); width:min(30rem + env(safe-area-inset-left,0px),100vw)}
 </style>
 
 <div class="atajos"><a href="#p1">Saltar al capítulo I</a><button type="button" id="atajo-indice" hidden>Abrir el índice</button></div>
@@ -2063,8 +2074,8 @@ document.addEventListener('DOMContentLoaded', function(){
     <div class="tramo-fijo"><div class="cartela-alto">
       <h1>Los cuatro<br><em>padrones</em></h1>
       <p class="bajada">
-        Cuatro familias que no se conocían entre sí, repartidas por el país durante casi
-        dos siglos, hasta que en Montevideo terminaron en la misma casa. La línea se sigue en papel hasta Sestao, en Vizcaya, en 1703 y hasta unas tierras entre el
+        Cuatro familias que no se conocían entre sí vivieron repartidas por el país durante casi
+        dos siglos, hasta que en Montevideo terminaron en la misma casa. La línea se sigue en papel hasta Sestao, en Vizcaya, en 1703, y hasta unas tierras entre el
         Sarandí y el Marincho, cuando esto todavía no era un país.
         <span class="que-es">Un padrón puede ser un terreno o una lista de gente. Acá es las dos cosas.</span>
       </p>
@@ -2166,8 +2177,8 @@ document.addEventListener('DOMContentLoaded', function(){
       <a href="#p2" aria-hidden="true" tabindex="-1"><g class="sitio s2"><circle cx="440.6" cy="279.6" r="5.5"/><text x="451.6" y="271.6" text-anchor="start">Tacuarí</text></g></a>
       <a href="#p4" aria-hidden="true" tabindex="-1"><g class="sitio s3"><circle cx="317.5" cy="509.3" r="5.5"/><text x="328.5" y="501.3" text-anchor="start">Minas</text></g></a>
       <a href="#p3" aria-hidden="true" tabindex="-1"><g class="sitio s4"><circle cx="228.9" cy="568.9" r="5.5"/><text x="220.0" y="550.0" text-anchor="end">Montevideo</text></g></a>
-      <g class="sitio menor"><circle cx="399.2" cy="379.7" r="3"/><text x="408.2" y="372.7" text-anchor="start">Treinta y Tres</text></g>
-      <g class="sitio menor"><circle cx="194.6" cy="396.6" r="3"/><text x="185.6" y="383.0" text-anchor="end">Durazno</text></g>
+      <g class="sitio menor"><circle cx="399.2" cy="379.7" r="3"/><text x="399.2" y="371.7" text-anchor="middle">Treinta y Tres</text></g>
+      <g class="sitio menor"><circle cx="194.6" cy="396.6" r="3"/><text x="184" y="377" text-anchor="start">Durazno</text></g>
       <g class="sitio menor"><circle cx="68.6" cy="520.0" r="3"/><text x="77.6" y="513.0" text-anchor="start">Colonia</text></g>
       <g class="sitio menor"><circle cx="374.5" cy="561.9" r="3"/><text x="383.5" y="573.9" text-anchor="start">José Ignacio</text></g>
     </g>
@@ -2189,12 +2200,15 @@ document.addEventListener('DOMContentLoaded', function(){
         que se le da en el Uruguay al número con que el catastro anota cada propiedad, y también a una lista de personas. Cada padrón termina en uno de los cuatro abuelos de Pablo. Pablo ocupa la casilla número uno de este árbol, y las generaciones se cuentan desde él: la primera es la suya, la segunda la de sus padres, la tercera la de sus abuelos.
       </p>
       <p>
-        De España vinieron las líneas más largas. Los de los Campos y los García vienen de Vizcaya, de donde eran Miguel de los Campos y Manuel García de la Fuente, dos consuegros; a Miguel lo bautizaron en <span class="anio">1753</span> en Las Carreras, una aldea del valle de Ciérvana. Los Nin salieron de El Vendrell,
+        De España partieron las líneas más largas. Los de los Campos y los García vienen de Vizcaya, de donde eran Miguel de los Campos y Manuel García de la Fuente, dos consuegros; a Miguel lo bautizaron en <span class="anio">1753</span> en Las Carreras, una aldea del valle de Ciérvana. Los Nin salieron de El Vendrell,
         en Cataluña, y se repartieron entre <a class="lug" href="#dep-montevideo" data-l="montevideo">Montevideo</a> y <a class="lug" href="#dep-colonia" data-l="colonia">Colonia</a>, donde Esteban Nin se casó en 1821. Los
         Cabal eran de Córdoba: un Rafael Cabal figura en 1846 entre los
-        españoles presentados en <a class="lug" href="#dep-montevideo" data-l="montevideo">Montevideo</a>. De Canarias vinieron los Calleros y los Luzardo, labradores. Antes, en el siglo XVIII, habían llegado soldados del rey, pobladores y comerciantes de Valencia, Andalucía, Galicia y León, que aparecen en cada padrón. De Italia vinieron los Sacarello y los Parodi, genoveses
+        españoles presentados en <a class="lug" href="#dep-montevideo" data-l="montevideo">Montevideo</a>. De Canarias llegaron los Calleros y los Luzardo, labradores. Antes, en el siglo XVIII, habían arribado soldados del rey, pobladores y comerciantes de Valencia, Andalucía, Galicia y León, que aparecen en cada padrón.
+      </p>
+      <p>
+        De Italia llegaron los Sacarello y los Parodi, genoveses
         que se casaron en Génova en 1826; su hijo Bartolo, nacido allá, terminó de patrón de goleta
-        en el Río de la Plata. Mucho antes, en 1765, había llegado del Piamonte Juan Bautista Crosa, el que le dio nombre a <a class="lug" href="#dep-montevideo" data-l="montevideo">Peñarol</a>. También era italiano Juan Soma, abuelo materno de Eloy, el abuelo de Pablo; ya estaba en el Uruguay a fines de la década de <span class="anio">1860</span>.
+        en el Río de la Plata. Mucho antes, en 1765, había llegado del Piamonte Juan Bautista Crosa, el que le dio nombre a <a class="lug" href="#dep-montevideo" data-l="montevideo">Peñarol</a>. También era italiano Juan Soma, abuelo materno de Eloy, uno de los abuelos de Pablo; ya estaba en el Uruguay a fines de la década de <span class="anio">1860</span>.
       </p>
       <p>
         <a class="lug" href="#dep-cerro-largo" data-l="cerro-largo treinta-y-tres">Tacuarí</a> no es un pueblo sino un río, y hace de frontera entre <a class="lug" href="#dep-cerro-largo" data-l="cerro-largo">Cerro Largo</a> y <a class="lug" href="#dep-treinta-y-tres" data-l="treinta-y-tres">Treinta y
@@ -2210,7 +2224,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <!-- ORIGENES: lo escribe herramientas/origenes_y_tiempo.py -->
   <section class="origenes-mapa" aria-labelledby="t-origenes">
     <h2 id="t-origenes">De dónde vinieron</h2>
-    <p class="or-intro">El primero que se conoce es <a class="nombre" href="#pc-105470" data-f="105470">Bartolomé González de Villaverde</a>, de León, que vino con las expediciones de Mendoza y de Cabeza de Vaca, a mediados del siglo XVI. Una hija suya se casó en <span class="anio">1589</span>. A Montevideo vinieron desde La Palma, con los primeros pobladores, en <span class="anio">1726</span>. Casi siglo y medio después todavía llegaban Juan Soma, de Italia, y los Duarte, del sur del Brasil. Cada número del mapa lleva a su renglón. El año es el primero en que un papel los encuentra de este lado, no siempre el del viaje. Los números de borde cortado son lugares sin precisar.</p>
+    <p class="or-intro">El primero que se conoce es <a class="nombre" href="#pc-105470" data-f="105470">Bartolomé González de Villaverde</a>, de León, que vino con las expediciones de Mendoza y de Cabeza de Vaca, a mediados del siglo XVI. Una hija suya se casó en <span class="anio">1589</span>. A Montevideo, otros antepasados llegaron desde La Palma, con los primeros pobladores, en <span class="anio">1726</span>. Casi siglo y medio después todavía llegaban Juan Soma, de Italia, y los Duarte, del sur del Brasil. Cada número del mapa lleva a su renglón. El año es el primero en que un papel los encuentra de este lado, no siempre el del viaje. Los números de borde cortado son lugares sin precisar.</p>
     <div class="or-hojas">
       <figure class="lamina-or or-sur">
         <svg viewBox="0 0 460 543" role="group" aria-label="El sur de América">
@@ -2459,7 +2473,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
         <figure class="lamina">
           <img src="img/plaza-durazno-besnes-1839.webp" width="1600" height="1047" loading="lazy" decoding="async" alt="Acuarela con los cuatro frentes de una plaza: casas bajas de azotea y ranchos de paja">
-          <figcaption>La plaza del Durazno, el departamento por el que lo eligieron diputado, en marzo de 1839. Acuarela de Juan Manuel Besnes e Irigoyen, en <em>Rememoraciones centenarias</em>, 1930</figcaption>
+          <figcaption>La plaza del Durazno —el departamento por el que lo eligieron diputado—, pintada en marzo de 1839. Acuarela de Juan Manuel Besnes e Irigoyen, en <em>Rememoraciones centenarias</em>, 1930</figcaption>
         </figure>
         </div>
 
@@ -2549,7 +2563,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </p>
 
         <p>
-          Felipe Pascual se había casado en Trinidad el 3 de abril de <span class="anio">1830</span>, meses antes de la Jura, con <a class="nombre" href="#pc-33" id="h-33" data-f="33">Margarita García Martínez</a>, hija de otro vizcaíno, Manuel García de la Fuente. El genealogista Juan Alejandro Apolant lo hace de Galdames, el valle vecino de Las Carreras, a pocos kilómetros de Bilbao, y casi seguro es el Pablo Manuel García que se bautizó allí en <span class="anio">1750</span>. Manuel pobló unas diecisiete leguas del otro lado del río Negro, junto al arroyo Paucu, y murió antes de <span class="anio">1810</span>, cuando Gertrudis ya figura viuda. La madre de Margarita, Gertrudis Martínez, venía de una familia llegada a Montevideo desde Río Grande hacia <span class="anio">1763</span>; volvió a casarse con Luis Mas, y en <span class="anio">1811</span> la familia entera, con los abuelos José Martínez de Sierra y Ana de Sosa ya pasados de los setenta, figura en el padrón de los que siguieron a Artigas en el Éxodo. Para aquel casamiento de 1830, las proclamas se dispensaron por comisión de Dámaso Antonio Larrañaga, que gobernaba entonces la Iglesia del país. Felipe Pascual y Margarita tuvieron por lo menos
+          Felipe Pascual se había casado en Trinidad el 3 de abril de <span class="anio">1830</span>, meses antes de la Jura, con <a class="nombre" href="#pc-33" id="h-33" data-f="33">Margarita García Martínez</a>, hija de otro vizcaíno, Manuel García de la Fuente. El genealogista Juan Alejandro Apolant lo hace de Galdames, el valle vecino de Las Carreras, a pocos kilómetros de Bilbao, y casi seguro es el Pablo Manuel García que se bautizó allí en <span class="anio">1750</span>. Manuel pobló unas diecisiete leguas del otro lado del río Negro, junto al arroyo Paucu, y murió antes de <span class="anio">1810</span>, cuando su mujer, Gertrudis Martínez —madre de Margarita—, ya figura viuda. Gertrudis venía de una familia llegada a Montevideo desde Río Grande hacia <span class="anio">1763</span>; volvió a casarse con Luis Mas, y en <span class="anio">1811</span> la familia entera, con los abuelos José Martínez de Sierra y Ana de Sosa ya pasados de los setenta, figura en el padrón de los que siguieron a Artigas en el Éxodo. Para aquel casamiento de 1830, las proclamas se dispensaron por comisión de Dámaso Antonio Larrañaga, que gobernaba entonces la Iglesia del país. Felipe Pascual y Margarita tuvieron por lo menos
           nueve hijos.
         </p>
 
@@ -2563,7 +2577,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
         <p>
           En julio de <span class="anio">1879</span>, para el aniversario de la Jura, la banda de música
-          del pueblo lo felicitó: era el hombre que había hecho jurar la Constitución en la plaza. Ese
+          del pueblo felicitó a Felipe Pascual: era el hombre que había hecho jurar la Constitución en la plaza. Ese
           mismo año el semanario <em>La Trinidad</em> anotó que la familia Campos se radicaba
           "definitivamente" en Trinidad. Murió en Las Piedras, donde había nacido, el <span
           class="anio">5 de junio de 1889</span>, a los ochenta y nueve años, aunque el acta le puso noventa y tres. Diez años más tarde, en
@@ -3022,7 +3036,11 @@ document.addEventListener('DOMContentLoaded', function(){
         </figure>
 
         <p>
-          Antonio y Antonia habían venido del sur del Brasil: su hija Joaquina, al casarse en <span class="anio">1894</span>, dijo haber nacido en <span class="anio">1864</span> en San Juan Bautista de Camacuán, que es Camaquã, en Río Grande; otro hijo, Bernabé, jornalero, muerto en Melo en enero de <span class="anio">1923</span>, figura también "nacido en Camacuá", y la defunción de Paulina en Melo en <span class="anio">1917</span> anota a su padre como "Antonio J. Duarte, brasilero". En esa parroquia de Camaquã, a fines de septiembre de <span class="anio">1857</span>, se había casado un Antonio José Duarte con una Antonia Gonçalves Magalhães, los dos de ahí<a class="ast" id="ra-camaqua" href="#nota-camaqua" aria-label="Nota: Antonio Duarte y Antonia González en Camaquã">*</a>. Él era hijo de Jerónimo José Duarte y Pedra Maria; ella, de Manoel Gonçalves Magalhães y Joaquina Rodrigues Tavares, y a la hija bautizada el 1 de enero de <span class="anio">1865</span> (nacida en abril de <span class="anio">1864</span>) le tocó el nombre de esa abuela. En la misma página del libro se casa una hermana de Antonio, Joaquina Maria. Al año siguiente bautizaron a un hijo, Ezequiel, con los abuelos Duarte de padrinos, y el vicario anotó de dónde venía cada uno: los Duarte, de España; Manoel, de Triunfo, río Yacuí arriba; Joaquina, de Camaquã.
+          Antonio y Antonia habían venido del sur del Brasil: su hija Joaquina, al casarse en <span class="anio">1894</span>, dijo haber nacido en <span class="anio">1864</span> en San Juan Bautista de Camacuán, que es Camaquã, en Río Grande; otro hijo, Bernabé, jornalero, muerto en Melo en enero de <span class="anio">1923</span>, figura también "nacido en Camacuá", y la defunción de Paulina en Melo en <span class="anio">1917</span> anota a su padre como "Antonio J. Duarte, brasilero". En esa parroquia de Camaquã, a fines de septiembre de <span class="anio">1857</span>, se había casado un Antonio José Duarte con una Antonia Gonçalves Magalhães, los dos de ahí<a class="ast" id="ra-camaqua" href="#nota-camaqua" aria-label="Nota: Antonio Duarte y Antonia González en Camaquã">*</a>. Él era hijo de Jerónimo José Duarte y Pedra Maria; ella, de Manoel Gonçalves Magalhães y Joaquina Rodrigues Tavares, y a la hija bautizada el 1 de enero de <span class="anio">1865</span> (nacida en abril de <span class="anio">1864</span>) le tocó el nombre de esa abuela. En la misma página del libro se casa una hermana de Antonio, Joaquina Maria.
+        </p>
+
+        <p>
+          Al año siguiente, Antonio y Antonia bautizaron a un hijo, Ezequiel, con los abuelos Duarte de padrinos, y el vicario anotó de dónde venía cada uno: los Duarte, de España; Manoel, de Triunfo, río Yacuí arriba; Joaquina, de Camaquã.
         </p>
 
         <p>
@@ -3030,7 +3048,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </p>
 
         <p>
-          Los abuelos de Antonia eran gente del sur del Brasil: por Manoel, Luiz Gonçalves de Magalhães y Genoveva Maria de Jesus, de Triunfo; por Joaquina, Antônio José Tavares, de Santa Catarina, y Dâmasa Angela da Fonseca, de Patrulha. Una generación más atrás reaparecen las islas. En <span class="anio">1803</span>, al bautizar a otro hijo, Antônio José y Dâmasa dieron por padres a otro Antônio José Tavares y a Maria Francisca Rosa, los dos de Pico, en las Azores; a Ângelo da Fonseca, de la ciudad de Río de Janeiro, y a Rosa Maria da Encarnação, también de Pico.
+          Los abuelos de Antonia eran gente del sur del Brasil: por Manoel, Luiz Gonçalves de Magalhães y Genoveva Maria de Jesus, de Triunfo; por Joaquina, Antônio José Tavares, de Santa Catarina, y Dâmasa Angela da Fonseca, de Patrulha. Una generación más atrás reaparecen las islas. En <span class="anio">1803</span>, al bautizar a un hermano de Joaquina, Antônio José dio por padres a otro Antônio José Tavares y a Maria Francisca Rosa, los dos de Pico, en las Azores; y Dâmasa, a Ângelo da Fonseca, de la ciudad de Río de Janeiro, y a Rosa Maria da Encarnação, también de Pico.
         </p>
 
         <figure class="lamina">
@@ -3047,7 +3065,11 @@ document.addEventListener('DOMContentLoaded', function(){
         </p>
 
         <p>
-          Tomás nació en Treinta y Tres el 7 de marzo de <span class="anio">1871</span><a class="ast" id="ra-9" href="#nota-2-2" aria-label="Nota: Tomás Britos, 7 de marzo de 1871">*</a>. Tuvo un hermano con casi el mismo nombre, Tomás Villanueva Britos, nacido el 22 de septiembre de <span class="anio">1874</span> en la Costa de la Yeguada, que en <span class="anio">1901</span> se casó con Avelina Silvera en Los Laureles, en Treinta y Tres. En esa acta declaró a los mismos padres, Félix Brito, paraguayo, y Amara Burgos. Los dos anduvieron por los mismos pagos, y los papeles los confunden más de una vez. Rufina murió en Treinta y Tres en <span class="anio">1944</span>, y Tomás, el 5 de junio de <span class="anio">1956</span>, en San Bautista, en Canelones, adonde había ido a parar buena parte de la familia.
+          Tomás nació en Treinta y Tres el 7 de marzo de <span class="anio">1871</span><a class="ast" id="ra-9" href="#nota-2-2" aria-label="Nota: Tomás Britos, 7 de marzo de 1871">*</a>. Tuvo un hermano con casi el mismo nombre, Tomás Villanueva Britos, nacido el 22 de septiembre de <span class="anio">1874</span> en la Costa de la Yeguada, que en <span class="anio">1901</span> se casó con Avelina Silvera en Los Laureles, en Treinta y Tres. En esa acta declaró a los mismos padres, Félix Brito, paraguayo, y Amara Burgos. Los dos anduvieron por los mismos pagos, y los papeles los confunden más de una vez.
+        </p>
+
+        <p>
+          Tomás y Rufina se habían casado en <span class="anio">1896</span>. Ella murió en Treinta y Tres en <span class="anio">1944</span>, y él, el 5 de junio de <span class="anio">1956</span>, en San Bautista, en Canelones, adonde había ido a parar buena parte de la familia.
         </p>
 
         <p>
@@ -3287,7 +3309,15 @@ document.addEventListener('DOMContentLoaded', function(){
           Soler</a> nació hacia <span class="anio">1791</span> en El Vendrell, así
           que su viaje fue posterior. Era hijo de <a class="nombre" href="#pc-192" id="h-192" data-f="192">Antonio Nin y
           Estalella</a> y de <a class="nombre" href="#pc-193" id="h-193" data-f="193">María
-          Soler</a>. Aunque varias genealogías lo hacen natural de Lliurona de Albañá, la partida original de su casamiento en Sant Salvador del Vendrell, el 16 de noviembre de <span class="anio">1777</span>, corrige el dato y revela su oficio: Anton Nin era tonelero (<em>boter</em>), natural de La Llacuna (parroquia de Sant Pere de Vilademàger, obispado de Barcelona), hijo de los labradores (<em>pagesos</em>) <a class="nombre" href="#pc-384" data-f="384">Joseph Nin</a> y <a class="nombre" href="#pc-385" data-f="385">Maria Estalella</a>; María Soler era hija de <a class="nombre" href="#pc-386" data-f="386">Rafel Soler</a>, también labrador de El Vendrell, y de <a class="nombre" href="#pc-387" data-f="387">Theresa Ramon</a>. Rafel y Theresa se habían casado en ese mismo pueblo el 25 de julio de <span class="anio">1746</span>, día de Santiago. Él era soltero y ya trabajaba la tierra, como su padre, <a class="nombre" href="#pc-772" data-f="772">Raphel Soler</a>, que vivía todavía, igual que la madre, <a class="nombre" href="#pc-773" data-f="773">Magdalena Queralt</a>. Ella era hija de otro labrador, <a class="nombre" href="#pc-774" data-f="774">Salvador Ramon</a>, que ya había muerto, y de <a class="nombre" href="#pc-775" data-f="775">Margarida Dalmau</a>. Con ellos la familia llega a cuatro generaciones en El Vendrell. El 4 de abril de <span class="anio">1821</span> Esteban se casó en
+          Soler</a>. Aunque varias genealogías lo hacen natural de Lliurona de Albañá, la partida original de su casamiento en Sant Salvador del Vendrell, el 16 de noviembre de <span class="anio">1777</span>, corrige el dato y revela su oficio: Anton Nin era tonelero (<em>boter</em>), natural de La Llacuna (parroquia de Sant Pere de Vilademàger, obispado de Barcelona), hijo de los labradores (<em>pagesos</em>) <a class="nombre" href="#pc-384" data-f="384">Joseph Nin</a> y <a class="nombre" href="#pc-385" data-f="385">Maria Estalella</a>; María Soler era hija de <a class="nombre" href="#pc-386" data-f="386">Rafel Soler</a>, también labrador de El Vendrell, y de <a class="nombre" href="#pc-387" data-f="387">Theresa Ramon</a>.
+        </p>
+
+        <p>
+          Rafel y Theresa se habían casado en ese mismo pueblo el 25 de julio de <span class="anio">1746</span>, día de Santiago. Él era soltero y ya trabajaba la tierra, como su padre, <a class="nombre" href="#pc-772" data-f="772">Raphel Soler</a>, que vivía todavía, igual que la madre, <a class="nombre" href="#pc-773" data-f="773">Magdalena Queralt</a>. Ella era hija de otro labrador, <a class="nombre" href="#pc-774" data-f="774">Salvador Ramon</a>, que ya había muerto, y de <a class="nombre" href="#pc-775" data-f="775">Margarida Dalmau</a>. Con ellos la familia llega a cuatro generaciones en El Vendrell.
+        </p>
+
+        <p>
+          El 4 de abril de <span class="anio">1821</span> Esteban se casó en
           Colonia del Sacramento con <a class="nombre" href="#pc-97" id="h-97" data-f="97">Juana Eusebia Alagón Crosa</a>,
           colonense, y entre sus hijos estuvieron Silveria, Alejandrina y Federico. Ese mismo año el Cabildo de Colonia
           designó a un José Alagón, casi seguro el padre de Juana, para representar a la ciudad en el
@@ -3671,7 +3701,15 @@ document.addEventListener('DOMContentLoaded', function(){
         </p>
 
         <p>
-          Por el lado de la madre venía de una familia vieja de la ciudad: su abuela Juana Medina era nieta de José Fernández de Medina y Lucía Lorenzo, canarios de la isla de La Palma que figuran entre los primeros pobladores de Montevideo, en <span class="anio">1726</span>. A José lo llamaban el Palmero; fue ocho veces cabildante, dueño de la chacra más valiosa del Miguelete y, como alcalde de primer voto en <span class="anio">1732</span>, participó en las juntas de paz con el cacique Tacú para cerrar la guerra minuana que dos años antes había desatado Domingo Martínez, del padrón I. Su abuelo, Mateo Vidal, había nacido en Sanlúcar de Barrameda, iba y venía en una lancha entre Montevideo y Buenos Aires y era el síndico del Cabildo que en <span class="anio">1778</span> propuso fundar un hospital para los pobres, el que después fue el Hospital de Caridad y hoy es el Maciel<a class="ast" id="ra-27" href="#nota-3-13" aria-label="Nota: Mateo Vidal, el del hospital">*</a>. En el pedido hablaba de los enfermos de la campaña, "tendidos en el suelo de una choza, cubierta de cuatro pajas o pedazos de cuero". El censo de <span class="anio">1769</span> lo encuentra en la ciudad con Juana, todavía sin hijos, y con tres personas esclavizadas: Joaquín, Juana Francisca y Miguel. Tres años después tenía dos chacras en el Miguelete y una casa alquilada a siete inquilinos, y llegó a alférez real, un cargo que se compraba en remate. En <span class="anio">1793</span> ofreció doscientos cincuenta pesos; al año siguiente, en Buenos Aires, un apoderado pujó por él hasta trescientos ochenta y se lo ganó a un tal Ángel Villegas. El título le llegó recién en <span class="anio">1798</span>. Había muerto en <span class="anio">1803</span>, dos días después de hacer testamento. Dos hermanos de la madre anduvieron en la vida pública: Mateo, doctor y cura de la Matriz, que en <span class="anio">1813</span> fue diputado a la Asamblea de Buenos Aires junto con Larrañaga, y José, casi seguro el mismo José Vidal que fue su padrino, que en <span class="anio">1833</span> era defensor de menores y esclavos de Montevideo y después llegó a senador.
+          Por el lado de la madre venía de una familia vieja de la ciudad: su abuela Juana Medina era nieta de José Fernández de Medina y Lucía Lorenzo, canarios de la isla de La Palma que figuran entre los primeros pobladores de Montevideo, en <span class="anio">1726</span>. A José lo llamaban el Palmero; fue ocho veces cabildante, dueño de la chacra más valiosa del Miguelete y, como alcalde de primer voto en <span class="anio">1732</span>, participó en las juntas de paz con el cacique Tacú para cerrar la guerra minuana que dos años antes había desatado Domingo Martínez, del padrón I.
+        </p>
+
+        <p>
+          Su abuelo, Mateo Vidal, había nacido en Sanlúcar de Barrameda, iba y venía en una lancha entre Montevideo y Buenos Aires y era el síndico del Cabildo que en <span class="anio">1778</span> propuso fundar un hospital para los pobres, el que después fue el Hospital de Caridad y hoy es el Maciel<a class="ast" id="ra-27" href="#nota-3-13" aria-label="Nota: Mateo Vidal, el del hospital">*</a>. En el pedido hablaba de los enfermos de la campaña, "tendidos en el suelo de una choza, cubierta de cuatro pajas o pedazos de cuero". El censo de <span class="anio">1769</span> lo encuentra en la ciudad con Juana, todavía sin hijos, y con tres personas esclavizadas: Joaquín, Juana Francisca y Miguel. Tres años después tenía dos chacras en el Miguelete y una casa alquilada a siete inquilinos, y llegó a alférez real, un cargo que se compraba en remate. En <span class="anio">1793</span> ofreció doscientos cincuenta pesos; al año siguiente, en Buenos Aires, un apoderado pujó por él hasta trescientos ochenta y se lo ganó a un tal Ángel Villegas. El título le llegó recién en <span class="anio">1798</span>. Murió en <span class="anio">1803</span>, dos días después de hacer testamento.
+        </p>
+
+        <p>
+          Dos hermanos de la madre anduvieron en la vida pública: Mateo, doctor y cura de la Matriz, que en <span class="anio">1813</span> fue diputado a la Asamblea de Buenos Aires junto con Larrañaga, y José, casi seguro el mismo José Vidal que fue padrino de Eumenia, que en <span class="anio">1833</span> era defensor de menores y esclavos de Montevideo y después llegó a senador.
         </p>
 
         <figure class="lamina">
@@ -3759,7 +3797,7 @@ document.addEventListener('DOMContentLoaded', function(){
           llegó con el regimiento de Mallorca el teniente Fernando Liñán, con su mujer, Ana del Pino,
           hermana del ingeniero Joaquín del Pino, que después sería gobernador de Montevideo y virrey
           del Río de la Plata, y con un hijo de dos años nacido en Sevilla, <a class="nombre" href="#pc-204" data-f="204">Esteban Liñán</a>. Esteban se hizo
-          militar, se casó en <span class="anio">1798</span> con Josefa Carbajo, hija de un capitán de artillería sevillano y nieta del ingeniero <a class="nombre" href="#pc-822" data-f="822">Francisco Rodríguez Cardoso</a>, que desde <span class="anio">1740</span> trabajó en las fortificaciones de Montevideo, y murió el 31 de diciembre de <span class="anio">1812</span> en la acción del
+          militar y se casó en <span class="anio">1798</span> con Josefa Carbajo, hija de un capitán de artillería sevillano y nieta del ingeniero <a class="nombre" href="#pc-822" data-f="822">Francisco Rodríguez Cardoso</a>, que desde <span class="anio">1740</span> trabajó en las fortificaciones de Montevideo. Esteban murió el 31 de diciembre de <span class="anio">1812</span> en la acción del
           Cerrito, como capitán de la guarnición que salió de la plaza sitiada a atacar a los
           sitiadores.
         </p>
@@ -3771,7 +3809,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <div class="acercar-doc">
         <figure class="lamina">
           <span class="acercar-doc-marco"><span class="acercar-doc-lienzo"><img src="img/plano-colonia-1762.webp" srcset="img/plano-colonia-1762-tel.webp 1080w, img/plano-colonia-1762.webp 1800w" sizes="(max-width:40rem) 70vw, 1800px" width="1800" height="1358" loading="lazy" decoding="async" alt="Plano manuscrito de la costa de Colonia: la ciudad amurallada sobre la península, las islas, los bancos de arena y las profundidades anotadas en brazas"><svg viewBox="0 0 1800 1358" aria-hidden="true"><path pathLength="1" d="M 354 138 C 430 135 520 140 600 136"/></svg></span></span>
-          <div class="acercar-doc-pasos"><button type="button" aria-current="step">Colonia del Sacramento y sus islas en 1762, el año en que Carbajo estuvo en el sitio.</button><button type="button">La ciudad amurallada sobre la península</button><button type="button">La leyenda nombra a la fragata <em>Vitoria</em>, casi seguro la misma en que él había llegado.</button><p>Plano manuscrito, Biblioteca Nacional de Francia</p></div>
+          <div class="acercar-doc-pasos"><button type="button" aria-current="step">Colonia del Sacramento y sus islas en 1762, el año en que Carbajo estuvo en el sitio.</button><button type="button">La ciudad amurallada sobre la península.</button><button type="button">La leyenda nombra a la fragata <em>Vitoria</em>, casi seguro la misma en que él había llegado.</button><p>Plano manuscrito, Biblioteca Nacional de Francia</p></div>
           <figcaption>Colonia del Sacramento y sus islas en 1762, el año en que Carbajo estuvo en el sitio. La leyenda nombra a la fragata <em>Vitoria</em>, casi seguro la misma en que él había llegado. Plano manuscrito, Biblioteca Nacional de Francia</figcaption>
         </figure>
         </div>
@@ -4138,7 +4176,11 @@ document.addEventListener('DOMContentLoaded', function(){
           Chichí era hija de <a class="nombre" href="#pc-30" id="h-30" data-f="30">Carlos Fernández</a>, escribano de Minas, y de
           <a class="nombre" href="#pc-31" id="h-31" data-f="31">Elena Cabal Martínez</a><a class="ast" id="ra-26" href="#nota-4-6" aria-label="Nota: Elena Cabal, 1871">*</a>, casados en Montevideo en <span
           class="anio">1894</span>. Carlos, que tenía cincuenta y cinco años en <span
-          class="anio">1923</span> y vivía en la calle 18 de Julio n.º 20, era hijo de Teodoro Fernández y de Fermina Calleros<a class="ast" id="ra-23" href="#nota-4-5" aria-label="Nota: Fermina Calleros">*</a>. Fermina era hija de dos canarios, Marcial Calleros y Rosalía Luzardo, que en <span class="anio">1836</span> eran labradores en el partido de la Laguna, en Maldonado. Teodoro y Fermina se casaron en Pando el 16 de septiembre de <span class="anio">1853</span>. Teodoro había nacido en Maldonado hacia <span class="anio">1823</span> y murió viudo en Rocha el 26 de noviembre de <span class="anio">1898</span>, a los setenta y cinco años; su acta de defunción lo anota "mayoral de diligencia". Ese oficio lo une directamente con las diligencias <em>La Carolina</em> (<span class="anio">1866</span>) y <em>La Veloz</em> (<span class="anio">1878</span>–<span class="anio">1879</span>), que unían Montevideo, San Carlos, Maldonado y Rocha saliendo los días 9, 19 y 29 desde la cigarrería <em>Flor de Cuba</em>, en 18 de Julio n.º 11, con dos días de viaje "siempre que los arroyos no estuvieran crecidos", y con el corresponsal de inmigración nombrado en <span class="anio">1875</span> para las mismas postas del camino real.
+          class="anio">1923</span> y vivía en Minas, en la calle 18 de Julio n.º 20, era hijo de Teodoro Fernández y de Fermina Calleros<a class="ast" id="ra-23" href="#nota-4-5" aria-label="Nota: Fermina Calleros">*</a>. Fermina era hija de dos canarios, Marcial Calleros y Rosalía Luzardo, que en <span class="anio">1836</span> eran labradores en el partido de la Laguna, en Maldonado. Teodoro y Fermina se casaron en Pando el 16 de septiembre de <span class="anio">1853</span>.
+        </p>
+
+        <p>
+          Teodoro había nacido en Maldonado hacia <span class="anio">1823</span> y murió viudo en Rocha el 26 de noviembre de <span class="anio">1898</span>, a los setenta y cinco años; su acta de defunción lo anota "mayoral de diligencia". Ese oficio lo une directamente con las diligencias <em>La Carolina</em> (<span class="anio">1866</span>) y <em>La Veloz</em> (<span class="anio">1878</span>–<span class="anio">1879</span>), que cubrían Montevideo, San Carlos, Maldonado y Rocha saliendo los días 9, 19 y 29 desde la cigarrería <em>Flor de Cuba</em>, en 18 de Julio n.º 11 de Montevideo, con dos días de viaje "siempre que los arroyos no estuvieran crecidos". También lo vincula con el corresponsal de inmigración nombrado en <span class="anio">1875</span> para las mismas postas del camino real.
         </p>
 
         <p>
@@ -4151,7 +4193,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </figure>
 
         <p id="esc-pintado" data-tit="El acta raspada y el sargento">
-          Por el lado de los Fernández también se llega a los primeros pobladores de Montevideo, según Apolant. <a class="nombre" href="#pc-1934" data-f="1934">Silvestre Pérez Bravo</a>, del Sauzal, en Tenerife, llegó en <span class="anio">1726</span> con cincuenta y un años, su segunda mujer y los hijos de los dos matrimonios. Vinieron en el <em>Nuestra Señora de la Encina</em>, tan cargado que en el puerto las mujeres y los niños pasaron la noche en el entrepuente "sin poderse revolver" y los hombres en cubierta. Bajaron a cinco familias, zarparon con casi cien personas y tardaron ochenta y nueve días. Le tocaron media cuadra en la ciudad y una chacra en el Miguelete, y nunca tuvo un cargo. <a class="nombre" href="#pc-1930" data-f="1930">Juan Bautista de Saa</a> vino en <span class="anio">1729</span> con la segunda tanda de canarios y le pasó al revés: fue ocho veces cabildante, y no sabía firmar. Todavía vivía en <span class="anio">1776</span>, con cerca de ochenta y ocho años. Una nieta de Silvestre, <a class="nombre" href="#pc-483" data-f="483">Juana Rosa Valenzuela</a>, y un nieto de Juan Bautista, <a class="nombre" href="#pc-482" data-f="482">Luis de la Cruz Pintado</a>, son los padres de <a class="nombre" href="#pc-241" data-f="241">Anastasia</a>, la abuela de Teodoro. El padre de Luis, <a class="nombre" href="#pc-964" data-f="964">Francisco Pintado</a>, era un sargento manchego a quien el gobernador Viana recomendó para el ascenso en <span class="anio">1751</span> con una frase llamativa: estaba "algo mal visto por haber cumplido con la mayor puntualidad". Con María de Saa, abandonada por su marido portugués, tuvo cinco hijos naturales; en el expediente de bodas de una de las hijas, en <span class="anio">1768</span>, alguien raspó el papel donde decía "hija natural" para escribir "hija legítima".
+          Por el lado de los Fernández también se llega a los primeros pobladores de Montevideo, según Apolant. <a class="nombre" href="#pc-1934" data-f="1934">Silvestre Pérez Bravo</a>, del Sauzal, en Tenerife, llegó en <span class="anio">1726</span> con cincuenta y un años, su segunda mujer y los hijos de los dos matrimonios. Vinieron en el <em>Nuestra Señora de la Encina</em>, tan cargado que en el puerto las mujeres y los niños pasaron la noche en el entrepuente "sin poderse revolver" y los hombres en cubierta. Bajaron a cinco familias, zarparon con casi cien personas y tardaron ochenta y nueve días. Le tocaron media cuadra en la ciudad y una chacra en el Miguelete, y nunca tuvo un cargo. <a class="nombre" href="#pc-1930" data-f="1930">Juan Bautista de Saa</a> vino en <span class="anio">1729</span> con la segunda tanda de canarios y le pasó al revés: fue ocho veces cabildante, y no sabía firmar. Todavía vivía en <span class="anio">1776</span>, con cerca de ochenta y ocho años. Una nieta de Silvestre, <a class="nombre" href="#pc-483" data-f="483">Juana Rosa Valenzuela</a>, y un nieto de Juan Bautista, <a class="nombre" href="#pc-482" data-f="482">Luis de la Cruz Pintado</a>, son los padres de <a class="nombre" href="#pc-241" data-f="241">Anastasia</a>, la abuela de Teodoro Fernández. El padre de Luis, <a class="nombre" href="#pc-964" data-f="964">Francisco Pintado</a>, era un sargento manchego a quien el gobernador Viana recomendó para el ascenso en <span class="anio">1751</span> con una frase llamativa: estaba "algo mal visto por haber cumplido con la mayor puntualidad". Con María de Saa —hija de Juan Bautista y madre de Luis—, abandonada por su marido portugués, Francisco tuvo cinco hijos naturales; en el expediente de bodas de una de las hijas, en <span class="anio">1768</span>, alguien raspó el papel donde decía "hija natural" para escribir "hija legítima".
         </p>
 
         <p>
@@ -5891,7 +5933,7 @@ document.addEventListener('DOMContentLoaded', function(){
     resultados.replaceChildren(lista);
     resultados.hidden = !encontradas.length;
     if (!texto) estado.textContent = '';
-    else if (!encontradas.length) estado.textContent = casilla ? 'Esa casilla no tiene una persona registrada.' : 'No encontré coincidencias.';
+    else if (!encontradas.length) estado.textContent = casilla ? 'Esa casilla no tiene una persona registrada.' : 'No hay coincidencias. Probá con otro apellido o un número de casilla.';
     else estado.textContent = encontradas.length === 1 ? '1 coincidencia' : encontradas.length + ' coincidencias';
   }
 
@@ -7349,7 +7391,7 @@ document.addEventListener('DOMContentLoaded', function(){
   function buscar(){
     var q = campo.value.trim(), hay = q && window.buscarPersonas ? buscarPersonas(q) : [];
     lista.hidden = !!q; res.hidden = !q; res.textContent = '';
-    estado.textContent = !q ? '' : hay.length === 1 ? '1 coincidencia' : hay.length ? hay.length + ' coincidencias' : 'No encontré coincidencias.';
+    estado.textContent = !q ? '' : hay.length === 1 ? '1 coincidencia' : hay.length ? hay.length + ' coincidencias' : 'No hay coincidencias. Probá con otro apellido o un número de casilla.';
     hay.forEach(function(x){
       var li = el('li'), b = el('button', 'pi-persona'), f = x.persona;
       b.type = 'button'; b.setAttribute('aria-expanded', 'false');
